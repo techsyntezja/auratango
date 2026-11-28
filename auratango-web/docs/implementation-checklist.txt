@@ -1,0 +1,334 @@
+AuraTango — Internal implementation checklist
+Archived from the website on 28 November 2026.
+Historical development notes: statuses and routes may be outdated.
+This file is outside dist/ and is not published with the website.
+
+F01 — One connected AuraTango ecosystem
+Source section: 1
+Historical status: Local flow built
+Related route: /
+The home page connects teaching, community, milonga, workshops, AuraTouch and the atelier. Each has a distinct purpose and onward journey, rather than a disconnected brochure page.
+
+F02 — Rick’s teaching and approach at the centre
+Source section: 1
+Historical status: Local flow built
+Related route: /story
+Retained authentic teacher imagery, teacher profiles, source-linked films and interview previews. No invented qualifications, testimonials, completed interviews or awards.
+
+F03 — Three exact Partner groups
+Source section: 2
+Historical status: Local flow built
+Related route: /timetable
+15:00–16:15, 16:15–17:30 and 17:30–18:45. The same source records power class details, the timetable and the invitation flow. Dates are checked against Saturday.
+
+F04 — Year-round recurring enrolment
+Source section: 2
+Historical status: Local flow built
+Related route: /enrol/partnered
+Choose a recurring group, provide experience/role, submit a request, receive an operator-reviewed invitation, review all practical details, simulate payment and manage remaining package sessions.
+
+F05 — No invented group levels, prices or venue assignment
+Source section: 2
+Historical status: Owner information required
+Related route: /studio/requests
+The source gives times but not levels, fees, exact intake dates or assigned venues. These remain pending until a clearly labelled operator-entered demonstration offer. Old prices are not silently applied to the new programme.
+
+F06 — Individual versus couple registration
+Source section: 2
+Historical status: Local flow built
+Related route: /enrol/partnered
+A couple is two participants. An individual requires explicit suitable-partner review before an invitation. Role preference does not infer gender; waiting, withdrawal and unavailable states are separate from paid enrolment.
+
+F07 — Ladies’ Solo on both weekend days
+Source section: 3
+Historical status: Local flow built
+Related route: /class/ladies
+Saturday and Sunday, 10:00–12:00, as a regular year-round programme. Duration is 120 minutes in invitations, receipts and calendar files—not the original 60-minute trial.
+
+F08 — Possible extra 12:00–13:00 group
+Source section: 3
+Historical status: Validation only
+Related route: /enrol/ladies
+Retained as an interest choice, not an announced weekly class. The operator cannot issue a sale invitation through this concept branch.
+
+F09 — Solo-to-partner transition
+Source section: 3
+Historical status: Local flow built
+Related route: /class/ladies
+An optional, visible onward route to Partner groups and community. No automatic enrolment or assumption that a Ladies’ Solo student must switch.
+
+F10 — A dedicated, recognisable milonga project
+Source section: 4
+Historical status: Local flow built
+Related route: /milonga
+Public milonga page and separate operator workspace, rather than folding it into a generic beginner café evening. It stays part of the overall AuraTango brand.
+
+F11 — Exclude Solec 38 from late-night milonga
+Source section: 4
+Historical status: Local flow built
+Related route: /studio/milonga
+The late-night event gate explicitly rejects Solec 38. Existing class-location information is retained without assigning the new timetable to either location.
+
+F12 — Venue criteria and up-to-100-person concept
+Source section: 4
+Historical status: Owner information required
+Related route: /studio/milonga
+Late finish around 01:00–02:00, floor, safe capacity, public transport, refreshments, permissions, repeatability and commercial viability are represented in planning. No venue contract is fabricated.
+
+F13 — Separate delivery roles
+Source section: 4
+Historical status: Local flow built
+Related route: /studio/milonga
+Rick/artistic lead; DJ; entrance and payments; drinks/snacks; venue manager; promotion. Assignment fields and the source responsibilities are available in operations.
+
+F14 — Transparent event economics
+Source section: 4
+Historical status: Local flow built
+Related route: /studio/milonga
+Editable venue, DJ, refreshments, promotion, other fixed costs, per-attendee costs, ticket price, capacity and expected attendance. Computes contribution, break-even and first strictly profitable attendance; empty fields are not zero.
+
+F15 — Drinks/snacks stock and closing responsibilities
+Source section: 4
+Historical status: Local flow built
+Related route: /studio/milonga
+A small stock register records planned and used quantities; remaining stock is computed. The venue role includes setup, closing and cleanup. Alcohol service is not presumed licensed.
+
+F16 — Gate ticket offers until planning is complete
+Source section: 4
+Historical status: Local flow built
+Related route: /milonga
+Interest first. A local ticket offer is available only after the venue and financial data/readiness checks are complete. Simulated tickets track guests, entry and contribution—not confirmed real-world sales.
+
+F17 — Start manageable; develop a recurring event
+Source section: 4
+Historical status: Owner information required
+Related route: /studio/roadmap
+The source’s phased launch tasks, recurrence considerations and improvement notes are retained. There are no invented weekly dates, DJs or sold-out claims.
+
+F18 — Milonga information, media and announcements
+Source section: 4
+Historical status: Local flow built
+Related route: /milonga
+Public information and announcement routes connect to the event. Existing school video is labelled as atmosphere, not footage of an event that has not happened.
+
+F19 — Warsaw workshops open to other schools’ dancers
+Source section: 5
+Historical status: Local flow built
+Related route: /workshops
+Workshop directory and detail pages are separate from weekly groups. The invitation flow allows experience, role and party preferences; topics and levels remain proposed until approved.
+
+F20 — Guest teaching outside Warsaw
+Source section: 5
+Historical status: Local flow built
+Related route: /host
+A host enquiry collects city, event format, audience, date preference, venue and budget context. The operator can review, draft a response and track the relationship. No booking is confirmed merely by submitting an enquiry.
+
+F21 — Workshops, festivals, weekends and invitations
+Source section: 5
+Historical status: Local flow built
+Related route: /studio/partners
+The host form supports the source’s distinct invitation formats; contact, introduction, concept, relationship and invitation stages appear in the roadmap and host workflow.
+
+F22 — AuraTouch has its own identity
+Source section: 6
+Historical status: Local flow built
+Related route: /auratouch
+A distinct three-hour connection-experience page, not a renamed tango class. It introduces presence, awareness, communication, trust, movement and connection.
+
+F23 — The seven-part three-hour experience
+Source section: 6
+Historical status: Local flow built
+Related route: /auratouch
+Introduction; individual awareness; partner connection; basic tango; communication; guided experience; reflection. Preserves the source’s order without inventing exact minute-by-minute clinical methodology.
+
+F24 — Couples and singles enter differently
+Source section: 6
+Historical status: Local flow built
+Related route: /enrol/auratouch
+Request flow captures an individual/couple preference and contact comfort. Instructor/venue/date/price must be reviewed before payment; duration remains 180 minutes.
+
+F25 — Company version remains later-stage
+Source section: 6
+Historical status: Validation only
+Related route: /enrol/auratouch
+Organisation requests record interest only. They are not sold as an already developed programme.
+
+F26 — Pilot and feedback before expansion
+Source section: 6
+Historical status: Validation only
+Related route: /studio/roadmap
+Pilot planning appears in phase four. The copy does not claim therapy, a cure, compulsory touch or guaranteed relationship outcomes. Participation and touch are optional.
+
+F27 — Tango dresses are a prototype project
+Source section: 7
+Historical status: Validation only
+Related route: /shop
+Atelier and two design-direction pages distinguish practice and milonga use. Abstract visual studies are explicitly not photographs of completed garments.
+
+F28 — Design, fabric, movement and comfort testing
+Source section: 7
+Historical status: Validation only
+Related route: /shop/practice-dress
+Detailed anonymous feedback forms record use, priorities and willingness to test; the studio can review and export responses. These forms do not create orders.
+
+F29 — Cost, price and production method decisions
+Source section: 7
+Historical status: Local flow built
+Related route: /studio/atelier
+Operator validation fields cover unit cost, indicative price, audience feedback, batch size and small-batch versus made-to-order. Missing data stays blank.
+
+F30 — Finished photos and small initial collection
+Source section: 7
+Historical status: Validation only
+Related route: /studio/atelier
+Readiness checklist requires actual prototypes, wear testing, photos, sizing/product details, realistic economics and fulfilment terms before sales.
+
+F31 — Future product range without fake stock
+Source section: 7
+Historical status: Validation only
+Related route: /shop
+Practice dresses and milonga dresses have concept pages. Tops, skirts and accessories are explicitly future directions—not purchasable fictional inventory.
+
+F32 — Complete website information architecture
+Source section: 8
+Historical status: Local flow built
+Related route: /
+Classes/schedule/registration; workshops/Booking Rick; milonga; AuraTouch; community; shop; about and contact are all navigable from the header or Discover menu and footer.
+
+F33 — Private classes with Rick or Anna
+Source section: 8
+Historical status: Local flow built
+Related route: /class/private
+Dedicated detail and request route lets a visitor choose Rick, Anna or a recommendation. The operator provides duration, teacher, date and complete offer before payment.
+
+F34 — Practical registration, offers and payment
+Source section: 8
+Historical status: Local flow built
+Related route: /tour
+Guided request → studio review → invitation → acceptance → payment simulation → receipt → member management. Failure and retry, duplicate prevention, group capacity and full-price review are implemented locally.
+
+F35 — Keep the visual and media work
+Source section: 8
+Historical status: Local flow built
+Related route: /journal
+Preserved crimson/cream glossy treatment, responsive layouts, consent-to-play source-linked films, searchable journal, teacher story and four-language interface. Media delivery/rights are not newly verified.
+
+F36 — Community beyond WhatsApp
+Source section: 9
+Historical status: Local flow built
+Related route: /community
+Dedicated public/member community, smaller circles, announcements and calendar. Local prototype actions demonstrate the central workflow; actual multi-user hosting/messages require backend integration.
+
+F37 — Five interest circles
+Source section: 9
+Historical status: Local flow built
+Related route: /community
+Ladies’ activity; men’s technique/partnering; practice; social/cultural activities; special tango experiences. Joining/leaving a circle is independent of payment and marketing consent.
+
+F38 — Draft, review and publish announcements
+Source section: 9
+Historical status: Local flow built
+Related route: /studio/community
+Operator creates a draft with class/workshop/milonga/practica/social type, audience, details and optional date. A separate review action publishes it locally; drafts are not shown to members.
+
+F39 — Community calendar and RSVP
+Source section: 9
+Historical status: Local flow built
+Related route: /community/calendar
+Only published dated announcements appear as scheduled calendar items. Social-event RSVP is distinct from a paid class or event booking. No placeholder date is marketed as real.
+
+F40 — Belong without an active package
+Source section: 9
+Historical status: Local flow built
+Related route: /return
+Community routes are not gated by a paid class balance. Return after a break, manage circles and pause updates without losing access to the community preview.
+
+F41 — Five reactivation segments
+Source section: 10
+Historical status: Local flow built
+Related route: /studio/reactivation
+Current students, former students, workshop participants, milonga attendees and interested/new visitors are distinct operator segments. Requests are not misreported as unique people.
+
+F42 — Relevant messages and consent controls
+Source section: 10
+Historical status: Local flow built
+Related route: /studio/reactivation
+Separate Saturday return, workshop and milonga templates; eligible local records only. Creates deduplicated unsent drafts, not actual mail. Pausing or unsubscribing excludes contacts from new drafts.
+
+F43 — No fabricated imported contact database
+Source section: 10
+Historical status: Production integration required
+Related route: /studio/requests
+The local workspace begins empty. Current/former records must come from authorised sources in production; no historical AuraTango metrics or customers are invented.
+
+F44 — Separate revenue streams
+Source section: 11
+Historical status: Local flow built
+Related route: /studio
+Dashboard distinguishes partnered classes, Ladies’ Solo, private lessons, workshops, milonga, AuraTouch and other event flows. Dresses and guest-teaching appear as not yet sold, not fictitious revenue.
+
+F45 — Contribution is not net profit
+Source section: 11
+Historical status: Local flow built
+Related route: /studio/milonga
+Event calculator shows specified receipts and costs. The order dashboard labels simulated gross totals; tax, unallocated overhead, refunds and accounting reconciliation are not silently inferred.
+
+F46 — Cross-project journeys
+Source section: 12
+Historical status: Local flow built
+Related route: /community
+Classes lead to community/practice, workshops, milonga and other experiences; Ladies’ Solo can lead to partner groups; atelier discovery is optional. No forced upsells or artificial subscriptions.
+
+F47 — Inviting friends without commitment
+Source section: 12
+Historical status: Local flow built
+Related route: /event/partner-night
+Source vision of recommendations is represented by a copyable, clearly labelled invitation. Earlier Partner Night remains an optional community concept, not a mandatory paired enrolment.
+
+F48 — Phase 1: foundation
+Source section: 13
+Historical status: Local flow built
+Related route: /studio/roadmap
+All seven source activities retained: Saturday groups, Ladies’ programme, team, website structure, database, dress testing and milonga research.
+
+F49 — Phase 2: community
+Source section: 13
+Historical status: Local flow built
+Related route: /studio/roadmap
+All six source activities retained: practicas, smaller events, men’s/ladies’ workshops, communication, reactivation and community website.
+
+F50 — Phase 3: milonga
+Source section: 13
+Historical status: Local flow built
+Related route: /studio/roadmap
+All ten source activities retained: venue, negotiation, team, DJ, finance, promotion, launch, measurement, improvement and recurrence.
+
+F51 — Phase 4: workshops and AuraTouch
+Source section: 13
+Historical status: Local flow built
+Related route: /studio/roadmap
+All nine source activities retained: topics, descriptions, media, website, other cities, three-hour format, pilot, feedback and later audiences.
+
+F52 — Phase 5: dresses
+Source section: 13
+Historical status: Local flow built
+Related route: /studio/roadmap
+All nine source activities retained: prototypes, testing, costs, prices, initial collection, photography, shop, low-inventory sales tests and evidence-led expansion.
+
+F53 — Delegation rather than one-person operation
+Source section: 14
+Historical status: Local flow built
+Related route: /studio/milonga
+Named responsibility fields, host pipeline, content checklist and event-operation workspace separate teaching, administration, promotion and delivery. A checked box is not proof a real contract or permit exists.
+
+F54 — Foundation before scaling
+Source section: 15
+Historical status: Local flow built
+Related route: /tour
+Default public state requests information or interest instead of selling unconfirmed products. The guided tour can load sample values explicitly, but it never changes source facts into real approved offers.
+
+F55 — Publication limits made visible
+Source section: 15
+Historical status: Production integration required
+Related route: /studio/settings
+Real authentication, payment providers, notifications, shared community data, production SEO URLs, product fulfilment and owner-approved terms remain integration work. Source requests are mapped, not silently omitted.
