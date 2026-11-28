@@ -25,8 +25,7 @@
       <label class="teacher-settings-check"><input id="teacher-managed" name="schedule_managed" type="checkbox"> Only accept requests for the times listed below</label>
       <p>When this is off, visitors can suggest a time. When it is on, visitors can choose from your published times in Warsaw.</p>
       <div class="teacher-slot-add">
-        <label>Add a date and start time · Warsaw<input id="teacher-slot-time" type="datetime-local"></label>
-        <button id="teacher-add-slot" type="button">Add time</button>
+        <div class="teacher-slot-controls"><label for="teacher-slot-time">Start time · Warsaw</label><select id="teacher-slot-time"><option value="">Choose a time</option></select><p class="hint">08:00–22:00 · Every 30 minutes</p><button id="teacher-add-slot" type="button">Add time</button></div><section class="teacher-availability-calendar" aria-label="Availability calendar"><input id="teacher-slot-date" type="hidden"><div id="teacher-slot-calendar"></div><p id="teacher-slot-date-label" aria-live="polite">Choose a date</p></section>
       </div>
       <p id="teacher-slots-empty">No upcoming times listed.</p>
       <ul id="teacher-slots"></ul>

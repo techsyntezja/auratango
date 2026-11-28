@@ -1,10 +1,13 @@
+import {calendarMonthDays} from './crm-schedule.js';
 import {loadPrivateLessons, savePrivateLessons} from './cms-api.js';
-import {priceToGrosz, rateFields, teacherNames, warsawLocalTime, warsawToIso} from './private-lessons.js';
+import {priceToGrosz, rateFields, teacherNames, warsawLocalTime, warsawToIso, availabilityStartTimes} from './private-lessons.js';
 
 const $ = selector => document.querySelector(selector);
 const rowEdits = new Map();
 let access;
-let rows = [];
+let rows = [],availabilityMonth='';
+function renderTeacherCalendar(){const today=warsawLocalTime(new Date()).slice(0,10);availabilityMonth||=today.slice(0,7);const selected=$('#teacher-slot-date').value,root=$('#teacher-slot-calendar');root.replaceChildren();const header=document.createElement('div');header.className='teacher-calendar-header';for(const direction of [-1,0,1]){if(!direction){const title=document.createElement('strong');title.textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(availabilityMonth+'-01T12:00:00Z'));header.append(title);continue;}const button=document.createElement('button');button.type='button';button.textContent=direction<0?'‹':'›';button.setAttribute('aria-label',direction<0?'Previous availability month':'Next availability month');button.disabled=direction<0&&availabilityMonth<=today.slice(0,7);button.onclick=()=>{const month=new Date(availabilityMonth+'-01T12:00:00Z');month.setUTCMonth(month.getUTCMonth()+direction);availabilityMonth=month.toISOString().slice(0,7);renderTeacherCalendar();};header.append(button);}root.append(header);const weekdays=document.createElement('div');weekdays.className='teacher-calendar-weekdays';weekdays.setAttribute('aria-hidden','true');for(const day of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']){const item=document.createElement('span');item.textContent=day;weekdays.append(item);}root.append(weekdays);const grid=document.createElement('div');grid.className='teacher-calendar-days';const existing=new Set((currentSettings()?.available_times||[]).map(time=>warsawLocalTime(new Date(time)).slice(0,10)));for(const day of calendarMonthDays(availabilityMonth)){if(!day){grid.append(document.createElement('span'));continue;}const button=document.createElement('button');button.type='button';button.textContent=day.number;button.disabled=day.date<today;button.classList.toggle('selected',day.date===selected);button.classList.toggle('has-availability',existing.has(day.date));button.setAttribute('aria-pressed',String(day.date===selected));button.setAttribute('aria-label',new Intl.DateTimeFormat('en-GB',{dateStyle:'full',timeZone:'UTC'}).format(new Date(day.date+'T12:00:00Z'))+(existing.has(day.date)?' · Availability listed':''));button.onclick=()=>{if($('#teacher-slot-date').value!==day.date)$('#teacher-slot-time').value='';$('#teacher-slot-date').value=day.date;$('#teacher-slot-date-label').textContent=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(day.date+'T12:00:00Z'));renderTeacherCalendar();};grid.append(button);}root.append(grid);}
+
 
 export const hasUnsavedTeacherSettings = () => rowEdits.size > 0;
 
@@ -20,6 +23,7 @@ function currentSettings() {
 function renderSlots(settings) {
   const slots = settings.available_times.filter(time=>Date.parse(time)>Date.now()).sort((a,b)=>Date.parse(a)-Date.parse(b));
   $('#teacher-slots-empty').hidden = slots.length > 0;
+  renderTeacherCalendar();
   $('#teacher-slots').replaceChildren(...slots.map(time => {
     const row = document.createElement('li');
     const label = document.createElement('span');
@@ -44,7 +48,8 @@ function showTeacher() {
   if (!settings) return;
   $('#teacher-settings-form').hidden = false;
   $('#teacher-slot-time').value = '';
-  $('#teacher-slot-time').min = warsawLocalTime(new Date());
+  $('#teacher-slot-time').replaceChildren(...['',...availabilityStartTimes].map(time=>{const option=document.createElement('option');option.value=time;option.textContent=time||'Choose a time';return option;}));
+  $('#teacher-slot-date').value='';$('#teacher-slot-date-label').textContent='Choose a date';availabilityMonth=warsawLocalTime(new Date()).slice(0,7);renderTeacherCalendar();
   $('#teacher-managed').checked = settings.schedule_managed;
   for (const field of Object.values(rateFields)) {
     const price = settings[field];
@@ -87,7 +92,8 @@ $('#teacher-settings-form').addEventListener('input', event => {
 
 $('#teacher-add-slot').onclick = () => {
   const field = $('#teacher-slot-time');
-  const time = warsawToIso(field.value);
+  if(!availabilityStartTimes.includes(field.value))return announce('Choose a start time between 08:00 and 22:00, in 30-minute intervals.');
+  const time = warsawToIso($('#teacher-slot-date').value+'T'+field.value);
   const settings = currentSettings();
   if (!time || Date.parse(time)<=Date.now()) return announce('Choose a valid future date and time in Warsaw.');
   const futureTimes = settings.available_times.filter(slot=>Date.parse(slot)>Date.now());

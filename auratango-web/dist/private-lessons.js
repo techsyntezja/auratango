@@ -43,3 +43,5 @@ export function privateLessonCatalog(rows) {
     }
   ]));
 }
+
+export const availabilityStartTimes=Array.from({length:29},(_,index)=>{const minutes=480+index*30;return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');});
