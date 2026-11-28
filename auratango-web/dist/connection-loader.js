@@ -1,0 +1,16 @@
+// Shared, non-blocking connection indicator. Never retries a submitted form.
+(()=>{
+ const style=document.createElement('style');style.textContent=`
+ .aura-connection{position:fixed;z-index:2147483000;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:12px 20px 12px 12px;border:1px solid #dfc6bf;border-radius:18px;background:#fffaf4;color:#741522;box-shadow:0 8px 32px #23131720;font:500 14px/1.4 Arial,sans-serif;pointer-events:none}
+ .aura-connection[hidden]{display:none!important}.aura-connection-mark{position:relative;display:grid;place-items:center;width:46px;height:46px;flex:none}.aura-connection-mark:before{content:'';position:absolute;inset:0;border:2px solid #ead8d2;border-top-color:#741522;border-radius:50%;animation:aura-connection-spin 1.2s linear infinite}.aura-connection img{display:block;width:32px;height:32px;object-fit:contain}.aura-connection.offline .aura-connection-mark:before{animation:none;border-style:dashed}@keyframes aura-connection-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.aura-connection-mark:before{animation:none}}@media print{.aura-connection{display:none!important}}`;
+ document.head.append(style);
+ const badge=document.createElement('div');badge.className='aura-connection';badge.hidden=true;badge.setAttribute('role','status');badge.setAttribute('aria-live','polite');badge.setAttribute('aria-atomic','true');
+ const mark=document.createElement('span');mark.className='aura-connection-mark';mark.setAttribute('aria-hidden','true');const logo=document.createElement('img');logo.src='/auratango-logo-transparent.png';logo.alt='';mark.append(logo);const label=document.createElement('span');badge.append(mark,label);document.body.append(badge);
+ let pending=0,booting=document.readyState==='loading',timer;
+ const words={en:['Loading…','Still loading. Please wait…','You’re offline. Check your connection.'],pl:['Ładowanie…','Nadal ładujemy. Proszę czekać…','Brak połączenia. Sprawdź internet.'],ru:['Загрузка…','Всё ещё загружается. Подождите…','Нет подключения. Проверьте интернет.'],uk:['Завантаження…','Ще завантажується. Зачекайте…','Немає з’єднання. Перевірте інтернет.']};
+ let slow=false,slowTimer;
+ function text(){const language=(document.documentElement.lang||'en').slice(0,2),copy=words[language]||words.en;label.textContent=copy[navigator.onLine===false?2:slow?1:0];badge.classList.toggle('offline',navigator.onLine===false);}
+ function update(){text();if(navigator.onLine===false){clearTimeout(timer);badge.hidden=false;return;}if(pending||booting){if(badge.hidden&&!timer)timer=setTimeout(()=>{timer=null;if(pending||booting){badge.hidden=false;slowTimer=setTimeout(()=>{slow=true;text();},7000);}},400);}else{clearTimeout(timer);clearTimeout(slowTimer);timer=null;slow=false;badge.hidden=true;}}
+ const originalFetch=window.fetch;if(originalFetch)window.fetch=function(...args){pending++;update();return Promise.resolve().then(()=>originalFetch.apply(this,args)).finally(()=>{pending--;update();});};
+ document.addEventListener('DOMContentLoaded',()=>{booting=false;update();},{once:true});window.addEventListener('online',update);window.addEventListener('offline',update);new MutationObserver(text).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();
+})();

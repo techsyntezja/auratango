@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 const COOKIE='aura_crm_session', REFRESH='aura_crm_refresh';
-const actions=new Set(['load','lead_save','note','class_save','book','cancel','attendance','convert','membership','discount_list','discount_save','discount_toggle']);
+const actions=new Set(['load','lead_save','note','class_save','book','cancel','attendance','convert','membership','discount_list','discount_save','discount_toggle','website_confirm','website_decline']);
 function cookies(req){return Object.fromEntries(String(req.headers.cookie||'').split(';').filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),decodeURIComponent(x.slice(i+1))];}));}
 function setSession(req,res,session){const secure=(req.headers['x-forwarded-proto']==='https'||!String(req.headers.host).startsWith('127.0.0.1'))?'; Secure':'';res.setHeader('Set-Cookie',[`${COOKIE}=${encodeURIComponent(session?.access_token||'')}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${session?Math.min(session.expires_in||3600,3600):0}${secure}`,`${REFRESH}=${encodeURIComponent(session?.refresh_token||'')}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${session?604800:0}${secure}`]);}
 export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../auratango-web/dist/dashboard.html',import.meta.url),'utf8'),env=process.env}={}){
