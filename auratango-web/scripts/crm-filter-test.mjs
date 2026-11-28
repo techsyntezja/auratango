@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {warsawClassDay,scheduleClasses} from '../dist/crm-schedule.js';
+import {warsawClassDay,scheduleClasses,calendarMonthDays} from '../dist/crm-schedule.js';
 const listeners={},nodes=new Map();
 const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{hidden:false,textContent:'',innerHTML:'',className:'',classList:{toggle(){}},close(){}});return nodes.get(selector);};
-const context=vm.createContext({console,Intl,Date,Set,URLSearchParams,location:{hash:'#schedule',search:''},window:{addEventListener(){}},document:{querySelector:node,querySelectorAll:()=>[],body:{dataset:{}},addEventListener:(type,fn)=>listeners[type]=fn},FormData:class{constructor(form){this.values=form.values;}get(key){return this.values[key];}*[Symbol.iterator](){yield* Object.entries(this.values);}},fetch:()=>new Promise(()=>{}),warsawClassDay,scheduleClasses});
+const context=vm.createContext({console,Intl,Date,Set,URLSearchParams,location:{hash:'#schedule',search:''},window:{addEventListener(){}},document:{querySelector:node,querySelectorAll:()=>[],body:{dataset:{}},addEventListener:(type,fn)=>listeners[type]=fn},FormData:class{constructor(form){this.values=form.values;}get(key){return this.values[key];}*[Symbol.iterator](){yield* Object.entries(this.values);}},fetch:()=>new Promise(()=>{}),warsawClassDay,scheduleClasses,calendarMonthDays});
 vm.runInContext(fs.readFileSync(new URL('../dist/crm.js',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,''),context);
 vm.runInContext(`authorised=true;data.classes=[{id:'one',group_name:'Newborn',starts_at:'2026-11-28T14:00:00Z',ends_at:'2026-11-28T15:00:00Z',capacity:10},{id:'two',group_name:'Toddler',starts_at:'2026-11-29T14:00:00Z',ends_at:'2026-11-29T15:00:00Z',capacity:10}];data.leads=[{id:'a',name:'Anna',status:'New',source:'Website',follow_up:'2026-11-28'},{id:'b',name:'Rick',status:'Contacted',source:'Manual',follow_up:'2026-11-29'}];`,context);
 const submit=async(id,values)=>{let prevented=false;await listeners.submit({target:{id,values},preventDefault(){prevented=true;}});assert.equal(prevented,true);};

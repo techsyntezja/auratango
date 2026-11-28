@@ -99,7 +99,7 @@ declare result jsonb;w school_crm.website_checkouts;c school_crm.classes;v_stude
 begin
  if auth.uid() is null or not exists(select 1 from public.cms_admins where user_id=auth.uid()) then raise exception 'Administrator access required' using errcode='42501';end if;
  if length(p_data::text)>20000 then raise exception 'Input too large';end if;
- if p_action='load' then return public.crm_staff_core('load',p_data)||jsonb_build_object('website_checkouts',coalesce((select jsonb_agg(w order by w.created_at desc) from school_crm.website_checkouts w),'[]'));
+ if p_action='load' then return public.crm_staff_core('load',p_data)||jsonb_build_object('website_checkouts',coalesce((select jsonb_agg(checkout_row order by checkout_row.created_at desc) from school_crm.website_checkouts checkout_row),'[]'));
  elsif p_action='class_save' then
  result:=public.crm_staff_core(p_action,p_data);update school_crm.classes set published=coalesce(p_data->>'published','false') in ('true','on') where id=(result->>'id')::uuid;return result;
  elsif p_action in ('website_confirm','website_decline') then
