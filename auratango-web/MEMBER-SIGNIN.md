@@ -16,6 +16,6 @@ Run `node scripts/shared-login-preview.mjs`, then visit http://127.0.0.1:4189/#/
 4. Deploy `api/member.mjs` alongside the website with existing `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. No service-role key is needed.
 5. Verify actual delivery, wrong/expired/reused codes, session refresh, sign-out, cross-device history and isolation using dedicated test addresses.
 
-No real email delivery settings were changed. A sender/provider decision is still pending. Payment screens remain previews; only an administrator who separately verifies payment can create a confirmed pass from a website checkout.
+On 29 November 2026, Supabase custom SMTP was enabled with Resend (smtp.resend.com:465), sender AuraTango <info@auratango.com>. Confirm signup and Magic Link templates now include {{ .Token }} for numeric email codes. The live send_code endpoint returned HTTP 200 / sent:true in a delivery test; inbox receipt and completing verification still require customer confirmation. SMTP credentials are stored in Supabase, never in the website source. Payment screens remain previews; only an administrator who separately verifies payment can create a confirmed pass from a website checkout.
 
 Reference: https://supabase.com/docs/guides/auth/auth-email-passwordless
