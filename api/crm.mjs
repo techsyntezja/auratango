@@ -8,7 +8,7 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
   res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('X-Content-Type-Options','nosniff');
   const send=(status,body)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.end(JSON.stringify(body));};
   try{
-   const url=new URL(req.url,'http://'+req.headers.host),page=url.pathname==='/dashboard'||url.searchParams.get('action')==='page'||req.query?.action==='page';
+   const url=new URL(req.url,'http://'+req.headers.host),page=['/dashboard','/backstage'].includes(url.pathname)||url.searchParams.get('action')==='page'||req.query?.action==='page';
    if(!['GET','POST'].includes(req.method))return send(405,{message:'Method not allowed'});
    let payload={};
    if(req.method==='POST'){

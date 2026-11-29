@@ -1,7 +1,7 @@
 export const config = window.AURA_CONFIG;
 export const configured = Boolean(config.supabaseUrl && config.supabaseKey);
-const studioPage=/^\/(backstage|studio)(\.html)?\/?$/.test(location.pathname);
-export async function staffSession(action='session',payload={}){const response=await fetch('/api/crm',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,payload})});const data=await response.json();if(!response.ok){if(response.status===401&&studioPage)location.replace('/dashboard?next=backstage');const error=Error(data.message||'Staff request failed');error.status=response.status;throw error;}return data;}
+const studioPage=/^\/(backstage|studio|content-studio)(\.html)?\/?$/.test(location.pathname);
+export async function staffSession(action='session',payload={}){const response=await fetch('/api/crm',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,payload})});const data=await response.json();if(!response.ok){if(response.status===401&&studioPage&&window.parent===window)location.replace('/backstage#website-editor');const error=Error(data.message||'Staff request failed');error.status=response.status;throw error;}return data;}
 export async function request(path,options={}){
  if(studioPage)return staffSession('studio_request',{path,method:options.method||'GET',body:options.body?JSON.parse(options.body):undefined});
  if(!configured)throw Error('Website services are not configured.');

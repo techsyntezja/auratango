@@ -4,9 +4,9 @@ import vm from 'node:vm';
 import {warsawClassDay,scheduleClasses,calendarMonthDays} from '../dist/crm-schedule.js';
 const listeners={},nodes=new Map();
 const node=selector=>{if(!nodes.has(selector))nodes.set(selector,{hidden:false,textContent:'',innerHTML:'',className:'',classList:{toggle(){}},close(){}});return nodes.get(selector);};
-const context=vm.createContext({console,Intl,Date,Set,URLSearchParams,location:{hash:'#schedule',search:''},window:{addEventListener(){}},document:{querySelector:node,querySelectorAll:()=>[],body:{dataset:{}},addEventListener:(type,fn)=>listeners[type]=fn},FormData:class{constructor(form){this.values=form.values;}get(key){return this.values[key];}*[Symbol.iterator](){yield* Object.entries(this.values);}},fetch:()=>new Promise(()=>{}),warsawClassDay,scheduleClasses,calendarMonthDays});
+const context=vm.createContext({console,Intl,Date,Set,URLSearchParams,location:{hash:'#schedule',search:''},window:{addEventListener(){}},document:{querySelector:node,querySelectorAll:()=>[],body:{dataset:{},toggleAttribute(){}},addEventListener:(type,fn)=>listeners[type]=fn},FormData:class{constructor(form){this.values=form.values;}get(key){return this.values[key];}*[Symbol.iterator](){yield* Object.entries(this.values);}},fetch:()=>new Promise(()=>{}),warsawClassDay,scheduleClasses,calendarMonthDays});
 vm.runInContext(fs.readFileSync(new URL('../dist/crm.js',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,''),context);
-vm.runInContext(`authorised=true;data.classes=[{id:'one',group_name:'Newborn',starts_at:'2026-11-28T14:00:00Z',ends_at:'2026-11-28T15:00:00Z',capacity:10},{id:'two',group_name:'Toddler',starts_at:'2026-11-29T14:00:00Z',ends_at:'2026-11-29T15:00:00Z',capacity:10}];data.leads=[{id:'a',name:'Anna',status:'New',source:'Website',follow_up:'2026-11-28'},{id:'b',name:'Rick',status:'Contacted',source:'Manual',follow_up:'2026-11-29'}];`,context);
+vm.runInContext(`authorised=true;staffAccess.admin=true;data.classes=[{id:'one',group_name:'Newborn',starts_at:'2026-11-28T14:00:00Z',ends_at:'2026-11-28T15:00:00Z',capacity:10},{id:'two',group_name:'Toddler',starts_at:'2026-11-29T14:00:00Z',ends_at:'2026-11-29T15:00:00Z',capacity:10}];data.leads=[{id:'a',name:'Anna',status:'New',source:'Website',follow_up:'2026-11-28'},{id:'b',name:'Rick',status:'Contacted',source:'Manual',follow_up:'2026-11-29'}];`,context);
 const submit=async(id,values)=>{let prevented=false;await listeners.submit({target:{id,values},preventDefault(){prevented=true;}});assert.equal(prevented,true);};
 node('#workspace').innerHTML='form still attached';
 await listeners.change({target:{value:'2026-11-28',matches:s=>s==='#schedule-filter input[name=date]'}});
@@ -27,3 +27,10 @@ vm.runInContext(`discounts=[{id:'active',code:'ACTIVE10',enabled:true,starts_on:
 for(const code of ['ACTIVE10','DISABLED10','EXPIRED10'])assert(node('#workspace').innerHTML.includes(code));
 assert.match(node('#workspace').innerHTML,/Disabled/);assert.match(node('#workspace').innerHTML,/Expired/);assert(!node('#workspace').innerHTML.includes('discount-status'));
 console.log('PASS: all discount codes stay visible, including disabled and expired.');
+
+let messages=[];const studio=node('#studio-frame');studio.dataset={src:'/content-studio.html?embedded=1'};studio.getAttribute=()=>studio.src||null;studio.contentWindow={postMessage:message=>messages.push(message)};
+context.location.hash='#website-theme';vm.runInContext('render()',context);assert.equal(node('#workspace').hidden,true);assert.equal(node('#studio-workspace').hidden,false);assert.equal(studio.src,'/content-studio.html?embedded=1');assert.equal(node('#page-title').textContent,'Brand & colours');studio.onload();assert.equal(messages.at(-1).panel,'theme');
+context.location.hash='#leads';vm.runInContext('render()',context);assert.equal(node('#studio-workspace').hidden,true);assert.equal(studio.src,'/content-studio.html?embedded=1','Editor remains mounted to preserve drafts');
+context.location.hash='#website-videos';vm.runInContext('render()',context);assert.equal(messages.at(-1).panel,'videos');
+vm.runInContext('staffAccess={admin:false,teacher:"anna"};render()',context);assert.equal(context.location.hash,'class-settings','Teacher cannot open admin content or CRM views');
+console.log('PASS: one dashboard shell routes website tools, preserves editor drafts and restricts teacher navigation.');

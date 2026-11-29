@@ -13,7 +13,7 @@ const browserConfig = JSON.stringify({supabaseUrl: SUPABASE_URL, supabaseKey: SU
 const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'};
 http.createServer(async(req,res)=>{
- if(new URL(req.url,'http://localhost').pathname==='/api/crm'||new URL(req.url,'http://localhost').pathname==='/dashboard'){if(req.url==='/dashboard')req.url='/api/crm?action=page';return crmHandler(req,res);}
+ if(new URL(req.url,'http://localhost').pathname==='/api/crm'||['/dashboard','/backstage'].includes(new URL(req.url,'http://localhost').pathname)){if(req.url==='/dashboard')req.url='/api/crm?action=page';return crmHandler(req,res);}
 
  if (new URL(req.url, 'http://localhost').pathname === '/config.js') {
   res.writeHead(200, {'Content-Type': types['.js'], 'Cache-Control': 'no-store'});

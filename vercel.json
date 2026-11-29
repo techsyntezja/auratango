@@ -24,6 +24,16 @@
       "source": "/studio.html",
       "destination": "/backstage",
       "permanent": true
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/backstage",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard.html",
+      "destination": "/backstage",
+      "permanent": false
     }
   ],
   "headers": [
@@ -52,11 +62,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/content-studio",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/dashboard",
+      "source": "/backstage",
       "destination": "/api/crm?action=page"
     }
   ],
