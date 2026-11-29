@@ -9,7 +9,7 @@ export function createMemberHandler({fetcher=fetch,env=process.env,preview=false
   if(!req.headers.origin||new URL(req.headers.origin).host!==req.headers.host||req.headers['sec-fetch-site']==='cross-site')return send(403,{message:'Same-origin request required'});
   let body=req.body;if(!body){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>510000)return send(413,{message:'Request too large'});}body=JSON.parse(raw||'{}');}else if(typeof body==='string')body=JSON.parse(body);
   if(JSON.stringify(body).length>510000)return send(413,{message:'Request too large'});
-  const {action}=body;if(!['session','send_code','verify','logout','history','profile_save'].includes(action))return send(400,{message:'Unknown account action'});
+  const {action}=body;if(!['session','send_code','verify','logout','history','profile_save','contact_save'].includes(action))return send(400,{message:'Unknown account action'});
   const base=env.SUPABASE_URL,key=env.SUPABASE_PUBLISHABLE_KEY;if(!base||!key)return send(503,{message:'Account sign-in is not configured yet.'});
   const upstream=async(path,payload,token)=>{const result=await fetcher(base.replace(/\/$/,'')+'/auth/v1/'+path,{method:payload?'POST':'GET',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(payload?{body:JSON.stringify(payload)}:{}),signal:AbortSignal.timeout(15000)});const data=await result.json().catch(()=>({}));if(!result.ok){const error=Error(data.msg||data.message||data.error_description||'Sign-in failed. Please retry.');error.status=result.status;throw error;}return data;};
   const saved=readCookies(req);let token=saved[ACCESS];
@@ -26,8 +26,9 @@ export function createMemberHandler({fetcher=fetch,env=process.env,preview=false
   try{if(token)user=await upstream('user',null,token);}catch(error){if(![401,403].includes(error.status))throw error;}
   if(!user&&saved[REFRESH]){try{refreshed=await upstream('token?grant_type=refresh_token',{refresh_token:saved[REFRESH]});token=refreshed.access_token;user=await upstream('user',null,token);}catch(error){if(![400,401,403].includes(error.status))throw error;}}
   if(!user?.email_confirmed_at){sessionCookies(req,res,null);return send(action==='session'?200:401,action==='session'?{user:null}:{message:'Sign in to your account.'});}if(refreshed)sessionCookies(req,res,refreshed);
-  if(action==='history'||action==='profile_save'){
-   const payload=action==='profile_save'?{photo:body.photo||null}:{};
+  if(action==='history'||action==='profile_save'||action==='contact_save'){
+   const payload=action==='profile_save'?{photo:body.photo||null}:action==='contact_save'?{name:String(body.name||'').trim(),phone:String(body.phone||'').trim()}:{};
+   if(action==='contact_save'&&(!payload.name||payload.name.length>120||payload.phone&&!/^\+[1-9]\d{6,14}$/.test(payload.phone)))return send(400,{message:'Enter a name and valid international phone number.'});
    if(typeof payload.photo==='string'&&payload.photo.length>500000)return send(400,{message:'Choose a smaller profile photo.'});
    const response=await fetcher(base.replace(/\/$/,'')+'/rest/v1/rpc/member_portal',{method:'POST',headers:{apikey:key,'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({p_action:action,p_data:payload}),signal:AbortSignal.timeout(15000)});
    const data=await response.json().catch(()=>({}));if(!response.ok)return send(response.status===403?403:400,{message:data.message||'Unable to load your account.'});return send(200,data);

@@ -7,7 +7,7 @@ const end=source.indexOf('/* Source media and editorial narrative retained;',sta
 assert(start>=0&&end>start);
 const context={
  V:{orders:[{id:'order',request:'paid',target:'private',created:'2026-11-27T10:00:00Z',total:200}],requests:[{id:'paid',fullName:'Test Dancer',email:'dancer@example.invalid'},{id:'pending',status:'offered',directPrivate:true}],wallet:[],bookings:[]},
- state:{member:true},L:en=>en,T:en=>en,W:key=>key,ESC:value=>String(value??'').replaceAll('<','&lt;'),I:()=>'',
+ state:{member:true},field:(name,label,type,value,attrs)=>'<input name="'+name+'" value="'+value+'" '+attrs+'>',bookingPhoneField:()=>'<input name="phone"><span>+48</span>',L:en=>en,T:en=>en,W:key=>key,ESC:value=>String(value??'').replaceAll('<','&lt;'),I:()=>'',
  warsawDateTime:()=> '2026-11-27T12:00',itemTitle:()=> 'Private classes',money:value=>value+' zł',dateLabel:value=>value||'',
  A:(path,label)=>'<a href="#'+path+'">'+label+'</a>',plainCard:(title,body,action)=>'<article>'+title+body+action+'</article>',
  memberRequests:()=>'<a href="#/invitation/pending">Review invitation</a>',memberClasses:()=> 'Classes',purchasedPackageCard:()=> 'Package details',studioAddressLink:()=> 'Studio'

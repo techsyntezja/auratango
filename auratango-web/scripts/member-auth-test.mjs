@@ -23,3 +23,10 @@ assert.equal((await run('profile_save',{photo:'data:image/jpeg;base64,YWJj',emai
 assert.deepEqual(JSON.parse(calls.at(-1).options.body),{p_action:'profile_save',p_data:{photo:'data:image/jpeg;base64,YWJj'}});
 assert(calls.filter(c=>c.url.includes('/rest/v1/')).every(c=>c.url.endsWith('/rpc/member_portal')));
 console.log('PASS: customer OTP request/verification, invalid and unverified rejection, session refresh, HttpOnly cookies, logout, CSRF and no CRM access.');
+
+assert.equal((await run('contact_save',{name:'Anna',phone:'+48123456789'})).status,401);
+assert.equal((await run('contact_save',{name:'',phone:'+48123456789'},{cookie:'aura_member_session=member-token'})).status,400);
+assert.equal((await run('contact_save',{name:'Anna',phone:'123'},{cookie:'aura_member_session=member-token'})).status,400);
+assert.equal((await run('contact_save',{name:'Anna',phone:'+48123456789',user_id:'other'},{cookie:'aura_member_session=member-token'})).status,200);
+assert.deepEqual(JSON.parse(calls.at(-1).options.body),{p_action:'contact_save',p_data:{name:'Anna',phone:'+48123456789'}});
+console.log('PASS: contact editing requires verified session, validates name/phone and cannot choose another user.');
