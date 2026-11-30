@@ -4,6 +4,14 @@ Backstage → Email templates manages payment and booking confirmation copy in E
 
 ## Sending
 
+### Request acknowledgments
+
+Apply `supabase/request-receipts.sql` after the transactional-email schema. The main website's trial/class, contact/invitation and checkout request forms now POST to `/api/request`. This saves the validated request before sending a distinct **Request received** email. It never claims a reservation or payment is confirmed. Four new language templates are editable in Backstage alongside the existing confirmations.
+
+Only a newly saved request can create a receipt job. Its recipient and template come from persisted database records, never client-supplied mail HTML or a separate recipient field. Replayed submissions cannot claim another delivery; receipts are limited to one per recipient per 15 minutes in addition to the existing intake limits. A one-use random capability can finish only that request receipt; public callers cannot read the queue, edit templates, prepare arbitrary mail HTML or operate on payment/booking messages. The helpers live in a non-exposed schema and the public RPC wrappers use invoker security.
+
+Mail failures leave the request saved and the job visible/retryable in Backstage. This endpoint uses the existing Resend environment variables. Old requests are not emailed retrospectively. Preview payments remain previews; they may receive a request acknowledgment but never a payment receipt. Validate with `node scripts/request-email-test.mjs` and rollback-only `supabase/tests/request-receipts.sql`.
+
 The server requires `RESEND_API_KEY` and `RESEND_FROM` (the verified sender `info@auratango.com`) in Vercel's Production environment. `EMAIL_SITE_URL` is optional and defaults to `https://auratango.vercel.app`. No secret is included in browser configuration or source control. Supabase SMTP credentials are separate and continue to handle sign-in emails.
 
 Apply `supabase/client-sources.sql` before `supabase/transactional-emails.sql`. Both have been applied to the hosted project. The second script installs eight initial templates without overwriting edits, records the website's language, and installs triggers for future confirmations. It does not send historical messages.

@@ -84,6 +84,9 @@
     }
   ],
   "functions": {
+    "api/request.mjs": {
+      "maxDuration": 60
+    },
     "api/crm.mjs": {
       "includeFiles": "auratango-web/dist/dashboard.html",
       "maxDuration": 60

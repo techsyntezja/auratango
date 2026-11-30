@@ -6,7 +6,7 @@ begin
  select user_id into admin_id from public.cms_admins limit 1;
  if admin_id is null then raise exception 'A staff admin is required for this test';end if;
  perform set_config('request.jwt.claim.sub',admin_id::text,true);
- if jsonb_array_length(public.crm_emails('list')->'templates')<>8 then raise exception 'Admin template list failed';end if;
+ if jsonb_array_length(public.crm_emails('list')->'templates')<>12 then raise exception 'Admin template list failed';end if;
  insert into school_crm.leads(id,name,email,source,email_language) values(lead_id,'Email test','transaction-email-test@example.invalid','Test','uk');
  insert into school_crm.classes(id,group_name,class_type,instructor,room,starts_at,ends_at,capacity) values(class_id,'Test private lesson','Private class','Anna Daniel','Solec',now()+interval '10 days',now()+interval '10 days 1 hour',10);
  insert into school_crm.bookings(id,class_id,lead_id) values(booking_id,class_id,lead_id);

@@ -50,6 +50,10 @@ const memberFetcher=async(url,options={})=>{
 };
 const memberHandler=createMemberHandler({fetcher:memberFetcher,env:{SUPABASE_URL:'http://fixture.invalid',SUPABASE_PUBLISHABLE_KEY:'sb_publishable_fixture'},preview:true});
 http.createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost');
+ if(url.pathname==='/api/request'){
+  res.setHeader('Content-Type','application/json');
+  try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>16000)throw Error('Request too large');}const {kind,data}=JSON.parse(raw||'{}');const name={trial:'crm_trial_inquiry',contact:'crm_contact_inquiry',checkout:'website_checkout_inquiry'}[kind];if(!name)throw Error('Invalid request type');const result=crmEngine.publicRpc('/rest/v1/rpc/'+name,{p_data:data});await saveCrmFixture();return res.end(JSON.stringify({...result,notifications:{sent:0,preview:true}}));}catch(error){res.statusCode=400;return res.end(JSON.stringify({message:error.message}));}
+ }
  if(url.pathname==='/api/member')return memberHandler(req,res);
  if(url.pathname==='/api/discount-preview'){
   res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');
