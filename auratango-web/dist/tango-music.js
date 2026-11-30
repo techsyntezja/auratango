@@ -12,7 +12,7 @@ import {defaultMusic,musicSettings} from './music-settings.js';
  // A modal dialog sits above every body overlay. Keep the sound control in that
  // top layer during the welcome, then return it to the site when it closes.
  function placeControl(){
-  const splash=document.querySelector('dialog.aura-welcome[open]');
+  const splash=document.querySelector('dialog.aura-welcome[open]:not([data-loading-intro])');
   const host=splash||document.body;
   if(button.parentElement!==host)host.append(button);
   button.classList.toggle('on-welcome',!!splash);
@@ -63,7 +63,7 @@ import {defaultMusic,musicSettings} from './music-settings.js';
   if(document.hidden){hiddenPause=true;audio.pause();}
   else if(hiddenPause){hiddenPause=false;try{await audio.play();}catch{stop();}}
  });
- document.addEventListener('play',event=>{if(event.target!==audio&&event.target instanceof HTMLMediaElement&&wanted)stop();},true);
+ document.addEventListener('play',event=>{if(event.target!==audio&&event.target instanceof HTMLMediaElement&&!event.target.hasAttribute('data-aura-intro')&&wanted)stop();},true);
  new MutationObserver(()=>{if(document.querySelector('.modal iframe')&&wanted)stop();}).observe(document.getElementById('modal-root'),{childList:true,subtree:true});
  window.addEventListener('pagehide',stop);
  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});label();
