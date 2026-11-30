@@ -38,7 +38,8 @@
    button.setAttribute('aria-label', `${i + 1}. ${heading}`); button.title = heading;
    button.addEventListener('click', () => show(i), {signal}); nav.append(button); return button;
   });
-  document.body.append(nav); document.body.classList.add('home-slide-mode');
+  // Keep slide state for wheel, swipe and keyboard navigation without a side-dot rail.
+  document.body.classList.add('home-slide-mode');
   const size = () => document.body.style.setProperty('--slide-top', `${Math.ceil(document.querySelector('.header')?.getBoundingClientRect().bottom || 0)}px`);
   size(); const resize = new ResizeObserver(size); const header = document.querySelector('.header'); if (header) resize.observe(header);
   function blocked(event) { return !!document.querySelector('dialog[open],#modal-root .modal') || !!event.target.closest('input,textarea,select,[contenteditable=true],.home-slide-dots,.mobile-nav'); }
