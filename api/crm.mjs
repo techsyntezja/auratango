@@ -1,4 +1,6 @@
 import {readFile} from 'node:fs/promises';
+import {renderEmail,validateEmailTemplate,sampleEmailData} from '../auratango-web/dist/email-templates.js';
+import {dispatchConfirmationEmails} from '../auratango-web/server/confirmation-emails.mjs';
 const COOKIE='aura_crm_session', REFRESH='aura_crm_refresh';
 const actions=new Set(['load','lead_save','note','class_save','book','cancel','attendance','convert','membership','discount_list','discount_save','discount_toggle','website_confirm','website_decline']);
 function cookies(req){return Object.fromEntries(String(req.headers.cookie||'').split(';').filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),decodeURIComponent(x.slice(i+1))];}));}
@@ -61,8 +63,18 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
     return send(200,{name,url:base.replace(/\/$/,'')+'/storage/v1'+signed.url});
    }
    if(!access.admin)return send(403,{message:'School administrator access required.'});
+   const emailRpc=(action,data={})=>upstream('/rest/v1/rpc/crm_emails',token,{method:'POST',body:JSON.stringify({p_action:action,p_data:data})});
+   if(action==='email_list'&&req.method==='POST')return send(200,{...await emailRpc('list'),configured:Boolean(env.RESEND_API_KEY&&env.RESEND_FROM)});
+   if(['email_save','email_preview'].includes(action)&&req.method==='POST'){
+    let template;try{template=validateEmailTemplate(payload.payload||{});}catch(error){return send(400,{message:error.message});}
+    if(action==='email_preview')return send(200,renderEmail(template,sampleEmailData,{siteUrl:env.EMAIL_SITE_URL||'https://auratango.vercel.app'}));
+    return send(200,await emailRpc('save',template));
+   }
+   if(action==='email_retry'&&req.method==='POST')return send(200,await dispatchConfirmationEmails({rpc:emailRpc,fetcher,env,id:payload.payload?.id,limit:payload.payload?.id?1:2}));
    if(!actions.has(action)||req.method!=='POST')return send(400,{message:'Unknown CRM action'});
-   return send(200,await upstream((action.startsWith('discount_')?'/rest/v1/rpc/crm_discounts':'/rest/v1/rpc/crm_staff'),token,{method:'POST',body:JSON.stringify({p_action:action,p_data:payload.payload||{}})}));
+   const result=await upstream((action.startsWith('discount_')?'/rest/v1/rpc/crm_discounts':'/rest/v1/rpc/crm_staff'),token,{method:'POST',body:JSON.stringify({p_action:action,p_data:payload.payload||{}})});
+   if(['book','website_confirm'].includes(action)&&result?.id){try{result.notifications=await dispatchConfirmationEmails({rpc:emailRpc,fetcher,env,entities:[result.id,result.booking_id].filter(Boolean)});}catch{result.notifications={pending:true,message:'Confirmation saved. Email is queued; check Email templates for delivery status.'};}}
+   return send(200,result);
   }catch(error){const status=error.status===400?400:error.status===401?401:error.status===403?403:500;return send(status,{message:status===500?'Unable to complete this request. Please retry.':error.message});}
  };
 }

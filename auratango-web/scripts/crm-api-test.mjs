@@ -1,3 +1,4 @@
+import {defaultEmailTemplates} from '../dist/email-templates.js';
 import assert from 'node:assert/strict';
 import {createHandler} from '../../api/crm.mjs';
 const calls=[];let admin=true,teacher=null;
@@ -17,6 +18,7 @@ assert.equal((await run('studio_request',{...shared,payload:{path:'/rest/v1/site
 assert.equal((await run('studio_request',{...shared,payload:{path:'/auth/v1/user',method:'GET'}})).status,400);
 assert.equal((await run('studio_upload',{...shared,payload:{extension:'png'}})).status,200);
 assert.equal((await run('studio_upload',{...shared,payload:{extension:'mp3',size:6649774}})).status,200);
+assert.ok(calls.some(c=>/sign\/site-media\/[^/]+\.mp3$/.test(c.url)));
 assert.equal((await run('studio_upload',{...shared,payload:{extension:'mp3',size:10485761}})).status,400);
 assert.equal((await run('studio_upload',{...shared,payload:{extension:'mp3'}})).status,400);
 assert.equal((await run('studio_upload',{payload:{extension:'mp3',size:5000}})).status,401);
@@ -33,3 +35,7 @@ assert.equal((await run('discount_list',shared)).status,200);
 assert(calls.some(c=>c.url.endsWith('/rpc/crm_discounts')&&JSON.parse(c.options.body).p_action==='discount_list'));
 const signedOut=await run('logout',{cookie:'aura_crm_session=test-token'});assert(signedOut.headers['Set-Cookie'].every(c=>c.includes('Max-Age=0')));
 console.log('PASS: server rejects anonymous, non-admin and cross-origin requests; rechecks role for reads; HttpOnly secure session; sign-out clears cookies; shared editor session and teacher restrictions preserved.');
+
+admin=false;teacher='anna';for(const action of ['email_list','email_save','email_preview','email_retry'])assert.equal((await run(action,{...shared,payload:defaultEmailTemplates[0]})).status,403);
+admin=true;teacher=null;assert.equal((await run('email_preview',{...shared,payload:defaultEmailTemplates[0]})).body.html.includes('auratango-logo-transparent.png'),true);assert.equal((await run('email_save',{...shared,payload:{...defaultEmailTemplates[0],body:'{{secret}}'}})).status,400);assert.equal((await run('email_retry',shared)).body.pending,true);assert.equal((await run('email_list')).status,401);
+console.log('PASS: email management is admin-only, validates placeholders, previews safely and leaves unconfigured messages queued.');
