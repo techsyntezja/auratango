@@ -1,3 +1,4 @@
+import {setupMusicPanel} from './admin-music.js';
 import {classStudios,classesAtStudio,classStudio as classStudioForOverview} from './class-studios.js';
 import {configured,staffSession,logout,load,save,upload} from './cms-api.js';
 import {finderVideoUrl,youtubeVideoId} from './finder-videos.js';
@@ -10,10 +11,10 @@ function status(text){$('#status').textContent=text;const feedback=$('#edit-feed
 function send(){frame.contentWindow?.postMessage({type:'aura-content',content:draft},location.origin);}
 function preview(){frame.src='index.html?cms=1#'+$('#route').value;}
 function update(){dirty=true;notifyWorkspace('aura-admin-dirty',{dirty:true});send();status(authenticated?'Unsaved draft changes.':'Local preview — changes are temporary.');changes();}
-function changes(){let total=0;const list=$('#change-list');list.replaceChildren();for(const [context,edits]of Object.entries(draft.edits||{}))for(const edit of Object.values(edits)){total++;const row=document.createElement('div');row.className='change';row.textContent=context+' · '+edit.kind+' · '+edit.value;list.append(row);}$('#count').textContent=total+' content changes plus '+Object.keys(draft.theme||{}).length+' brand colours and '+Object.values(draft.finderVideos||{}).reduce((count,links)=>count+Object.keys(links).length,0)+' video links.';}
+function changes(){let total=0;const list=$('#change-list');list.replaceChildren();for(const [context,edits]of Object.entries(draft.edits||{}))for(const edit of Object.values(edits)){total++;const row=document.createElement('div');row.className='change';row.textContent=context+' · '+edit.kind+' · '+edit.value;list.append(row);}$('#count').textContent=total+' content changes plus '+Object.keys(draft.theme||{}).length+' brand colours and '+Object.values(draft.finderVideos||{}).reduce((count,links)=>count+Object.keys(links).length,0)+' video links'+(draft.music?' and website music settings.':'.');}
 const embeddedStudio=window.parent!==window;
 function notifyWorkspace(type,detail={}){if(embeddedStudio)window.parent.postMessage({type,...detail},location.origin);}
-function selectStudioPanel(panel){if(!authenticated||!['editor','theme','videos','teacher-settings','changes'].includes(panel))return;if(!workspaceAccess.admin&&panel!=='teacher-settings')return;const selected=document.querySelector('[data-tab="'+panel+'"]');if(selected&&!selected.classList.contains('active'))selected.click();}
+function selectStudioPanel(panel){if(!authenticated||!['editor','theme','videos','music','teacher-settings','changes'].includes(panel))return;if(!workspaceAccess.admin&&panel!=='teacher-settings')return;const selected=document.querySelector('[data-tab="'+panel+'"]');if(selected&&!selected.classList.contains('active'))selected.click();}
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==window.parent||!embeddedStudio)return;if(event.data?.type==='aura-admin-panel')selectStudioPanel(event.data.panel);if(event.data?.type==='aura-admin-refresh'){if(dirty||hasUnsavedTeacherSettings())status('Save or publish your changes before refreshing.');else resumeStaffEditor();}});
 function openWorkspace(){
   if(!authenticated||(!workspaceAccess.admin&&!workspaceAccess.teacher))return;
@@ -21,7 +22,7 @@ function openWorkspace(){
   $('#auth').hidden=true;$('#workspace').hidden=false;$('#logout').hidden=!authenticated;
 
   $('#save').disabled=$('#publish').disabled=!authenticated;
-  if(workspaceAccess.admin){preview();renderVideoFields();changes();notifyWorkspace('aura-admin-ready');return;}
+  if(workspaceAccess.admin){preview();renderVideoFields();renderMusicFields();changes();notifyWorkspace('aura-admin-ready');return;}
   $('.toolbar').hidden=true;
   document.querySelectorAll('[data-tab]:not([data-tab=teacher-settings])').forEach(button=>button.hidden=true);
   $('[data-tab=teacher-settings]').click();notifyWorkspace('aura-admin-ready');
@@ -57,7 +58,8 @@ $('#edit-form').onsubmit=e=>{e.preventDefault();const edits=[];for(const input o
 $('#reset-field').onclick=()=>{for(const choice of editChoices){const edits=draft.edits?.[editContext];if(!edits)continue;delete edits[fieldKey(choice)];if(edits[choice.key]?.kind===choice.kind)delete edits[choice.key];}dirty=true;preview();changes();$('#edit-form').hidden=true;status('Section restored in draft. Save and publish to make this change live.');};
 async function persist(publish){const buttons=[$('#save'),$('#publish')];buttons.forEach(b=>b.disabled=true);try{await save(draft,publish);dirty=false;notifyWorkspace('aura-admin-dirty',{dirty:false});if(publish)published=structuredClone(draft);status(publish?'Published. Your changes are now available on the website.':'Draft saved. The public website has not changed.');}catch(error){status(error.message);}finally{buttons.forEach(b=>b.disabled=false);}}
 $('#save').onclick=()=>persist(false);$('#publish').onclick=()=>persist(true);
-for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==button.dataset.tab);if(button.dataset.tab==='teacher-settings')openClassSettings();};
+for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==button.dataset.tab);if(button.dataset.tab==='teacher-settings')openClassSettings();if(button.dataset.tab==='music')renderMusicFields();else document.getElementById('music-preview').pause();};
+const renderMusicFields=setupMusicPanel({getDraft:()=>draft,update,status});
 const videoSlots = {
   partnered:'Partner dancing', ladies:'Ladies’ Solo', experienced:'I already dance',
   return:'I am coming back', auratouch:'AuraTouch', private:'Private classes · Anna',
@@ -104,7 +106,7 @@ $('#video-form').onsubmit = event => {
 };
 const colours={'--paper':['Background','#f8efe5'],'--wine':['Brand burgundy','#741522'],'--coral':['Accent','#8b2436'],'--ink':['Text','#231317'],'--deep':['Deep background','#1b090e'],'--muted':['Muted text','#675056']};
 for(const [key,[title,value]]of Object.entries(colours)){const label=document.createElement('label');label.textContent=title;const input=document.createElement('input');input.type='color';input.value=value;input.oninput=()=>{draft.theme||={};draft.theme[key]=input.value;update();};label.append(input);$('#colours').append(label);}
-$('#restore').onclick=()=>{draft=structuredClone(published);dirty=true;preview();renderVideoFields();changes();status('Published content restored to your draft. Save to keep it.');};
+$('#restore').onclick=()=>{draft=structuredClone(published);dirty=true;preview();renderVideoFields();renderMusicFields();changes();status('Published content restored to your draft. Save to keep it.');};
 $('#export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='auratango-content.json';a.click();URL.revokeObjectURL(url);};
 window.addEventListener('beforeunload',e=>{if(dirty||hasUnsavedTeacherSettings()){e.preventDefault();e.returnValue='';}});
 if(configured){$('#setup').hidden=true;}

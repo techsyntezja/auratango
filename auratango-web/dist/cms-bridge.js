@@ -14,6 +14,7 @@ function language(){return document.documentElement.lang || 'en';}
 function context(){return (location.hash || '#/')+'|'+language();}
 function find(key){let node=document.getElementById('app');for(const i of key.split('.'))node=node?.children[Number(i)];return node;}
 function apply(){
+  if(Object.hasOwn(content,'music'))window.auraSetMusicSettings?.(content.music);
   for (const link of document.querySelectorAll('#modal-root [data-finder-video]')) {
     const href = finderVideoUrl(content.finderVideos, language(), link.dataset.finderVideo, link.dataset.videoId);
     if (href && link.getAttribute('href') !== href) link.setAttribute('href', href);

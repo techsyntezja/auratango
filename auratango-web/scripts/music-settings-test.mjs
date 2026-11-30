@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {musicSettings,defaultMusic} from '../dist/music-settings.js';
+assert.deepEqual(musicSettings(),defaultMusic);
+const storage='https://project.supabase.co';
+const uploaded=storage+'/storage/v1/object/public/site-media/1234-abcd.mp3';
+assert.equal(musicSettings({src:uploaded,volume:65,enabled:false,autoplay:false},storage).src,uploaded);
+assert.equal(musicSettings({enabled:false}).enabled,false);
+assert.throws(()=>musicSettings({src:'javascript:alert(1)'},storage));
+assert.throws(()=>musicSettings({src:'https://untrusted.example/track.mp3'},storage));
+assert.throws(()=>musicSettings({src:storage+'/storage/v1/object/public/site-media/../secret.mp3'},storage));
+assert.throws(()=>musicSettings({volume:101}));
+assert.throws(()=>musicSettings({volume:-1}));
+console.log('PASS: music defaults, uploaded source allowlist, volume and disabled/autoplay settings.');

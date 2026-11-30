@@ -46,3 +46,11 @@ export async function upload(file) {
   if(!response.ok)throw Error('Image upload failed. Please retry.');
   return config.supabaseUrl.replace(/\/$/,'')+'/storage/v1/object/public/site-media/'+signed.name;
 }
+export async function uploadMusic(file){
+ if(!/\.mp3$/i.test(file.name)||!['audio/mpeg','audio/mp3',''].includes(file.type))throw Error('Choose an MP3 audio file.');
+ if(!file.size||file.size>10*1024*1024)throw Error('Music files must be under 10 MB.');
+ const signed=await staffSession('studio_upload',{extension:'mp3',size:file.size});
+ const response=await fetch(signed.url,{method:'PUT',headers:{apikey:config.supabaseKey,'Content-Type':'audio/mpeg'},body:file});
+ if(!response.ok)throw Error('Music upload failed. Please retry.');
+ return config.supabaseUrl.replace(/\/$/,'')+'/storage/v1/object/public/site-media/'+signed.name;
+}

@@ -52,8 +52,9 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
     return send(200,await upstream(path,token,{method,...(method==='PATCH'?{body:JSON.stringify(input.body),headers:{Prefer:'return=representation'}}:{})}));
    }
    if(action==='studio_upload'&&req.method==='POST'){
-    if(!access.admin)return send(403,{message:'Only administrators can upload website images'});
-    const extension=payload.payload?.extension;if(!['jpeg','png','webp','gif'].includes(extension))return send(400,{message:'Unsupported image type'});
+    if(!access.admin)return send(403,{message:'Only administrators can upload website media'});
+    const extension=payload.payload?.extension;if(!['jpeg','png','webp','gif','mp3'].includes(extension))return send(400,{message:'Unsupported media type'});
+    if(extension==='mp3'&&(!Number.isInteger(payload.payload?.size)||payload.payload.size<=0||payload.payload.size>10485760))return send(400,{message:'MP3 files must be under 10 MB'});
     const name=crypto.randomUUID()+'.'+extension;
     const signed=await upstream('/storage/v1/object/upload/sign/site-media/'+name,token,{method:'POST',body:'{}'});
     if(!signed.url?.startsWith('/object/upload/sign/site-media/'))return send(502,{message:'Unable to prepare upload'});
