@@ -1,8 +1,8 @@
-// First-visit welcome using the supplied four-second logo film.
+// First-visit welcome using the supplied three-second logo film.
 (() => {
  if(window.parent!==window||location.search.includes('cms=')||!['','#/'].includes(location.hash)||!['/','/index.html'].includes(location.pathname))return;
  const preview=new URLSearchParams(location.search).get('welcome')==='preview';
- const key='aura-welcome-seen-v12';
+ const key='aura-welcome-seen-v15';
  try{if(!preview&&sessionStorage.getItem(key))return;if(!preview)sessionStorage.setItem(key,'1');}catch{}
  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.dataset.motion==='reduced';
  const style=document.createElement('style');
@@ -16,7 +16,7 @@
  document.head.append(style);
  const splash=document.createElement('dialog');splash.className='aura-welcome';splash.setAttribute('aria-label','AuraTango');
  splash.setAttribute('data-loading-intro','');
- splash.innerHTML=reduced?'<img class="aura-welcome-film" src="/media/welcome-logo-poster.jpg?v=12" alt="AuraTango" width="720" height="640">':'<video class="aura-welcome-film" data-aura-intro muted playsinline preload="auto" poster="/media/welcome-logo-poster.jpg?v=12" aria-label="AuraTango logo reveal" width="720" height="640"><source src="/media/welcome-logo-reveal.mp4?v=12" type="video/mp4"></video>';
+ splash.innerHTML=reduced?'<img class="aura-welcome-film" src="/media/welcome-logo-poster.jpg?v=15" alt="AuraTango" width="1216" height="1080">':'<video class="aura-welcome-film" data-aura-intro muted playsinline preload="auto" poster="/media/welcome-logo-poster.jpg?v=15" aria-label="AuraTango logo reveal" width="1216" height="1080"><source src="/media/welcome-logo-reveal.mp4?v=15" type="video/mp4"></video>';
  document.body.append(splash);
  let closed=false,exitTimer,watchdog;
  const previousOverflow=document.body.style.overflow,video=splash.querySelector('video');
@@ -30,7 +30,7 @@
   video.muted=true;
   video.addEventListener('ended',()=>{exitTimer=setTimeout(dismiss,200);},{once:true});
   video.addEventListener('error',dismiss,{once:true});
-  video.play().catch(()=>{video.poster='/media/welcome-logo-poster.jpg?v=12';exitTimer=setTimeout(dismiss,1600);});
+  video.play().catch(()=>{video.poster='/media/welcome-logo-poster.jpg?v=15';exitTimer=setTimeout(dismiss,1600);});
  }
  else exitTimer=setTimeout(dismiss,800);
  watchdog=setTimeout(dismiss,reduced?1200:10000);
