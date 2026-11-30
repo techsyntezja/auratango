@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {renderEmail,validateEmailTemplate,sampleEmailData} from '../auratango-web/dist/email-templates.js';
-import {dispatchConfirmationEmails} from '../auratango-web/server/confirmation-emails.mjs';
+import {dispatchConfirmationEmails,sendTestEmail} from '../auratango-web/server/confirmation-emails.mjs';
 const COOKIE='aura_crm_session', REFRESH='aura_crm_refresh';
 const actions=new Set(['load','lead_save','note','class_save','book','cancel','attendance','convert','membership','discount_list','discount_save','discount_toggle','website_confirm','website_decline']);
 function cookies(req){return Object.fromEntries(String(req.headers.cookie||'').split(';').filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),decodeURIComponent(x.slice(i+1))];}));}
@@ -65,6 +65,11 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
    if(!access.admin)return send(403,{message:'School administrator access required.'});
    const emailRpc=(action,data={})=>upstream('/rest/v1/rpc/crm_emails',token,{method:'POST',body:JSON.stringify({p_action:action,p_data:data})});
    if(action==='email_list'&&req.method==='POST')return send(200,{...await emailRpc('list'),configured:Boolean(env.RESEND_API_KEY&&env.RESEND_FROM)});
+   if(action==='email_test'&&req.method==='POST'){
+    let template;try{template=validateEmailTemplate(payload.payload||{});}catch(error){return send(400,{message:error.message});}
+    if(!user.email||!user.email_confirmed_at)return send(400,{message:'A verified administrator email is required for a test.'});
+    return send(200,await sendTestEmail({template,recipient:user.email,fetcher,env}));
+   }
    if(['email_save','email_preview'].includes(action)&&req.method==='POST'){
     let template;try{template=validateEmailTemplate(payload.payload||{});}catch(error){return send(400,{message:error.message});}
     if(action==='email_preview')return send(200,renderEmail(template,sampleEmailData,{siteUrl:env.EMAIL_SITE_URL||'https://auratango.vercel.app'}));

@@ -21,3 +21,5 @@ Apply `supabase/client-sources.sql` before `supabase/transactional-emails.sql`. 
 `node scripts/confirmation-emails-test.mjs`, `node scripts/crm-api-test.mjs`, `node scripts/public-checkout-test.mjs`, and the rollback-only `supabase/tests/transactional-emails.sql` cover rendering, injection escaping, authorisation, configuration failures, provider failures, deduplication, frozen retries, language selection and preview-versus-confirmed events.
 
 A branded example message was accepted by Resend's designated `delivered+auratango-templates@resend.dev` test mailbox. No test confirmation was sent to a customer. The local preview intentionally has no sending credentials.
+
+Backstage also offers Send test to my email. It sends the current preview, marked [TEST] with sample details, only to the verified signed-in administrator address. It creates no booking or payment. Provider errors identify invalid keys, sender permissions, format problems and rate limits without exposing secrets.

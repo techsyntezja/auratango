@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {defaultEmailTemplates,renderEmail,validateEmailTemplate,sampleEmailData} from '../dist/email-templates.js';
-import {dispatchConfirmationEmails} from '../server/confirmation-emails.mjs';
+import {dispatchConfirmationEmails,sendTestEmail} from '../server/confirmation-emails.mjs';
 for(const t of defaultEmailTemplates){const m=renderEmail(t,sampleEmailData);assert(m.html.includes('/auratango-logo-transparent.png'));assert(m.html.includes('#741522'));assert(!m.text.includes('{{'));assert(m.html.includes('lang="'+t.language+'"'));}
 const template=defaultEmailTemplates[0];
 assert(renderEmail({...template,body:'{{name}}'}, {name:'<script>alert(1)</script>'}).html.includes('&lt;script&gt;'));
@@ -17,3 +17,9 @@ claimCount=0;finished=[];job.message={subject:'Frozen',html:'Frozen body',text:'
 await dispatchConfirmationEmails({rpc,fetcher,env});assert.equal(JSON.parse(requests.at(-1).options.body).subject,'Frozen');
 claimCount=0;finished=[];const failed=await dispatchConfirmationEmails({rpc,fetcher:async()=>Response.json({message:'rate limit'},{status:429}),env});assert.equal(failed.failed,1);assert(finished[0].error.includes('rate limit'));assert(!finished[0].provider_id);
 console.log('PASS: four-language branded emails, escaping, template validation, HTTPS account link, frozen retries, idempotency, provider failure and missing configuration.');
+const sample=await sendTestEmail({template,recipient:'admin@example.invalid',fetcher,env});
+assert.equal(sample.accepted,true);const sampleRequest=JSON.parse(requests.at(-1).options.body);
+assert.deepEqual(sampleRequest.to,['admin@example.invalid']);assert(sampleRequest.subject.startsWith('[TEST]'));assert(sampleRequest.text.includes('sample details only'));
+await assert.rejects(()=>sendTestEmail({template,recipient:'admin@example.invalid',env,fetcher:async()=>Response.json({name:'invalid_api_key'},{status:401})}),/API key/);
+await assert.rejects(()=>sendTestEmail({template,recipient:'admin@example.invalid',env,fetcher:async()=>Response.json({},{status:403})}),/verified sender/);
+console.log('PASS: clearly marked test emails and actionable provider configuration errors.');
