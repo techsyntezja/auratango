@@ -71,15 +71,15 @@ create trigger booking_confirmation_email after insert or update of status on sc
 
 create or replace function public.crm_emails(p_action text,p_data jsonb default '{}') returns jsonb
 language plpgsql security definer set search_path='' as $$
-declare row school_crm.email_outbox; t school_crm.email_templates;v_ids uuid[];
+declare row school_crm.email_outbox; v_template school_crm.email_templates;v_ids uuid[];
 begin
  if auth.uid() is null or not exists(select 1 from public.cms_admins where user_id=auth.uid()) then raise exception 'Administrator access required' using errcode='42501';end if;
  if length(p_data::text)>100000 then raise exception 'Input too large';end if;
- if p_action='list' then return jsonb_build_object('templates',(select coalesce(jsonb_agg(t order by kind,language),'[]') from school_crm.email_templates t),'log',(select coalesce(jsonb_agg(x),'[]') from (select id,kind,recipient,language,status,attempts,error,created_at,sent_at from school_crm.email_outbox order by created_at desc limit 50)x),'pending',(select count(*) from school_crm.email_outbox where status in ('pending','failed','sending')));
+ if p_action='list' then return jsonb_build_object('templates',(select coalesce(jsonb_agg(template_row order by template_row.kind,template_row.language),'[]') from school_crm.email_templates template_row),'log',(select coalesce(jsonb_agg(x),'[]') from (select id,kind,recipient,language,status,attempts,error,created_at,sent_at from school_crm.email_outbox order by created_at desc limit 50)x),'pending',(select count(*) from school_crm.email_outbox where status in ('pending','failed','sending')));
  elsif p_action='save' then
   if coalesce(length(trim(p_data->>'subject')),0) not between 1 and 180 or position(E'\n' in p_data->>'subject')>0 or position(E'\r' in p_data->>'subject')>0 or coalesce(length(trim(p_data->>'heading')),0) not between 1 and 180 or coalesce(length(trim(p_data->>'body')),0) not between 1 and 6000 or coalesce(length(trim(p_data->>'button_label')),0) not between 1 and 60 or coalesce(length(p_data->>'footer'),0)>600 then raise exception 'Check email copy lengths';end if;
-  update school_crm.email_templates set subject=trim(p_data->>'subject'),heading=trim(p_data->>'heading'),body=trim(p_data->>'body'),button_label=trim(p_data->>'button_label'),footer=coalesce(p_data->>'footer',''),enabled=coalesce((p_data->>'enabled')::boolean,false),revision=revision+1,updated_at=now() where kind=p_data->>'kind' and language=p_data->>'language' and revision=(p_data->>'revision')::integer returning * into t;
-  if not found then raise exception 'Template changed. Reload before saving.';end if;return to_jsonb(t);
+  update school_crm.email_templates set subject=trim(p_data->>'subject'),heading=trim(p_data->>'heading'),body=trim(p_data->>'body'),button_label=trim(p_data->>'button_label'),footer=coalesce(p_data->>'footer',''),enabled=coalesce((p_data->>'enabled')::boolean,false),revision=revision+1,updated_at=now() where kind=p_data->>'kind' and language=p_data->>'language' and revision=(p_data->>'revision')::integer returning * into v_template;
+  if not found then raise exception 'Template changed. Reload before saving.';end if;return to_jsonb(v_template);
  elsif p_action='claim' then
   select coalesce(array_agg(value::uuid),'{}') into v_ids from jsonb_array_elements_text(coalesce(p_data->'entities','[]'));
   update school_crm.email_outbox set status='review',error='Automatic retry window ended; review in Resend before resending' where status in ('pending','failed','sending') and first_attempt_at<now()-interval '23 hours';
