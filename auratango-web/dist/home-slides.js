@@ -20,14 +20,18 @@
    index = Math.max(0, Math.min(index, panels.length - 1));
    if (index === active && panels[index].classList.contains('slide-active')) return;
    const previous = panels[active];
+   const direction = index > active ? 1 : -1;
    if (previous.contains(document.activeElement)) document.activeElement.blur();
    active = index; lockedUntil = performance.now() + (reduced() ? 200 : 850);
    panels.forEach((panel, i) => {
+    panel.style.setProperty('--slide-direction', String(direction));
+    panel.classList.toggle('slide-before', i < active);
     panel.classList.toggle('slide-active', i === active); panel.inert = i !== active;
     panel.setAttribute('aria-hidden', String(i !== active));
     buttons[i].setAttribute('aria-current', i === active ? 'step' : 'false');
    });
    const panel = panels[active];
+   panel.classList.add('section-arrived');
    panel.querySelectorAll('.reveal,.editorial-reveal').forEach(el => el.classList.add('visible','motion-shown'));
    if (focus) { panel.tabIndex = -1; panel.focus({preventScroll:true}); }
   }
@@ -75,7 +79,7 @@
   show(0);
   dispose = () => {
    controller.abort(); resize.disconnect(); nav.remove(); document.body.classList.remove('home-slide-mode'); document.body.style.removeProperty('--slide-top');
-   panels.forEach(panel => { panel.classList.remove('home-slide','slide-active'); panel.inert=false; panel.removeAttribute('aria-hidden'); });
+   panels.forEach(panel => { panel.classList.remove('home-slide','slide-active','slide-before'); panel.style.removeProperty('--slide-direction'); panel.inert=false; panel.removeAttribute('aria-hidden'); });
   };
  }
  new MutationObserver(setup).observe(document.getElementById('app'), {childList:true}); setup();

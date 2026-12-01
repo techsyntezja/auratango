@@ -1,4 +1,20 @@
 body.home-slide-mode{overflow:hidden}
+.home-slide-mode .rouge-hero{overflow:hidden!important}
+.home-slide-mode .rouge-hero-inner{min-height:0!important;height:100%!important}
+.home-slide-mode .rouge-copy{width:65%!important;max-width:800px!important;padding-block:18px!important}
+.home-slide-mode .rouge-copy h1{font-size:clamp(32px,6.8vh,76px)!important;line-height:1.08!important}
+.home-slide-mode .rouge-copy>p{font-size:clamp(14px,2.2vh,20px)!important;line-height:1.65!important;margin-top:18px!important}
+.home-slide-mode .rouge-copy .eyebrow{margin-bottom:18px!important}
+.home-slide-mode .rouge-actions{margin-top:20px!important}
+.home-slide-mode .home-paths.star-carpet-section{padding-bottom:24px!important}
+@media(max-width:700px){.home-slide-mode .rouge-copy{width:100%!important}.home-slide-mode .rouge-copy h1{font-size:clamp(30px,5.8vh,48px)!important}.home-slide-mode .hero-film-tile{display:none}.home-slide-mode .rouge-reassurance{font-size:13px!important}}
+.home-slide-mode .home-slide{translate:0 100dvh!important;transition:translate .9s cubic-bezier(.76,0,.24,1),visibility .9s!important;opacity:1!important}
+.home-slide-mode .home-slide.slide-before{translate:0 -100dvh!important}
+.home-slide-mode .home-slide.slide-active{translate:0 0!important}
+.home-slide-mode .section-flow>.wrap{translate:none!important;transition:none!important}
+.home-slide-mode .home-slide>.wrap{padding-right:var(--wrap-padding,38px)}
+@media(prefers-reduced-motion:reduce){.home-slide-mode .home-slide{transition:none!important}}
+html[data-motion=reduced].home-slide-mode .home-slide{transition:none!important}
 .home-slide-mode #main{position:fixed;inset:var(--slide-top,84px) 0 0;height:auto;overflow:hidden}
 .home-slide-mode .home-slide{position:fixed!important;inset:var(--slide-top,84px) 0 0!important;width:100%;height:calc(100dvh - var(--slide-top,84px));min-height:0!important;margin:0!important;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;pointer-events:none;translate:0 28px;transition:opacity .65s ease,translate .8s cubic-bezier(.22,1,.36,1),visibility .8s;padding-block:clamp(24px,5vh,60px)}
 .home-slide-mode .home-slide.slide-active{visibility:visible;opacity:1;translate:0 0;pointer-events:auto;z-index:1}

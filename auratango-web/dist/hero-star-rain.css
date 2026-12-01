@@ -1,0 +1,4 @@
+.rouge-hero>.hero-star-rain{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;mix-blend-mode:screen;background:transparent;border:0}
+.rouge-hero>.hero-star-rain[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.rouge-hero>.hero-star-rain{display:none}}
+html[data-motion=reduced] .rouge-hero>.hero-star-rain{display:none}

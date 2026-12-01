@@ -12,3 +12,12 @@ body .page-enter{animation:none}
 @media(max-width:600px){.js #main .editorial-reveal:not(.motion-shown){translate:0 20px}}
 @media(prefers-reduced-motion:reduce){.js #main .editorial-reveal{opacity:1!important;translate:none!important;transition:none!important}::view-transition-group(aura-page),::view-transition-old(aura-page),::view-transition-new(aura-page){animation:none!important}}
 html[data-motion=reduced] #main .editorial-reveal{opacity:1!important;translate:none!important;transition:none!important}
+/* A gentle rising sheet and slow photographs, with ordinary page scrolling. */
+.section-flow>.wrap{transition:translate 1.25s cubic-bezier(.22,1,.36,1)}
+.js .section-flow:not(.section-arrived)>.wrap{translate:0 48px}
+.section-flow.section-arrived>.wrap{translate:0 0}
+#main .flow-photo{translate:0 var(--photo-drift,0px);scale:1.065}
+@media(max-width:700px){.js .section-flow:not(.section-arrived)>.wrap{translate:0 26px}#main .flow-photo{scale:1.08}}
+@media(prefers-reduced-motion:reduce){.section-flow>.wrap{translate:none!important;transition:none!important}#main .flow-photo{translate:none!important;scale:none!important}}
+html[data-motion=reduced] .section-flow>.wrap{translate:none!important;transition:none!important}
+html[data-motion=reduced] #main .flow-photo{translate:none!important;scale:none!important}
