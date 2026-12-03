@@ -35,6 +35,20 @@ body .notice{background:linear-gradient(120deg,var(--paper),color-mix(in srgb,va
 .footer a.text-link:has(.social-icon):hover{background:#fff3e81c;translate:0 -2px}
 .footer .logo .brand-mark{filter:brightness(0) saturate(100%) invert(92%) sepia(14%) saturate(370%) hue-rotate(334deg) brightness(103%) contrast(98%)}
 .header .nav-actions select.language-trigger{width:74px;min-width:0;max-width:74px;padding-inline:12px}
+@media(max-width:700px){
+ body .header .nav-actions .nav-user{display:inline-flex!important;width:36px;min-width:36px;min-height:42px;justify-content:center;padding:6px!important}
+ body .header .nav-actions .nav-user span{display:none}
+ body .header .nav-actions .nav-user .icon{width:22px;height:22px}
+ body .header .nav-actions select.language-trigger{width:60px;min-width:60px;padding-inline:6px}
+ body .header .nav{gap:6px}
+ body .header .nav-actions{gap:3px}
+}
+@media(max-width:380px){
+ body .header .logo{gap:4px;min-width:0}
+ body .header .logo .brand-mark{width:28px;height:36px}
+ body .header .logo-text{font-size:1.25rem}
+ body .header .logo-text small{font-size:6px;letter-spacing:.06em}
+}
 .footer .footer-grid{gap:32px}
 @media(max-width:700px){.footer{padding-block:28px}.footer .footer-grid{gap:24px}}
 @media print{.header{box-shadow:none;backdrop-filter:none}body :is(.card,.class-card,.essay-card,.post-card,.booking-panel,.order-summary,.checkout-main){box-shadow:none;background:#fff}}
