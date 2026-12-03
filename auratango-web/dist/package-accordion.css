@@ -55,7 +55,7 @@ html[data-motion=reduced] .package-accordion::details-content{transition:none!im
  .package-accordion-body{padding:20px 16px}
  .package-accordion-body>.course-card{grid-template-columns:1fr 1fr;gap:18px}
  .package-accordion-body .course-packages{grid-template-columns:repeat(3,minmax(205px,1fr));overflow-x:auto;padding:14px 4px 10px;scroll-snap-type:x proximity}
- .package-accordion-body .course-package{scroll-snap-align:start}
+ .package-accordion-body .course-package-choice{scroll-snap-align:start}
  .package-accordion-body>.course-card>.course-details-link{grid-column:1;grid-row:3}
  .package-accordion-body>.course-card>button:not(.course-details-link){grid-column:2;grid-row:3}
  .package-accordion-body>.course-card>.course-result{grid-column:1/-1;grid-row:4}
