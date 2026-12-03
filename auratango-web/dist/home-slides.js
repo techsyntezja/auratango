@@ -9,8 +9,10 @@
   const panels = [...main.children].filter(el => el.tagName === 'SECTION' && !el.hidden);
   panels.push(...document.querySelectorAll('#app > section:not([hidden])'));
   const footer = document.querySelector('#app > footer');
-  if (footer) panels.push(footer);
   if (panels.length < 2) return;
+  // The compact footer follows the final section rather than filling a slide.
+  const finalPanel = panels.at(-1);
+  if (footer) finalPanel.append(footer);
   const controller = new AbortController(), signal = controller.signal;
   const nav = document.createElement('nav'); nav.className = 'home-slide-dots';
   nav.setAttribute('aria-label', ({pl:'Sekcje strony',ru:'Разделы страницы',uk:'Розділи сторінки'})[document.documentElement.lang] || 'Page sections');
@@ -22,7 +24,8 @@
    const previous = panels[active];
    const direction = index > active ? 1 : -1;
    if (previous.contains(document.activeElement)) document.activeElement.blur();
-   active = index; lockedUntil = performance.now() + (reduced() ? 200 : 850);
+   active = index; lockedUntil = performance.now() + (reduced() ? 150 : 900);
+   document.body.classList.toggle('home-hero-menu', active === 0);
    panels.forEach((panel, i) => {
     panel.style.setProperty('--slide-direction', String(direction));
     panel.classList.toggle('slide-before', i < active);
@@ -50,19 +53,31 @@
   function canScroll(target, direction) {
    for (let el = target; el && el !== document.body; el = el.parentElement) {
     if (el.scrollHeight > el.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(el).overflowY)) {
-     if (direction > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2) return true;
+     if (direction > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2) return el;
     }
    }
    return false;
   }
   window.addEventListener('wheel', event => {
-   if (blocked(event) || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || canScroll(event.target, Math.sign(event.deltaY))) return;
+   if (blocked(event) || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+   // Keep native scrolling inside tall panels. At their edge the next gesture
+   // can advance immediately, without a timer that extends with every event.
+   if(canScroll(event.target,Math.sign(event.deltaY))){wheelTotal=0;return;}
    event.preventDefault(); const now = performance.now();
    if (now - lastWheel > 180) wheelTotal = 0; lastWheel = now;
    if (now < lockedUntil) { wheelTotal = 0; return; }
    wheelTotal += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
    if (Math.abs(wheelTotal) > 45) { show(active + Math.sign(wheelTotal)); wheelTotal = 0; }
   }, {passive:false,signal});
+  main.addEventListener('toggle',event=>{
+   if(!event.target.matches('.package-accordion[open]'))return;
+   requestAnimationFrame(()=>{
+    const panel=panels[active],summary=event.target.querySelector('summary');
+    if(!panel?.contains(summary))return;
+    const top=summary.getBoundingClientRect().top-panel.getBoundingClientRect().top;
+    if(top<16||top>panel.clientHeight*.45)panel.scrollTo({top:Math.max(0,panel.scrollTop+top-24),behavior:reduced()?'instant':'smooth'});
+   });
+  },{capture:true,signal});
   window.addEventListener('keydown', event => {
    if (blocked(event) || event.target.closest('button,a,summary') || event.altKey || event.ctrlKey || event.metaKey) return;
    const direction = ['ArrowDown','PageDown',' '].includes(event.key) ? 1 : ['ArrowUp','PageUp'].includes(event.key) ? -1 : 0;
@@ -78,7 +93,8 @@
   }, {passive:true,signal});
   show(0);
   dispose = () => {
-   controller.abort(); resize.disconnect(); nav.remove(); document.body.classList.remove('home-slide-mode'); document.body.style.removeProperty('--slide-top');
+   if (footer && finalPanel.isConnected) finalPanel.after(footer);
+   controller.abort(); resize.disconnect(); nav.remove(); document.body.classList.remove('home-slide-mode','home-hero-menu'); document.body.style.removeProperty('--slide-top');
    panels.forEach(panel => { panel.classList.remove('home-slide','slide-active','slide-before'); panel.style.removeProperty('--slide-direction'); panel.inert=false; panel.removeAttribute('aria-hidden'); });
   };
  }

@@ -1,0 +1,18 @@
+body .header{transition:background-color .4s ease,color .3s ease,border-color .3s ease}
+/* Ordinary document flow, with the hero still reaching behind the menu. */
+body.home-page-flow #main{margin-top:calc(-1 * var(--header-height,84px))}
+body.home-page-flow .rouge-hero{padding-top:var(--header-height,84px);min-height:100svh}
+body.home-hero-menu .header{background:transparent!important;backdrop-filter:none;border-bottom:0;box-shadow:none;color:var(--white)}
+body.home-hero-menu .header .logo img{filter:brightness(0) invert(1)}
+body.home-hero-menu .header :is(.logo-text,.logo-text *,.nav-links>a,.nav-links:hover>a),body.home-hero-menu .header .nav-actions :is(.reading-trigger,select.language-trigger,.nav-user){color:var(--white)!important}
+body.home-hero-menu .header .mobile-menu{background:#fffaf414!important;color:var(--white)!important;border-color:#fffaf438!important}
+body.home-hero-menu .header select.language-trigger option{color:var(--wine)!important;background:var(--white)}
+body.home-page-flow .rouge-hero-image img{object-position:55% top!important;scale:1!important;translate:none!important;transform-origin:65% 0}
+@media(max-width:700px){body.home-page-flow .rouge-hero-image img{object-position:72% top!important}}
+body.page-menu-wine .header{background:linear-gradient(110deg,#741522,#360d17 65%,#1b090e)!important;border-bottom-color:transparent;box-shadow:none;color:var(--white)}
+body.page-menu-wine .header .logo .brand-mark{filter:brightness(0) invert(1)}
+body.page-menu-wine .header :is(.logo-text,.logo-text *,.nav-links>a,.nav-links:hover>a),body.page-menu-wine .header .nav-actions :is(.reading-trigger,select.language-trigger,.nav-user){color:var(--white)!important}
+body.page-menu-wine .header .mobile-menu{background:#fffaf414!important;color:var(--white)!important;border-color:#fffaf438!important}
+body.page-menu-wine .header .nav-actions select.language-trigger option{color:var(--wine)!important;background:var(--white)}
+@media(prefers-reduced-motion:reduce){body .header{transition:none}}
+html[data-motion=reduced] .header{transition:none}

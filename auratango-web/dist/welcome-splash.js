@@ -9,7 +9,7 @@
  style.textContent=`
  .aura-welcome{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;display:grid;place-items:center;background:#f8efe5;z-index:2147483100;overflow:hidden;opacity:1;transition:opacity .6s ease}
  .aura-welcome::backdrop{background:#f8efe5}.aura-welcome.leaving{opacity:0;pointer-events:none}
- .aura-welcome-film{display:block;width:min(900px,100vw,calc(100dvh * 1.125));max-width:100%;height:auto;max-height:100dvh;aspect-ratio:9/8;object-fit:contain;border:0;outline:none;mask-image:linear-gradient(to bottom,transparent,black 7%,black 93%,transparent),linear-gradient(to right,transparent,black 7%,black 93%,transparent);mask-composite:intersect}
+ .aura-welcome-film{display:block;width:min(420px,65vw,calc(100dvh * .6));max-width:100%;height:auto;max-height:100dvh;aspect-ratio:9/8;object-fit:contain;border:0;outline:none;mix-blend-mode:darken;mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent),linear-gradient(to right,transparent,black 15%,black 85%,transparent);mask-composite:intersect}
  .aura-welcome .tango-sound{display:none!important}
  @media(prefers-reduced-motion:reduce){.aura-welcome{transition:none}}
  `;

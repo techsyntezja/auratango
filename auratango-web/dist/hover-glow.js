@@ -43,3 +43,29 @@
  fine.addEventListener('change',stop); reduced.addEventListener('change',stop);
  new MutationObserver(stop).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
 })();
+
+// A small glossy pill brightens before the pointer reaches a menu link.
+(() => {
+ const fine = matchMedia('(hover:hover) and (pointer:fine)');
+ let links = [];
+ const clear = () => { links.forEach(link => { link.style.removeProperty('--menu-light'); link.classList.remove('menu-near'); }); links=[]; };
+ document.addEventListener('pointermove', event => {
+  if (!fine.matches || event.pointerType !== 'mouse' || document.querySelector('#modal-root .modal,dialog[open]')) { clear(); return; }
+  links = [...document.querySelectorAll('.header .nav-links a,.header .reading-trigger,.header select.language-trigger,.header .nav-user')];
+  links.forEach(link => {
+   const rect=link.getBoundingClientRect();
+   const dx=Math.max(rect.left-event.clientX,0,event.clientX-rect.right);
+   const dy=Math.max(rect.top-event.clientY,0,event.clientY-rect.bottom);
+   const distance=Math.hypot(dx,dy);
+   link.style.setProperty('--menu-light', Math.max(0,1-distance/48).toFixed(3));
+   link.style.setProperty('--menu-x', `${event.clientX-rect.left}px`);
+   link.style.setProperty('--menu-y', `${event.clientY-rect.top}px`);
+   link.classList.toggle('menu-near',distance<18);
+  });
+ },{passive:true});
+ document.documentElement.addEventListener('pointerleave',clear);
+ window.addEventListener('blur',clear);
+ window.addEventListener('hashchange',clear);
+ document.addEventListener('scroll',clear,{passive:true,capture:true});
+ fine.addEventListener('change',clear);
+})();
