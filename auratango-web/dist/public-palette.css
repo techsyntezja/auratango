@@ -1,0 +1,174 @@
+/* One explicit public palette prevents inherited dark text on dark surfaces. */
+body.public-wine-theme{--wine:#ffc1ae;--ink:#fff4ed;--muted:#dfc5cc;--line:#79505e;--paper:#291621;--white:#fff4ed;background:#21121b;color:#fff4ed;color-scheme:dark}
+body.public-wine-theme .header{background:linear-gradient(110deg,#381622,#1c1018)!important;color:#fff4ed!important;border-bottom-color:#79505e55!important}
+body.public-wine-theme .header .nav-links>a,body.public-wine-theme .header .nav-links:hover>a,body.public-wine-theme .header :is(.nav-user,.reading-trigger,.language-trigger,.mobile-menu,.logo-text,.logo-text *){color:#fff4ed!important;opacity:1!important}
+body.public-wine-theme .header .nav-links>a:hover,body.public-wine-theme .header .nav-links>a:focus-visible{color:#ffd0bd!important}
+body.public-wine-theme .header .brand-mark{filter:brightness(0) invert(.94)!important}
+body.public-wine-theme .header :is(.mobile-menu,.reading-trigger,select.language-trigger){background:#351d2a!important;border-color:#79505e!important}
+body.public-wine-theme .header select.language-trigger option{background:#291621!important;color:#fff4ed!important}
+body.public-wine-theme .mobile-nav{background:#291621!important;color:#fff4ed}
+body.public-wine-theme .mobile-nav a{color:#fff4ed!important}
+body.public-wine-theme #main{background:#21121b;color:#fff4ed}
+body.public-wine-theme #main>section:not(.rouge-hero):not(.page-head):not(.home-package-strip){background-color:#21121b!important}
+body.public-wine-theme #main :is(h1,h2,h3,h4,label,legend){color:#fff4ed}
+body.public-wine-theme #main :is(h1 em,h2 em,h3 em,.eyebrow,.text-link){color:#ffc1ae}
+body.public-wine-theme #main :is(.muted,.card-copy,.lead){color:#dfc5cc}
+body.public-wine-theme #main :is(.card,.booking-panel,.callout,.notice,.feature-grid>*,.filter-bar,.schedule-day,.trial-validity-dates){background:#351d2a!important;border-color:#79505e!important;color:#f5e3df}
+body.public-wine-theme #main :is(.card,.booking-panel,.notice) p{color:#e5cbd1}
+body.public-wine-theme #main :is(input:not([type=radio]):not([type=checkbox]),textarea,select){background:#25141f!important;color:#fff4ed!important;border-color:#8a6170!important}
+body.public-wine-theme #main input::placeholder,body.public-wine-theme #main textarea::placeholder{color:#bfa4af}
+body.public-wine-theme #main :is(input,select,textarea):focus-visible{outline:2px solid #ffc1ae;outline-offset:2px}
+body.public-wine-theme #main :is(input[type=radio],input[type=checkbox]){accent-color:#eab09e}
+body.public-wine-theme #main .btn{background:linear-gradient(115deg,#fff1e6,#f3c6b7)!important;color:#371520!important;border-color:#f4caba!important}
+body.public-wine-theme #main .btn.light{background:#422332!important;color:#fff4ed!important;border-color:#b18090!important}
+body.public-wine-theme #main .btn:disabled{opacity:.45}
+body.public-wine-theme #main :is(.select-card,.request-choice-card,.trial-studio-option,.package-popup-option){background:#291621!important;color:#fff4ed!important;border-color:#89616f!important}
+body.public-wine-theme #main :is(.select-card,.request-choice-card,.trial-studio-option):has(input:checked){background:#5b2d3f!important;border-color:#ffc1ae!important}
+body.public-wine-theme #modal-root .modal :is(.package-popup-option,.package-review,.summary-total){background:#351d2a!important;color:#fff4ed;border-color:#79505e!important}
+body.public-wine-theme #modal-root .modal .package-popup-option :is(span,small,strong){color:#fff4ed!important}
+body.public-wine-theme #main>.page-head{background:linear-gradient(110deg,#681525,#41121f 52%,#210d16)!important;color:#fff4ed}
+body.public-wine-theme #main .trial-offer{background:#351d2a!important;color:#fff4ed;border-color:#79505e}
+body.public-wine-theme #main .trial-offer strong{color:#fff4ed}
+body.public-wine-theme #main details{border-color:#79505e}
+body.public-wine-theme #main details summary{color:#fff4ed!important}
+body.public-wine-theme #main details summary:after{color:#ffc1ae!important}
+body.public-wine-theme #main details :is(p,li){color:#dfc5cc}
+body.public-wine-theme #main :is(.essay-body,.class-price-content,.path-bottom){background:#321b28!important;color:#f5e3df}
+body.public-wine-theme #main :is(.essay-body,.class-price-content,.path-bottom) p{color:#dfc5cc!important}
+body.public-wine-theme .package-client-summary>section{background:#291621!important;border:1px solid #89616f!important;color:#fff4ed!important}
+body.public-wine-theme .package-client-summary h3{color:#fff4ed!important}
+body.public-wine-theme .package-client-summary dt{color:#dfc5cc!important}
+body.public-wine-theme .package-client-summary dd{color:#fff4ed!important}
+body.public-wine-theme .package-client-summary .package-final-price-note{color:#dfc5cc!important}
+body.public-wine-theme .package-client-summary a{color:#ffc5b3!important}
+body.public-wine-theme .package-payment-clock{background:#492638!important;border-color:#a77987!important;color:#fff4ed!important}
+body.public-wine-theme .package-payment-clock strong{color:#fff4ed!important}
+body.public-wine-theme .package-payment-clock .payment-countdown{color:#ffd0bd!important;font-weight:700}
+body.public-wine-theme .package-price-breakdown :is(dt,dd){color:#fff4ed!important}
+body.public-wine-theme .package-price-breakdown .package-price-discount dd{color:#ffc5b3!important}
+body.public-wine-theme #main .detail-list dt{color:#e5cbd1!important;border-color:#79505e}
+body.public-wine-theme #main .detail-list dd,body.public-wine-theme #main .detail-list dd strong{color:#fff4ed!important;border-color:#79505e}
+body.public-wine-theme #main .detail-list a{color:#ffc5b3!important}
+body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head{padding-block:28px!important}
+body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head .breadcrumb{margin-bottom:14px}
+body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head .eyebrow{margin-bottom:16px}
+body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head h1{font-size:clamp(36px,3.5vw,60px);line-height:1.08;margin-bottom:18px}
+body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head .lead{margin-top:16px;font-size:18px}
+body.public-wine-theme #main>.guided-shell:has(.detail-list){max-width:1120px;padding-top:24px;padding-bottom:36px}
+body.public-wine-theme #main>.guided-shell:has(.detail-list)>.card{padding:24px}
+body.public-wine-theme #main>.guided-shell .detail-list{margin:0 0 20px;column-gap:24px}
+body.public-wine-theme #main>.guided-shell .detail-list :is(dt,dd){padding-block:13px;font-size:16px;line-height:1.45}
+@media(max-width:600px){body.public-wine-theme #main>.guided-shell:has(.detail-list)>.card{padding:18px}body.public-wine-theme #main>.guided-shell .detail-list :is(dt,dd){font-size:14px;padding-block:10px}}
+@media(min-width:901px){
+ body.public-wine-theme #main:has(>.guided-shell .detail-list){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start;padding:48px max(32px,calc((100vw - 1640px)/2));background:linear-gradient(115deg,#461522,#21121b)!important}
+ body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head{grid-column:1;background:transparent!important;padding:12px 0!important;border:0;min-width:0}
+ body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head>.wrap{padding:0;width:100%;max-width:none}
+ body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head h1{font-size:clamp(36px,3.3vw,58px)}
+ body.public-wine-theme #main>.guided-shell:has(.detail-list){grid-column:2;width:100%;max-width:720px;margin:0 0 0 auto;padding:0;min-width:0}
+ body.public-wine-theme #main>.guided-shell:has(.detail-list)>.card{padding:24px}
+ body.public-wine-theme #main>.guided-shell .detail-list{grid-template-columns:minmax(125px,.75fr) minmax(0,1.25fr);gap:0 20px}
+ body.public-wine-theme #main>.guided-shell .detail-list :is(dt,dd){font-size:15px;overflow-wrap:anywhere}
+}
+@media(min-width:901px){
+ body.public-wine-theme #main:has(>.guided-shell .detail-list){align-items:stretch}
+ body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head{grid-row:1;align-self:stretch;height:100%;box-sizing:border-box;display:flex;align-items:center;padding:24px 0!important}
+ body.public-wine-theme #main>.guided-shell:has(.detail-list){grid-row:1;align-self:stretch}
+ body.public-wine-theme #main>.guided-shell:has(.detail-list)>.card{height:100%;box-sizing:border-box}
+}
+@media(min-width:901px){
+ body.public-wine-theme #main:has(>.guided-shell .detail-list){grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:32px;padding:28px max(32px,calc((100vw - 1340px)/2));min-height:0!important}
+ body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head{min-height:0!important;padding:18px 0!important}
+ body.public-wine-theme #main:has(>.guided-shell .detail-list)>.page-head h1{font-size:clamp(34px,2.8vw,48px)}
+ body.public-wine-theme #main>.guided-shell:has(.detail-list){max-width:640px;min-height:0!important}
+ body.public-wine-theme #main>.guided-shell:has(.detail-list)>.card{padding:20px}
+ body.public-wine-theme #main>.guided-shell .detail-list :is(dt,dd){padding-block:10px;font-size:14px}
+ body.public-wine-theme #main>.guided-shell:has(.detail-list) .notice:has(>div:empty){display:none}
+}
+body.public-wine-theme #main .course-card{background:#351d2a!important;border-color:#89616f!important;color:#fff4ed!important}
+body.public-wine-theme #main .course-card :is(h2,h3,h4,legend,summary){color:#fff4ed!important}
+body.public-wine-theme #main .course-card>p{color:#e5cbd1!important}
+body.public-wine-theme #main .course-card .text-link{color:#ffc5b3!important;border-color:#a77987}
+body.public-wine-theme #main .course-card .course-result{background:#492638!important;color:#fff4ed}
+body.public-wine-theme #main .course-result strong{color:#ffd0bd!important}
+body.public-wine-theme #main .course-result p{color:#f1dce1!important}
+body.public-wine-theme #main .course-card .course-package{background:#291621!important;border-color:#89616f!important;color:#fff4ed!important}
+body.public-wine-theme #main .course-card .course-package :is(small,span,strong){color:#fff4ed!important}
+body.public-wine-theme #main .course-card .course-package:has(input:checked){background:#603044!important;border-color:#ffc5b3!important}
+body.public-wine-theme #main .course-card .course-result-spark{color:#ffc5b3}
+body.public-wine-theme :is(#main,#modal-root) :is(.private-inline-calendar,.package-mini-calendar,.trial-calendar){background:#291621!important;border:1px solid #89616f!important;color:#fff4ed!important}
+body.public-wine-theme :is(#main,#modal-root) :is(.private-calendar-nav,.package-calendar-header,.trial-calendar-header) strong{color:#fff4ed!important}
+body.public-wine-theme :is(#main,#modal-root) :is(.private-calendar-days,.package-calendar-grid,.trial-calendar-grid)>:is(button,span){color:#fff4ed!important;background:transparent!important}
+body.public-wine-theme :is(#main,#modal-root) :is(.private-calendar-days,.package-calendar-grid,.trial-calendar-grid)>small,body.public-wine-theme :is(#main,#modal-root) .trial-calendar-weekday{color:#e4bdc7!important}
+body.public-wine-theme :is(#main,#modal-root) :is(.private-calendar-days,.package-calendar-grid,.trial-calendar-grid)>button:disabled{color:#b89da8!important;opacity:1!important;cursor:default}
+body.public-wine-theme :is(#main,#modal-root) :is(.private-calendar-days,.package-calendar-grid,.trial-calendar-grid)>button:is(.selected,[aria-pressed=true]){background:#ffd0bd!important;color:#371520!important;border-color:#ffd0bd!important}
+body.public-wine-theme :is(#main,#modal-root) :is(.private-calendar-nav,.package-calendar-header,.trial-calendar-header)>button{background:#542b3e!important;color:#ffd0bd!important;border-color:#89616f!important}
+body.public-wine-theme :is(#main,#modal-root) .private-start-price{background:#492638!important;border:1px solid #89616f!important;color:#fff4ed!important}
+body.public-wine-theme :is(#main,#modal-root) .private-start-price span{color:#ffc5b3!important}
+body.public-wine-theme :is(#main,#modal-root) .private-start-price strong{color:#fff4ed!important;font-weight:700}
+body.public-wine-theme :is(#main,#modal-root) .package-price-breakdown{background:#291621!important;border:1px solid #89616f!important;border-radius:16px;color:#fff4ed!important}
+body.public-wine-theme :is(#main,#modal-root) .package-price-breakdown :is(dt,dd,strong,span){color:#fff4ed!important}
+body.public-wine-theme :is(#main,#modal-root) .package-price-breakdown .package-price-discount dd{color:#ffc5b3!important}
+body.public-wine-theme :is(#main,#modal-root) .package-price-breakdown .package-price-total{border-color:#89616f!important}
+body.public-wine-theme #main .success-card .ticket{background:linear-gradient(125deg,#492638,#291621)!important;border-color:#a77987!important;color:#fff4ed!important}
+body.public-wine-theme #main .success-card .ticket :is(h3,p,strong){color:#fff4ed!important}
+body.public-wine-theme #main .success-card .ticket .label{color:#ffc5b3!important}
+body.public-wine-theme #main .success-card .ticket .muted{color:#e5cbd1!important}
+body.public-wine-theme #main .success-card .next-step-box{background:#291621!important;border:1px solid #89616f;color:#fff4ed}
+body.public-wine-theme #main .success-card .next-step-box h3{color:#fff4ed!important}
+body.public-wine-theme #main .success-card .next-step-box .text-link{color:#ffc5b3!important;border-color:#a77987}
+body.public-wine-theme #main .article-next{background:linear-gradient(120deg,#492638,#2d1824)!important;border:1px solid #89616f;color:#fff4ed!important}
+body.public-wine-theme #main .article-next h3{color:#fff4ed!important}
+body.public-wine-theme #main .article-next h3 em{color:#ffc5b3!important}
+body.public-wine-theme.ladies-class-page #main>.page-head{padding-block:28px!important;min-height:0!important}
+body.public-wine-theme.ladies-class-page #main>.page-head .eyebrow{display:none}
+body.public-wine-theme.ladies-class-page #main>.page-head .breadcrumb{margin-bottom:18px}
+body.public-wine-theme.ladies-class-page #main>.page-head h1{font-size:clamp(36px,3.5vw,60px);line-height:1.08;margin-bottom:18px}
+body.public-wine-theme.ladies-class-page #main>.page-head .lead{font-size:18px;line-height:1.6;margin-top:18px}
+body.public-wine-theme.ladies-class-page #main>.page-head .trial-offer{margin-top:20px;padding:10px 14px}
+body.public-wine-theme a[href="#/timetable"]{display:none!important}
+body.public-wine-theme a[href="#/workshops"]{display:none!important}
+body.public-wine-theme a[href="#/events"]{display:none!important}
+body.public-wine-theme .footer.simple-footer{background:linear-gradient(125deg,#30131f,#1a1017)!important;padding:30px 0!important;min-height:0!important;border-top:1px solid #79505e55;color:#fff4ed}
+.simple-footer-row{display:flex;align-items:center;justify-content:space-between;gap:36px;max-width:1760px}
+.simple-footer .logo{min-width:0;gap:12px}
+.simple-footer .brand-mark{width:48px;height:44px;filter:brightness(0) invert(.94)}
+.simple-footer .logo-text,.simple-footer .logo-text *{color:#fff4ed!important}
+.simple-footer .logo-text{font-size:28px}
+.simple-footer .logo-text small{display:none}
+.simple-footer nav{display:flex;align-items:center;justify-content:center;gap:38px;flex-wrap:wrap}
+.simple-footer nav a,.simple-footer button{font:inherit;font-size:16px;color:#f4dfda;background:none;border:0;padding:6px 0;text-decoration:none;cursor:pointer}
+.simple-footer nav a:hover,.simple-footer button:hover{color:#ffc5b3;text-decoration:underline;text-underline-offset:5px}
+.simple-footer .footer-top{white-space:nowrap;margin-left:auto}
+@media(max-width:760px){.simple-footer-row{flex-wrap:wrap;gap:24px}.simple-footer nav{order:3;width:100%;justify-content:flex-start;gap:20px}.simple-footer nav a,.simple-footer button{font-size:14px}.simple-footer .logo-text{font-size:25px}}
+@media(min-width:761px){
+ .simple-footer .simple-footer-row{display:grid;grid-template-columns:minmax(190px,1fr) auto minmax(190px,1fr);align-items:center;gap:24px;width:100%}
+ .simple-footer .simple-footer-row>.logo{justify-self:start}
+ .simple-footer .simple-footer-row>nav{justify-self:center;flex-wrap:nowrap;white-space:nowrap;gap:36px}
+ .simple-footer .simple-footer-row>.footer-top{justify-self:end;margin:0}
+}
+body.public-wine-theme.first-visit-page #main>.page-head{padding-block:26px!important;min-height:0!important}
+body.public-wine-theme.first-visit-page #main>.page-head .breadcrumb{margin-bottom:14px}
+body.public-wine-theme.first-visit-page #main>.page-head .eyebrow{margin-bottom:16px}
+body.public-wine-theme.first-visit-page #main>.page-head h1{font-size:clamp(34px,3.3vw,56px);line-height:1.06;margin:0}
+body.public-wine-theme.first-visit-page #main>.page-head .lead{font-size:18px;line-height:1.55;margin-top:18px;max-width:850px}
+/* Compact introductions across public pages. */
+body.public-wine-theme #main>.page-head{padding-block:24px!important;min-height:0!important}
+body.public-wine-theme #main>.page-head .breadcrumb{margin-bottom:12px!important;font-size:14px}
+body.public-wine-theme #main>.page-head .eyebrow{margin-bottom:14px!important;font-size:13px}
+body.public-wine-theme #main>.page-head h1{font-size:clamp(32px,3vw,52px)!important;line-height:1.06!important;margin:0!important}
+body.public-wine-theme #main>.page-head .lead{font-size:17px!important;line-height:1.5!important;margin-top:16px!important;max-width:920px}
+body.public-wine-theme #main>.page-head .trial-offer{margin-top:16px;padding:10px 14px}
+@media(max-width:600px){body.public-wine-theme #main>.page-head{padding-block:20px!important}body.public-wine-theme #main>.page-head h1{font-size:32px!important}body.public-wine-theme #main>.page-head .lead{font-size:16px!important}}
+body.public-wine-theme.first-visit-page #main>.page-head .eyebrow{display:none!important}
+body.public-wine-theme.first-visit-page #main>.page-head .button-row{margin-top:20px;gap:20px;align-items:center}
+@media(max-width:600px){
+ body.public-wine-theme .header .logo-text small{display:none!important}
+ body.public-wine-theme .header .logo{min-width:0;gap:5px}
+ body.public-wine-theme .header .logo .brand-mark{width:32px;height:36px}
+ body.public-wine-theme .header .logo-text{font-size:23px}
+ body.public-wine-theme .header .nav{gap:8px;padding-inline:16px}
+ body.public-wine-theme .header .nav-actions{gap:7px}
+ body.public-wine-theme .header .nav-actions .nav-user{display:inline-flex!important}
+}
+@media(max-width:360px){body.public-wine-theme .header .logo-text{font-size:20px}body.public-wine-theme .header .logo .brand-mark{width:27px}body.public-wine-theme .header .nav{padding-inline:12px;gap:5px}body.public-wine-theme .header .nav-actions{gap:5px}}
+@media(max-width:700px){body.home-page-flow .stage-hero .rouge-hero-image img{mask-image:linear-gradient(180deg,transparent 0%,#000 15%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 15%)}}

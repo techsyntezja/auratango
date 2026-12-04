@@ -3,6 +3,10 @@
  let queued=false;
  function update(){
   queued=false;
+  const admin=/^#\/(backstage|dashboard|studio|admin)(\/|$)/.test(location.hash)||/^\/(backstage|dashboard|admin)(\/|$)/.test(location.pathname);
+  document.body.classList.toggle('public-wine-theme',!admin);
+  document.body.classList.toggle('ladies-class-page',location.hash.split('?')[0]==='#/class/ladies');
+  document.body.classList.toggle('first-visit-page',location.hash.split('?')[0]==='#/guide');
   const head=document.querySelector('#main>.page-head'),header=document.querySelector('.header');
   const hero=document.querySelector('#main>.rouge-hero');
   document.body.classList.toggle('home-page-flow',!!hero);

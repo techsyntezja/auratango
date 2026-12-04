@@ -11,7 +11,7 @@
   section.classList.add('star-carpet-section');
   const canvas=document.createElement('canvas');canvas.className='star-carpet';canvas.setAttribute('aria-hidden','true');section.prepend(canvas);
   const ctx=canvas.getContext('2d');if(!ctx){canvas.remove();section.classList.remove('star-carpet-section');return;}
-  const next=section.nextElementSibling?.matches('.home-packages')?section.nextElementSibling:null;
+  const next=home?main.querySelector(':scope>.home-packages'):null;
   const falling=next?document.createElement('canvas'):null;
   if(falling){falling.className='starfall-canvas';falling.setAttribute('aria-hidden','true');next.classList.add('starfall-section');next.prepend(falling);}
   const fallCtx=falling?.getContext('2d');
@@ -31,7 +31,7 @@
   const fields=new Map(),events=new AbortController();
   const areas=[{element:next,context:waveCtx},...extraWaves].filter(s=>s.element&&s.context);
   for(const scene of areas){
-   const state={pointer:null,stars:[],color:scene.element.matches('.page-head')?'239,215,197':'140,47,65'};fields.set(scene.context.canvas,state);
+   const state={pointer:null,stars:[],color:scene.element.matches('.page-head,.stage-packages,.studio-visits,.stage-story,:has(.class-price-card),:has(.detail-layout)')?'239,215,197':'239,215,197'};fields.set(scene.context.canvas,state);
    scene.element.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||still())return;const r=scene.element.getBoundingClientRect();state.pointer={x:e.clientX-r.left+scene.element.scrollLeft,y:e.clientY-r.top+scene.element.scrollTop};},{passive:true,signal:events.signal});
    for(const name of ['pointerleave','scroll'])scene.element.addEventListener(name,()=>{state.pointer=null;},{passive:true,signal:events.signal});
   }
@@ -88,7 +88,7 @@
     star.x=star.x===undefined?x:star.x+(x-star.x)*.1;star.y=star.y===undefined?y:star.y+(y-star.y)*.1;
     x=star.x;y=star.y;
     if(exclusions.some(r=>x>r.left&&x<r.right&&y>r.top&&y<r.bottom))continue;
-    const alpha=.2+.3*(.5+.5*Math.sin(time*.7+star.phase));ctx.fillStyle=`rgba(140,47,65,${alpha})`;
+    const alpha=.2+.3*(.5+.5*Math.sin(time*.7+star.phase));ctx.fillStyle=`rgba(${(home||section.matches('.stage-story')||section.querySelector('.detail-layout')||section.querySelector('.class-price-card'))?'239,215,197':'239,215,197'},${alpha})`;
     if(star.spark){const size=star.size*2.8;ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.moveTo(0,-size);ctx.quadraticCurveTo(size*.15,-size*.15,size,0);ctx.quadraticCurveTo(size*.15,size*.15,0,size);ctx.quadraticCurveTo(-size*.15,size*.15,-size,0);ctx.quadraticCurveTo(-size*.15,-size*.15,0,-size);ctx.fill();ctx.restore();}
     else{ctx.beginPath();ctx.arc(x,y,star.size,0,Math.PI*2);ctx.fill();}
    }
