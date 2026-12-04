@@ -6,7 +6,7 @@
  document.body.append(layer);
  // Include the whole public canvas, including class details, schedules and empty cream space.
  const headerSelector = '.header .logo,.header .nav-user,.header .nav-links a,.header .reading-trigger,.header .nav-actions select,.header .language-trigger';
- const selector = '#main,.studio-visits,.footer,.finder-card,.modal:has(.finder-popup),' + headerSelector;
+ const selector = '#main,.home-package-strip,.studio-visits,.footer,.finder-card,.modal,' + headerSelector;
  const darkSurface = '.path-image,.essay-image,.event-art,.card-photo,.finder-photo,.finder-card img,.hero-film-tile,.story-photo,.detail-hero,.rouge-hero,.studio-visit-card,.page-head,.footer,.cinema-feature,.mini-cinema';
  let target = null, frame = 0, x = 0, y = 0, aimX = 0, aimY = 0;
  const enabled = () => fine.matches && !reduced.matches && document.documentElement.dataset.motion !== 'reduced';
@@ -19,15 +19,15 @@
  }
  document.addEventListener('pointermove', event => {
   const headerTarget = event.target.closest(headerSelector);
-  const finderTarget = event.target.closest('.modal:has(.finder-popup),.finder-card');
-  if (!enabled() || event.pointerType !== 'mouse' || (!finderTarget && document.querySelector('dialog[open],#modal-root .modal')) || (!headerTarget && !finderTarget && /^#\/(book|member|studio|login|confirmation)(\/|$)/.test(location.hash))) { stop(); return; }
+  const finderTarget = event.target.closest('.modal:has(.finder-popup),.finder-card,body.public-wine-theme #modal-root .modal');
+  if (!enabled() || event.pointerType !== 'mouse' || !document.body.classList.contains('public-wine-theme') || (!finderTarget && document.querySelector('dialog[open],#modal-root .modal'))) { stop(); return; }
   const next = event.target.closest(selector);
   if (!next || (!finderTarget && next.closest('.modal'))) { stop(); return; }
   const modal = finderTarget?.closest('.modal');
   const host = modal || document.body;
   if (layer.parentElement !== host) { host.append(layer); target=null; }
   layer.style.position = modal ? 'absolute' : 'fixed';
-  layer.classList.toggle('is-wine', !event.target.closest(darkSurface));
+  layer.classList.toggle('is-wine', !document.body.classList.contains('public-wine-theme') && !event.target.closest(darkSurface));
   layer.classList.toggle('is-header', !!headerTarget);
   const bounds = modal?.getBoundingClientRect();
   aimX=event.clientX-(bounds?.left||0)+(modal?.scrollLeft||0);
