@@ -5,7 +5,7 @@
  const motion=matchMedia('(prefers-reduced-motion:reduce)');
  function mount(){
   const main=document.getElementById('main'),home=!!main?.querySelector(':scope>.rouge-hero');
-  const privatePage=/^#\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation|start)(\/|$)/.test(location.hash);
+  const privatePage=/^#\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation|start)(\/|$)/.test(('#'+location.pathname));
   const section=privatePage?null:home?main.querySelector(':scope>.home-paths'):main?.querySelector(':scope>section:not(.page-head),:scope>article');
   if(section===current)return;dispose();current=section;if(!section)return;
   section.classList.add('star-carpet-section');

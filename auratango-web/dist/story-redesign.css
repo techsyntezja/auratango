@@ -1,0 +1,212 @@
+@scope (.our-story-redesign) {
+:scope {--gutter:clamp(22px,5.2vw,100px);--signature-type:var(--serif,Georgia,serif);--warm-rule:#79505e66;color:#fff4ed;background:#21121b;}
+.frame{width:min(calc(100% - var(--gutter)*2),1760px);margin-inline:auto}.place{display:flex;gap:18px;align-items:center;margin:0 0 24px;text-transform:uppercase;font-size:13px;letter-spacing:.1em;font-weight:600}.place-slash:after{content:"/";color:#ffbda8}.primary{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 24px;border-radius:28px;background:linear-gradient(110deg,#fff0e3,#efc3b5);color:#351521!important;font-weight:600}.ink-link,.watch{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#ffc1ae!important;border-bottom:1px solid #79505e}.play{display:inline-grid;place-items:center;border:1px solid #aa7b89;border-radius:50%;width:32px;height:32px}.play:after{content:"▶";font-size:10px}.questions details{border-bottom:1px solid var(--warm-rule)}.questions summary{display:flex;align-items:center;justify-content:space-between;color:#fff4ed}.plus:after{content:"+";color:#ffc1ae;font-size:24px}details[open] .plus:after{content:"−"}.answer p{color:#dfc5cc;line-height:1.65;margin:0}.story-title{font-size:clamp(56px,6.9vw,130px)!important;letter-spacing:-.065em;line-height:1!important}img{max-width:100%}h3{color:#fff4ed!important}
+.story-cover {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse 75% 124% at 20% 103%, #50162a 0%, transparent 62%),
+              linear-gradient(110deg, #21101a, #30101c 58%, #1b1015);
+}
+.story-cover-picture {
+  position: absolute;
+  inset: 0 0 0 auto;
+  overflow: hidden;
+  width: 55%;
+  margin: 0;
+  background: #2b1920;
+  mask-image: linear-gradient(90deg, transparent, #000 21%);
+}
+.story-cover-picture img { width: 100%; height: 100%; object-fit: cover; object-position: 51% 17%; }
+.story-cover-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #30101c 0, rgb(49 16 28 / .82) 5%, rgb(49 16 28 / .19) 27%, transparent 44%),
+              linear-gradient(0deg, rgb(25 8 15 / .7), transparent 25%);
+  pointer-events: none;
+}
+.story-cover-picture figcaption {
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: clamp(.85rem, 1.8vw, 2rem);
+  color: #fff0e8;
+  font: italic 500 clamp(1.15rem, 1.5vw, 1.7rem)/1.15 var(--signature-type);
+}
+.story-cover-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(29.5rem, min(49vw, 73svh), 44.5rem);
+}
+.story-cover-copy { width: 50%; max-width: 46rem; padding-block: clamp(2.2rem, 4.1vw, 5rem); }
+:scope .story-title {
+  margin: 0 0 0 -.046em;
+  font-size: clamp(4.05rem, 6.9vw, 8.45rem);
+  line-height: .96;
+  font-weight: 600;
+  letter-spacing: -.067em;
+}
+.story-title > span { display: block; }
+.story-title em {
+  color: #ffbda8;
+  font: italic 500 1.12em/.96 var(--signature-type);
+  letter-spacing: -.052em;
+  padding-inline-end: .06em;
+}
+.story-lead, .story-body, .founder-bio {
+  color: #ecdae0;
+  font-size: clamp(1rem, 1.23vw, 1.25rem);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+.story-lead { max-width: 36ch; margin: clamp(1.1rem, 1.75vw, 2.15rem) 0 0; }
+.story-cover-actions, .story-invite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem clamp(1.15rem, 1.8vw, 2.35rem); }
+.story-cover-actions { margin-top: clamp(1.15rem, 2.15vw, 2.6rem); }
+.story-cover-actions .primary, .story-invite-actions .primary { padding-inline: 1.35rem; }
+.story-film-link { gap: .55rem; }
+.story-film-link .play { width: 2rem; height: 2rem; }
+
+.story-faculty { background: #171116; border-top: 1px solid var(--warm-rule); }
+.faculty-frame, .practice-frame { padding-block: clamp(2.7rem, 5.2vw, 6.15rem); }
+.story-section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .5rem 1.3rem;
+  margin-bottom: clamp(1.3rem, 2.4vw, 2.85rem);
+}
+.story-heading {
+  margin: 0 0 0 -.035em;
+  color: #fff5f2;
+  font-size: clamp(2.7rem, 4.4vw, 5.35rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.058em;
+  text-wrap: balance;
+}
+.story-heading em { color: #ffc0ad; font: italic 500 1.11em/.98 var(--signature-type); letter-spacing: -.046em; }
+.story-section-head > a { flex-shrink: 0; }
+.faculty-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.2vw, 3.85rem);
+  border-top: 1px solid var(--warm-rule);
+  padding-top: clamp(1.4rem, 2.5vw, 3rem);
+}
+.founder-profile {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.08fr);
+  gap: clamp(1.1rem, 1.9vw, 2.25rem);
+  align-items: center;
+  min-width: 0;
+}
+.founder-photo, .studio-photograph { overflow: hidden; border-radius: .4rem; background: #321c25; }
+.founder-photo { aspect-ratio: .75; }
+.founder-photo img, .studio-photograph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.founder-photo img { object-position: center top; }
+.founder-story { min-width: 0; }
+.founder-role {
+  margin: 0 0 .45rem;
+  color: #f8b9a7;
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  line-height: 1.42;
+}
+.founder-story h3 { margin: 0; font: 600 clamp(2.55rem, 3.12vw, 3.95rem)/1 var(--signature-type); letter-spacing: -.04em; }
+.founder-bio { max-width: 36ch; margin: .8rem 0 .56rem; font-size: clamp(1rem, 1.08vw, 1.125rem); }
+:scope .ink-link { min-height: 2.75rem; }
+
+.story-practice {
+  border-block: 1px solid var(--warm-rule);
+  background: radial-gradient(ellipse 75% 110% at 78% 12%, #432032, transparent 72%), #28141f;
+}
+.practice-frame { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: clamp(2.5rem, 6vw, 7.5rem); align-items: center; }
+.studio-photograph { aspect-ratio: 1255/1024; }
+.studio-photograph img { filter: grayscale(1); }
+.story-body { margin: clamp(.8rem, 1.4vw, 1.55rem) 0 0; max-width: 45ch; }
+.practice-questions { margin-top: clamp(1.05rem, 1.9vw, 2.2rem); }
+.practice-questions summary { min-height: 3.25rem; padding-block: .72rem; }
+.practice-questions .answer { padding-bottom: .95rem; }
+.practice-questions .answer p { max-width: 42ch; }
+
+.story-invite {
+  background: radial-gradient(ellipse 48% 140% at 4% 120%, #742235 0%, transparent 80%), linear-gradient(112deg, #481123, #30111e 75%);
+  border-bottom: 1px solid var(--warm-rule);
+}
+.story-invite-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem clamp(2.2rem, 5vw, 5.9rem);
+  padding-block: clamp(2.6rem, 4.6vw, 5.5rem);
+}
+.story-invite .story-body { margin-top: .75rem; font-size: clamp(1rem, 1.12vw, 1.18rem); }
+.story-invite-actions { justify-content: end; }
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .founder-profile { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.1rem; }
+  .founder-photo { aspect-ratio: 1.36; }
+  .founder-bio { max-width: 40ch; }
+  .story-cover-frame { min-height: clamp(27rem, 56vw, 36rem); }
+}
+@media (max-width: 950px) {
+  .story-invite-frame { grid-template-columns: minmax(0, 1fr); }
+  .story-invite-actions { justify-content: start; }
+  .story-section-head { flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .story-cover { display: flex; flex-direction: column; background: #30101c; }
+  .story-cover-picture { position: relative; inset: auto; width: 100%; height: clamp(13.45rem, 56vw, 22.5rem); mask-image: none; }
+  .story-cover-picture img { object-position: 50% 20%; }
+  .story-cover-picture::after {
+    background: linear-gradient(0deg, #30101c 0%, rgb(48 16 28 / .46) 16%, transparent 42%),
+                linear-gradient(90deg, rgb(30 12 20 / .2), transparent 65%);
+  }
+  .story-cover-picture figcaption { right: var(--gutter); bottom: .7rem; font-size: 1.12rem; }
+  .story-cover-frame { min-height: 0; }
+  .story-cover-copy { width: 100%; max-width: 40rem; padding-block: .45rem clamp(1.85rem, 6.5vw, 3rem); }
+  .story-cover .place { font-size: .81rem; margin-bottom: .8rem; }
+  :scope .story-title { font-size: clamp(3.1rem, 9.5vw, 4.75rem); line-height: 1.01; }
+  .story-lead { max-width: 43ch; margin-top: .9rem; }
+  .story-cover-actions { margin-top: 1.05rem; }
+  .story-cover-actions .primary, .story-invite-actions .primary { padding-inline: 1.05rem; }
+  .story-film-link { min-height: 2.8rem; font-size: .9rem; }
+  .faculty-frame, .practice-frame { padding-block: clamp(2.1rem, 6.8vw, 3.6rem); }
+  .story-heading { font-size: clamp(2.5rem, 7vw, 3.75rem); }
+  .story-section-head { gap: .1rem 1.1rem; margin-bottom: 1.1rem; }
+  .story-section-head > a { flex-shrink: 1; }
+  .faculty-spread { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; padding-top: 1.2rem; }
+  .founder-profile { grid-template-columns: minmax(0, .7fr) minmax(0, 1.1fr); gap: clamp(.95rem, 4vw, 1.9rem); }
+  .founder-profile + .founder-profile { border-top: 1px solid var(--warm-rule); padding-top: 1.35rem; }
+  .founder-photo { aspect-ratio: .75; }
+  .founder-story h3 { font-size: clamp(2.3rem, 5.7vw, 3rem); }
+  .founder-role { font-size: .81rem; }
+  .practice-frame { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+  .studio-photograph { max-height: 27rem; }
+  .practice-questions summary { min-height: 3.1rem; }
+  .story-invite-frame { padding-block: clamp(2rem, 6.5vw, 3.3rem); }
+}
+@media (max-width: 525px) {
+  .founder-profile { grid-template-columns: minmax(0, 1fr); gap: 1.05rem; }
+  .founder-photo { aspect-ratio: 1.43; }
+  .founder-bio { max-width: 42ch; margin-block: .58rem .2rem; }
+  .founder-profile + .founder-profile { padding-top: 1.55rem; }
+  :scope:lang(ru) .story-heading { font-size: clamp(2.05rem, 7.3vw, 2.6rem); }
+}
+@media (max-width: 360px) {
+  :scope .story-title { font-size: clamp(2.66rem, 10.1vw, 3.3rem); }
+  .story-cover-actions { gap: .3rem .85rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro="play"][data-motion="standard"] .story-cover-actions { animation: copy-arrival .62s .18s backwards; }
+}
+
+
+}
+@scope (.our-story-redesign) {
+ .founder-profile .founder-photo{aspect-ratio:4/5}
+ .founder-profile .founder-photo img{object-fit:cover;object-position:50% 20%}
+}

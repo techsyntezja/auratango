@@ -23,7 +23,13 @@ window.persistContactRequest=async function(form,reason,details={}){
  const config=window.AURA_CONFIG;if(!config?.supabaseUrl||!config.supabaseKey)throw Error('Requests are temporarily unavailable. Please try again later.');
  form.dataset.submissionId||=crypto.randomUUID();const data={...Object.fromEntries(new FormData(form)),...details,reason,submission_id:form.dataset.submissionId};
  const result=await submitPublicRequest('contact',{...data,language:document.documentElement.lang||'en'});if(!result?.saved)throw Error('Your request could not be confirmed. Please try again.');
- if(typeof V!=='undefined'&&typeof saveV==='function'){V.contactRequests??=[];if(!V.contactRequests.some(item=>item.id===data.submission_id)){V.contactRequests.push({id:data.submission_id,reason:data.reason,name:data.name,email:data.email,phone:data.phone||'',eventDate:data.eventDate||'',venue:data.venue||'',message:data.message,created:new Date().toISOString()});saveV();}}return result;
+ // Personal enquiry details belong in the school record, never browser storage.
+ if(typeof V!=='undefined'&&typeof saveV==='function'){delete V.contactRequests;saveV();}
+ form.reset();delete form.dataset.submissionId;
+ if(typeof formModalHistory!=='undefined')formModalHistory.length=0;
+ // A reload discards this confirmation; personal fields are never retained here.
+ window.lastContactReceipt=Object.freeze({reference:data.submission_id,saved:true});
+ return result;
 };
 // Checkout previews are saved to the staff CRM before the browser shows success.
 window.persistWebsiteCheckout=async function(order,request={}){

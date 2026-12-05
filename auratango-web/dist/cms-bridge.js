@@ -11,7 +11,7 @@ function keyFor(el){
   return parts.join('.');
 }
 function language(){return document.documentElement.lang || 'en';}
-function context(){return (location.hash || '#/')+'|'+language();}
+function context(){return (('#'+location.pathname) || '#/')+'|'+language();}
 function find(key){let node=document.getElementById('app');for(const i of key.split('.'))node=node?.children[Number(i)];return node;}
 function apply(){
   if(Object.hasOwn(content,'music'))window.auraSetMusicSettings?.(content.music);

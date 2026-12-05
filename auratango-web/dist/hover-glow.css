@@ -5,7 +5,6 @@
 .aura-hover-glow.is-active{opacity:.5}
 body.public-wine-theme .aura-hover-glow:before{background:radial-gradient(ellipse,#ffc1ae66 0%,#d7737a38 38%,transparent 72%)}
 body.public-wine-theme .aura-hover-glow:after{background:radial-gradient(ellipse,#ffe0be38,transparent 68%)}
-body.public-wine-theme .modal>.aura-hover-glow{z-index:20}
 .aura-hover-glow.is-wine{mix-blend-mode:multiply}
 .aura-hover-glow.is-wine:before{background:radial-gradient(ellipse,color-mix(in srgb,var(--wine) 80%,transparent),color-mix(in srgb,var(--wine) 45%,transparent) 38%,transparent 72%)}
 .aura-hover-glow.is-wine:after{background:radial-gradient(ellipse,color-mix(in srgb,var(--wine) 48%,transparent),transparent 68%)}
