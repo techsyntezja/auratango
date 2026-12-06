@@ -8,7 +8,8 @@ function setSession(req,res,session){const secure=(req.headers['x-forwarded-prot
 export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../auratango-web/dist/dashboard.html',import.meta.url),'utf8'),env=process.env}={}){
  return async function handler(req,res){
   res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('X-Content-Type-Options','nosniff');
-  const send=(status,body)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.end(JSON.stringify(body));};
+  const formFallback=req.method==='POST'&&String(req.headers['content-type']||'').split(';')[0]==='application/x-www-form-urlencoded';
+  const send=(status,body)=>{res.statusCode=status;if(formFallback){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Staff sign-in | AuraTango</title><h1>Sign-in could not be completed.</h1><p>Please return to Backstage and try again.</p><a href="/backstage">Back to staff sign-in</a></html>');}res.setHeader('Content-Type','application/json');res.end(JSON.stringify(body));};
   try{
    const url=new URL(req.url,'http://'+req.headers.host),page=['/dashboard','/backstage'].includes(url.pathname)||url.searchParams.get('action')==='page'||req.query?.action==='page';
    if(!['GET','POST'].includes(req.method))return send(405,{message:'Method not allowed'});
@@ -16,7 +17,10 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
    if(req.method==='POST'){
     const origin=req.headers.origin,host=req.headers.host;
     if(!origin||new URL(origin).host!==host||req.headers['sec-fetch-site']==='cross-site')return send(403,{message:'Same-origin request required'});
-    if(req.body){payload=typeof req.body==='string'?JSON.parse(req.body):req.body;}else{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>2000000)return send(413,{message:'Request too large'});}payload=JSON.parse(raw||'{}');}
+    let body=req.body;
+    if(!body){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>2000000)return send(413,{message:'Request too large'});}body=raw;}
+    if(formFallback){const fields=typeof body==='string'?Object.fromEntries(new URLSearchParams(body)):body;if(fields.action!=='login')return send(400,{message:'Invalid form action'});payload={action:'login',payload:{email:fields.email,password:fields.password}};}
+    else payload=typeof body==='string'?JSON.parse(body||'{}'):body;
     if(JSON.stringify(payload).length>2000000)return send(413,{message:'Request too large'});
    }
    const action=payload.action||url.searchParams.get('action')||'session';
@@ -42,6 +46,7 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
    const access={admin:admins.length>0,teacher:assignments[0]?.teacher||null};
    if(!access.admin&&!access.teacher){setSession(req,res,null);if(page){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(await readPage());}return send(403,{message:'Authorised staff access required.'});}
    if(session)setSession(req,res,session);
+   if(formFallback&&action==='login'){res.statusCode=303;res.setHeader('Location','/backstage');return res.end();}
    if(page){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(await readPage());}
    if(action==='login'||action==='session')return send(200,access);
    if(action==='studio_request'&&req.method==='POST'){

@@ -1,6 +1,7 @@
 import {emailLanguages,emailKinds,emailVariables,renderEmail,sampleEmailData,validateEmailTemplate} from './email-templates.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let kind='payment',language='en',cache=null,loadVersion=0;const drafts=new Map();
+export function clearEmailSettings(){loadVersion++;cache=null;drafts.clear();kind='payment';language='en';}
 export async function renderEmailSettings(root,rpc){
  const version=++loadVersion;
  root.innerHTML='<p class="notice">Loading email templates…</p>';
