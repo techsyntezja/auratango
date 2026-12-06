@@ -278,3 +278,13 @@ html[data-type='large'] body.public-wine-theme .stage-package-preview>small{font
  body.home-page-flow .stage-watch{position:relative;right:auto;bottom:auto;margin:20px 20px 0;display:inline-flex}
  body.home-page-flow .stage-package-grid{padding-block:12px;gap:10px}
 }
+/* Trial slots and enquiry copy need explicit colors instead of theme inheritance. */
+body.public-wine-theme #modal-root .trial-time-button,
+body.public-wine-theme #main .trial-time-button{background:#fff1e7!important;color:#351521!important;border-color:#d9b3a4!important;font-weight:600;min-height:48px}
+body.public-wine-theme #modal-root .trial-time-button.selected,
+body.public-wine-theme #main .trial-time-button.selected{background:#ffc1ae!important;color:#351521!important;border:2px solid #fff1e7!important;box-shadow:0 0 0 2px #ffc1ae55}
+body.public-wine-theme .trial-time-button:focus-visible{outline:3px solid #ffc1ae;outline-offset:3px}
+body.public-wine-theme :is(#modal-root,#main) .checkout-enquiry-disclosure{display:block!important;background:#291621!important;color:#f5e3df!important;border-color:#936575!important;padding:18px!important;min-width:0;max-width:100%;box-sizing:border-box}
+body.public-wine-theme :is(#modal-root,#main) .checkout-enquiry-disclosure p{color:#f5e3df!important;font-size:1rem!important;line-height:1.65!important;margin:0!important;overflow-wrap:anywhere}
+body.public-wine-theme :is(#modal-root,#main) .checkout-enquiry-disclosure a{display:inline-block;color:#ffc5b3!important;font-size:1rem!important;line-height:1.5;margin-top:14px;text-decoration:underline;text-underline-offset:4px;max-width:100%}
+body.public-wine-theme #modal-root .cinema-modal .video-consent p{color:#ead4d9!important}
