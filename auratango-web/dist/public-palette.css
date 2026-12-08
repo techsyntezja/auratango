@@ -288,3 +288,13 @@ body.public-wine-theme :is(#modal-root,#main) .checkout-enquiry-disclosure{displ
 body.public-wine-theme :is(#modal-root,#main) .checkout-enquiry-disclosure p{color:#f5e3df!important;font-size:1rem!important;line-height:1.65!important;margin:0!important;overflow-wrap:anywhere}
 body.public-wine-theme :is(#modal-root,#main) .checkout-enquiry-disclosure a{display:inline-block;color:#ffc5b3!important;font-size:1rem!important;line-height:1.5;margin-top:14px;text-decoration:underline;text-underline-offset:4px;max-width:100%}
 body.public-wine-theme #modal-root .cinema-modal .video-consent p{color:#ead4d9!important}
+
+/* Venue-payment order confirmation: separate amount and label at every width. */
+.venue-order-total{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.1rem 0;margin:1rem 0;border-block:1px solid #8f6a7b;color:#fff4ed}.venue-order-total strong{font-size:1.5em;white-space:nowrap}
+/* Contact choices: readable labels in normal, hover, focus and selected states. */
+body.public-wine-theme .contact-reason-card{background:#291621!important;color:#fff4ed!important;border-color:#89616f!important}
+body.public-wine-theme .contact-reason-card strong,body.public-wine-theme .contact-reason-card>.icon{color:#fff4ed!important}
+body.public-wine-theme .contact-reason-card span{color:#ead5dc!important}
+body.public-wine-theme .contact-reason-card:is(:hover,:focus-within,:has(input:checked)){background:#f6e8e1!important;color:#351521!important;border-color:#d19a95!important}
+body.public-wine-theme .contact-reason-card:is(:hover,:focus-within,:has(input:checked)) :is(strong,span,.icon){color:#351521!important;opacity:1!important}
+body.public-wine-theme .contact-reason-card:focus-within{outline:2px solid #ffc1ae;outline-offset:3px}
