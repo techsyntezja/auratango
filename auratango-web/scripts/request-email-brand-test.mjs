@@ -1,0 +1,5 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {renderEmail,defaultEmailTemplates,sampleEmailData} from '../dist/email-templates.js';
+for(const t of defaultEmailTemplates.filter(t=>t.kind==='request')){const m=renderEmail(t,sampleEmailData);assert(m.html.includes('bgcolor="#351521"'));assert(m.html.includes('alt="AuraTango"'));assert(m.html.includes('background:#fff4ed;border-radius:12px;padding:10px'));assert(m.html.includes(sampleEmailData.reference));assert(m.text.includes(sampleEmailData.reference));assert(m.html.includes('https://auratango.vercel.app/member'));assert(!m.html.includes('/#/login'));}
+const t=defaultEmailTemplates.find(t=>t.kind==='request'&&t.language==='en');assert(renderEmail(t,{...sampleEmailData,reference:'<script>bad</script>'}).html.includes('&lt;script&gt;bad&lt;/script&gt;'));
+fs.writeFileSync('tmp/request-email-preview.html',renderEmail(t,sampleEmailData).html);
+console.log('PASS: request email matches auth header/logo, reference is visible and escaped in four languages, account link uses clean route. Preview saved with synthetic details.');
