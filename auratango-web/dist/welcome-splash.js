@@ -1,9 +1,6 @@
-// First-visit welcome using the supplied gently paced logo film.
+// Homepage welcome on every opening, using the supplied logo film.
 (() => {
  if(window.parent!==window||location.search.includes('cms=')||!['','#/'].includes(location.hash)||!['/','/index.html'].includes(location.pathname))return;
- const preview=new URLSearchParams(location.search).get('welcome')==='preview';
- const key='aura-welcome-seen-v16';
- try{if(!preview&&sessionStorage.getItem(key))return;if(!preview)sessionStorage.setItem(key,'1');}catch{}
  let savedMotion='';try{savedMotion=JSON.parse(localStorage.getItem('auratango-display-v1')||'{}').motion;}catch{}
  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches||savedMotion==='reduced'||document.documentElement.dataset.motion==='reduced';
  if(reduced)return;
