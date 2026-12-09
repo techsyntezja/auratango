@@ -1,3 +1,4 @@
+import {editorUrlAllowed} from './editor-urls.js';
 import {setupMusicPanel} from './admin-music.js';
 import {classStudios,classesAtStudio,classStudio as classStudioForOverview} from './class-studios.js';
 import {configured,staffSession,logout,load,save,upload} from './cms-api.js';
@@ -9,7 +10,7 @@ const pages={'/':'Home','/classes':'Classes','/class/partnered':'Partnered tango
 for(const [path,title] of Object.entries(pages))$('#route').add(new Option(title,path));
 function status(text){$('#status').textContent=text;const feedback=$('#edit-feedback');if(feedback)feedback.textContent=text;}
 function send(){frame.contentWindow?.postMessage({type:'aura-content',content:draft},location.origin);}
-function preview(){frame.src='index.html?cms=1#'+$('#route').value;}
+function preview(){const target=new URL($('#route').value,location.origin);target.searchParams.set('cms','1');frame.src=target.pathname+target.search;}
 function update(){dirty=true;notifyWorkspace('aura-admin-dirty',{dirty:true});send();status(authenticated?'Unsaved draft changes.':'Local preview — changes are temporary.');changes();}
 function changes(){let total=0;const list=$('#change-list');list.replaceChildren();for(const [context,edits]of Object.entries(draft.edits||{}))for(const edit of Object.values(edits)){total++;const row=document.createElement('div');row.className='change';row.textContent=context+' · '+edit.kind+' · '+edit.value;list.append(row);}$('#count').textContent=total+' content changes plus '+Object.keys(draft.theme||{}).length+' brand colours and '+Object.values(draft.finderVideos||{}).reduce((count,links)=>count+Object.keys(links).length,0)+' video links'+(draft.music?' and website music settings.':'.');}
 const embeddedStudio=window.parent!==window;
@@ -53,8 +54,8 @@ function renderEditFields(){
   fields.append(label);
  });
 }
-window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow)return;if(event.data.type==='aura-ready')send();if(event.data.type==='aura-select'){editChoices=event.data.choices||[event.data];editContext=event.data.context;$('#edit-form').hidden=false;renderEditFields();}});
-$('#edit-form').onsubmit=e=>{e.preventDefault();const edits=[];for(const input of $('#edit-fields').querySelectorAll('[data-index]')){const choice=editChoices[Number(input.dataset.index)],value=input.value;if(choice.kind==='link'&&!/^(#\/|https?:\/\/)/i.test(value))return status('Use a website URL or an internal #/page link.');if(choice.kind==='image'&&!/^https?:\/\//i.test(value))return status('Use an HTTP or HTTPS image URL.');edits.push([choice,value]);}draft.edits||={};draft.edits[editContext]||={};for(const [choice,value]of edits)draft.edits[editContext][fieldKey(choice)]={targetKey:choice.key,tag:choice.tag,kind:choice.kind,nodeIndex:choice.nodeIndex,value};update();};
+window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow)return;if(event.data.type==='aura-ready'){send();frame.contentWindow?.postMessage({type:'aura-language',language:$('#language').value},location.origin);}if(event.data.type==='aura-select'){editChoices=event.data.choices||[event.data];editContext=event.data.context;$('#edit-form').hidden=false;renderEditFields();}});
+$('#edit-form').onsubmit=e=>{e.preventDefault();const edits=[];for(const input of $('#edit-fields').querySelectorAll('[data-index]')){const choice=editChoices[Number(input.dataset.index)],value=input.value;if(choice.kind==='link'&&!editorUrlAllowed(value))return status('Use a website URL, /page path or #anchor.');if(choice.kind==='image'&&!editorUrlAllowed(value,{image:true}))return status('Use an HTTP(S) image URL or a /media/image path.');edits.push([choice,value]);}draft.edits||={};draft.edits[editContext]||={};for(const [choice,value]of edits)draft.edits[editContext][fieldKey(choice)]={targetKey:choice.key,tag:choice.tag,kind:choice.kind,nodeIndex:choice.nodeIndex,value};update();};
 $('#reset-field').onclick=()=>{for(const choice of editChoices){const edits=draft.edits?.[editContext];if(!edits)continue;delete edits[fieldKey(choice)];if(edits[choice.key]?.kind===choice.kind)delete edits[choice.key];}dirty=true;preview();changes();$('#edit-form').hidden=true;status('Section restored in draft. Save and publish to make this change live.');};
 async function persist(publish){const buttons=[$('#save'),$('#publish')];buttons.forEach(b=>b.disabled=true);try{await save(draft,publish);dirty=false;notifyWorkspace('aura-admin-dirty',{dirty:false});if(publish)published=structuredClone(draft);status(publish?'Published. Your changes are now available on the website.':'Draft saved. The public website has not changed.');}catch(error){status(error.message);}finally{buttons.forEach(b=>b.disabled=false);}}
 $('#save').onclick=()=>persist(false);$('#publish').onclick=()=>persist(true);

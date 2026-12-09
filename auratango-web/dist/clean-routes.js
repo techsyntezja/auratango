@@ -1,6 +1,6 @@
 // Keep legacy email/bookmark links working while publishing ordinary page URLs.
 (() => {
- const legacy = () => {if(location.hash.startsWith('#/'))history.replaceState(null,'',location.hash.slice(1));};
+ const legacy = () => {if(!location.hash.startsWith('#/'))return;const target=new URL(location.hash.slice(1),location.origin);for(const [key,value] of new URLSearchParams(location.search))if(!target.searchParams.has(key))target.searchParams.append(key,value);history.replaceState(null,'',target.pathname+target.search+target.hash);};
  legacy();
  let previous = location.href;
  const notify = oldURL => {
