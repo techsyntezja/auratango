@@ -42,9 +42,8 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
    }
    if(!user){if(page){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(await readPage());}return send(401,{message:'Sign in with your administrator account.'});}
    const admins=await upstream('/rest/v1/cms_admins?select=user_id&user_id=eq.'+encodeURIComponent(user.id),token);
-   const assignments=admins.length?[]:await upstream('/rest/v1/private_teacher_access?select=teacher',token);
-   const access={admin:admins.length>0,teacher:assignments[0]?.teacher||null};
-   if(!access.admin&&!access.teacher){setSession(req,res,null);if(page){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(await readPage());}return send(403,{message:'Authorised staff access required.'});}
+   const access={admin:admins.length>0,teacher:null};
+   if(!access.admin){setSession(req,res,null);if(page){res.statusCode=403;res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(await readPage());}return send(403,{message:'Administrator access required.'});}
    if(session)setSession(req,res,session);
    if(formFallback&&action==='login'){res.statusCode=303;res.setHeader('Location','/backstage');return res.end();}
    if(page){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(await readPage());}

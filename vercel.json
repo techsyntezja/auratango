@@ -16,16 +16,6 @@
       "permanent": true
     },
     {
-      "source": "/studio",
-      "destination": "/backstage",
-      "permanent": true
-    },
-    {
-      "source": "/studio.html",
-      "destination": "/backstage",
-      "permanent": true
-    },
-    {
       "source": "/dashboard",
       "destination": "/backstage",
       "permanent": false
@@ -143,7 +133,7 @@
       "destination": "/api/crm?action=page"
     },
     {
-      "source": "/((?!api/|media/|.*\\.).*)",
+      "source": "/((?!api/|media/|studio(?:/|$)|.*\\.).*)",
       "destination": "/index.html"
     }
   ],

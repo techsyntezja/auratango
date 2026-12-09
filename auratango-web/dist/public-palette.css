@@ -298,3 +298,9 @@ body.public-wine-theme .contact-reason-card span{color:#ead5dc!important}
 body.public-wine-theme .contact-reason-card:is(:hover,:focus-within,:has(input:checked)){background:#f6e8e1!important;color:#351521!important;border-color:#d19a95!important}
 body.public-wine-theme .contact-reason-card:is(:hover,:focus-within,:has(input:checked)) :is(strong,span,.icon){color:#351521!important;opacity:1!important}
 body.public-wine-theme .contact-reason-card:focus-within{outline:2px solid #ffc1ae;outline-offset:3px}
+
+/* Shared final-step payment explanation for trial, package and private orders. */
+body.public-wine-theme .venue-payment-summary{background:#f6e8e1!important;color:#351521!important;border:1px solid #d4ada5;border-radius:18px;padding:22px;margin:20px 0}
+body.public-wine-theme .venue-payment-summary :is(h3,p,dt,dd){color:#351521!important;opacity:1!important}
+.venue-payment-summary h3{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 16px}
+.venue-payment-summary dl{margin:0}.venue-payment-summary dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #d4ada5}.venue-payment-summary dt{font-weight:600}.venue-payment-summary dd{margin:0;font-size:1.3em;font-weight:700;white-space:nowrap}.venue-payment-summary p{margin:16px 0 0;line-height:1.5}
