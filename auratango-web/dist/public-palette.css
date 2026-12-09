@@ -320,3 +320,5 @@ body.public-wine-theme .host-wizard-progress .is-current .trial-progress-dot{bac
 .class-video-card .path-video-trigger:focus-visible{outline:3px solid #ffc1ae;outline-offset:-5px}
 .class-video-card a.path-bottom{text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .class-video-card .path-video-label{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:16px;font-weight:600;color:#fff4ed}.class-video-card .path-video-label .icon{width:16px;height:16px}
+/* Mobile opens directly with the hero; packages remain in the main section. */
+@media(max-width:767px){body.public-wine-theme .home-package-strip{display:none!important}}
