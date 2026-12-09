@@ -314,3 +314,9 @@ body.public-wine-theme .host-wizard-progress .trial-progress-name{color:#ead5dc!
 body.public-wine-theme .host-wizard-progress .trial-progress .is-current .trial-progress-name{color:#ffc1ae!important}
 body.public-wine-theme .host-wizard-progress .trial-progress-dot{background:#fff4ed!important;color:#351521!important;opacity:1!important}
 body.public-wine-theme .host-wizard-progress .is-current .trial-progress-dot{background:#ffc1ae!important;color:#351521!important}
+
+/* Class cards: video popup and class destination are separate controls. */
+.class-video-card .path-video-trigger{display:block;width:100%;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.class-video-card .path-video-trigger:focus-visible{outline:3px solid #ffc1ae;outline-offset:-5px}
+.class-video-card a.path-bottom{text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.class-video-card .path-video-label{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:16px;font-weight:600;color:#fff4ed}.class-video-card .path-video-label .icon{width:16px;height:16px}
