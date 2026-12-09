@@ -3,11 +3,11 @@
  const config=window.AURA_ANALYTICS||{},key='aura-cookie-notice-v1';
  const valid={ga:/^G-[A-Z0-9]+$/.test(config.googleAnalyticsId||''),gtm:/^GTM-[A-Z0-9]+$/.test(config.googleTagManagerId||''),clarity:/^[a-z0-9]{5,30}$/i.test(config.clarityProjectId||'')};
  const available=config.enabled===true&&location.protocol==='https:'&&config.allowedHosts?.includes(location.hostname)&&Object.values(valid).some(Boolean);
- const privatePage=()=>/^#\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation)(\/|$)/.test(location.hash)||/^\/(backstage|admin)(\/|$)/.test(location.pathname);
+ const privatePage=()=>/^\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation|backstage|admin|dashboard|content-studio|api)([/.]|$)/.test(location.pathname)||/^#\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation)(\/|$)/.test(location.hash);
  const consent=()=>{try{const c=JSON.parse(localStorage.getItem(key)||'null');return c?.analytics===true&&c.essential===true&&Number.isFinite(c.savedAt)&&c.savedAt<=Date.now()&&Date.now()-c.savedAt<180*86400000;}catch{return false;}};
  let loaded=false,lastPath='',scheduled=false;
  function script(src){const el=document.createElement('script');el.async=true;el.src=src;document.head.append(el);}
- function routePath(){const page=location.hash.replace(/^#\//,'').split('/')[0];return '/'+(/^[a-z-]+$/.test(page)?page:'');}
+ function routePath(){const page=(location.hash.startsWith('#/')?location.hash.slice(2):location.pathname.slice(1)).split('/')[0];return '/'+(/^[a-z-]+$/.test(page)?page:'');}
  function pageView(){
   if(!loaded||!consent()||privatePage())return;
   const path=routePath();if(path===lastPath)return;lastPath=path;
@@ -51,6 +51,8 @@
    modal(words('Cookie preferences','Preferencje cookies','Настройки cookies','Налаштування cookies'),
     '<p>'+words('Essential storage supports sign-in and booking. Optional Google Analytics and Microsoft Clarity help us understand visits and improve the website. Advertising tracking remains off.','Niezbędna pamięć obsługuje logowanie i rezerwacje. Opcjonalne Google Analytics i Microsoft Clarity pomagają ulepszać stronę. Śledzenie reklamowe pozostaje wyłączone.','Необходимое хранение обеспечивает вход и бронирование. Необязательные Google Analytics и Microsoft Clarity помогают улучшать сайт. Рекламное отслеживание отключено.','Необхідне зберігання забезпечує вхід і бронювання. Необов’язкові Google Analytics і Microsoft Clarity допомагають покращувати сайт. Рекламне відстеження вимкнено.')+'</p><div class="button-row"><button class="btn light" onclick="saveAnalyticsChoice(false)">'+words('Essential only','Tylko niezbędne','Только необходимые','Лише необхідні')+'</button><button class="btn" onclick="saveAnalyticsChoice(true)">'+words('Allow analytics','Zezwól na analitykę','Разрешить аналитику','Дозволити аналітику')+'</button></div>');
   };
+  const cookiePreferencesWithoutStyle=window.showCookiePreferences;
+  window.showCookiePreferences=function(){cookiePreferencesWithoutStyle();document.querySelector('#modal-root .modal')?.classList.add('cookie-preferences-modal');};
   window.renderCookieNotice=function(){
    const root=document.getElementById('cookie-notice-root');if(!root)return;
    if(cookieNoticeSaved()||window.auraCookieNoticeDismissed){root.replaceChildren();return;}

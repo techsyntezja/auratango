@@ -2,15 +2,15 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const code=fs.readFileSync(new URL('../dist/site-analytics.js',import.meta.url),'utf8');
-function boot({enabled=true,analytics=false,hash='#/',hostname='auratango.example'}={}){
+function boot({enabled=true,analytics=false,hash='#/',pathname='/',hostname='auratango.example'}={}){
  const sources=[],events={};let choice={essential:true,analytics,savedAt:Date.now()},reloads=0;
  const document={head:{append:el=>sources.push(el.src)},body:{setAttribute(){}},createElement:()=>({}),getElementById:()=>null};
  const window={AURA_ANALYTICS:{enabled,allowedHosts:['auratango.example'],googleAnalyticsId:'G-TEST123',googleTagManagerId:'GTM-TEST123',clarityProjectId:'test123'},addEventListener:(name,fn)=>events[name]=fn};
- const location={protocol:'https:',hostname,origin:'https://'+hostname,pathname:'/',hash,reload:()=>reloads++};
+ const location={protocol:'https:',hostname,origin:'https://'+hostname,pathname,hash,reload:()=>reloads++};
  const context={window,document,location,localStorage:{getItem:()=>JSON.stringify(choice)},L:(s)=>s,requestAnimationFrame:fn=>fn(),Date,console};
  Object.assign(context,window);context.window=context;
  vm.runInNewContext(code,context);
- return {sources,window,events,location,get reloads(){return reloads;},allow(){choice.analytics=true;events['aura:cookie-consent']();},withdraw(){choice.analytics=false;events['aura:cookie-consent']();}};
+ return {sources,window:context,events,location,get reloads(){return reloads;},allow(){choice.analytics=true;events['aura:cookie-consent']();},withdraw(){choice.analytics=false;events['aura:cookie-consent']();}};
 }
 assert.equal(boot({enabled:false,analytics:true}).sources.length,0,'prelaunch stays off');
 assert.equal(boot({analytics:true,hostname:'localhost'}).sources.length,0,'previews stay off');
@@ -20,3 +20,6 @@ site.allow();assert.equal(site.sources.length,3,'three providers load after cons
 site.allow();assert.equal(site.sources.length,3,'no duplicate scripts');
 site.withdraw();assert.equal(site.reloads,1,'withdrawal unloads trackers');
 console.log('Analytics checks passed: disabled, hostname, private routes, consent, deduplication and withdrawal.');
+
+for(const pathname of ['/member/purchases','/checkout/REQ-test','/enrol/partnered','/backstage','/content-studio.html','/login','/api/request'])assert.equal(boot({analytics:true,hash:'',pathname}).sources.length,0,'No analytics on '+pathname);
+const journal=boot({analytics:true,hash:'',pathname:'/journal/article'});assert.equal(journal.window.dataLayer.find(x=>x.event==='aura_page_view').page_location,'https://auratango.example/journal');console.log('PASS: clean private URLs excluded; public analytics paths omit query strings and identifiers.');

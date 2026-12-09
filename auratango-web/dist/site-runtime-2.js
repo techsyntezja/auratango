@@ -1616,7 +1616,7 @@ else body=notFound();
 const minimal=['member','studio','enrol','book','checkout','receipt','request','invitation','confirmation'].includes(p);
 document.title='AuraTango — '+({classes:W('classes'),class:itemTitle(id),milonga:W('milonga'),workshops:W('workshops'),auratouch:'AuraTouch',shop:W('shop'),community:W('community'),review:L('Feedback register','Rejestr uwag','Реестр замечаний','Реєстр зауважень'),tour:L('Guided review','Przewodnik','Пошаговый обзор','Покроковий огляд'),studio:L('Studio workspace','Panel studia','Кабинет студии','Кабінет студії')}[p]||L('Move. Connect. Belong.','Ruszaj się. Łącz. Bądź sobą.','Двигайтесь. Общайтесь. Будьте вместе.','Рухайтеся. Спілкуйтеся. Будьте разом.'));
 document.getElementById('app').innerHTML=`<div class="scroll-meter" id="scroll-meter" aria-hidden="true"></div>${header()}<main id="main" class="page-enter" tabindex="-1">${body}</main>${minimal?'':footer()}`;
-document.querySelectorAll('a[href^="#/"]').forEach(link=>{if(postponedPath(link.getAttribute("href")))link.remove()}); decorate();filterEditorial();updateScrollMeter();renderCookieNotice();if(p==='packages')requestAnimationFrame(()=>document.querySelector('.home-packages')?.scrollIntoView({behavior:'instant',block:'start'}));
+document.querySelectorAll('a[href^="#/"]').forEach(link=>{if(postponedPath(link.getAttribute("href")))link.remove()}); decorate();filterEditorial();updateScrollMeter();if(typeof renderCookieNotice==='function')renderCookieNotice();if(p==='packages')requestAnimationFrame(()=>document.querySelector('.home-packages')?.scrollIntoView({behavior:'instant',block:'start'}));
 if(p!=='start')finderShownOnRoute=false;
 else if(!finderShownOnRoute&&window.parent===window){
   finderShownOnRoute=true;
