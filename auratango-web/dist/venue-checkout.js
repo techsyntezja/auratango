@@ -20,17 +20,7 @@ function venueOrderReview(r){
 }
 packagePaymentPage=venueOrderReview;
 privatePaymentPage=venueOrderReview;
-const renderTrialBeforeVenue=renderTrialJourney;
-renderTrialJourney=function(){
- renderTrialBeforeVenue();
- if(U.trial?.stage!=='payment')return;
- const root=document.querySelector('#modal-root .trial-booking-modal');if(!root)return;
- root.querySelector('.trial-payment-methods')?.remove();
- // Validity is agreed with the studio; do not imply an unpaid pass is activated.
- root.querySelector('.trial-review-validity')?.remove();
- const notice=root.querySelector('.trial-journey>.notice');if(notice)notice.textContent=venuePaymentText();
- const action=root.querySelector('#trial-pay');if(action){action.textContent=venueSubmitLabel()+' · '+groupTrialPrice(U.trial.offer,U.trial.party)+' zł';action.insertAdjacentHTML('beforebegin',venuePaymentSummary(groupTrialPrice(U.trial.offer,U.trial.party)));}
-};
+// Trial review renders the venue-payment card directly in the core template.
 function venueOrderConfirmation(order){
  const request=V.requests.find(r=>r.id===order.request)||{};
  const studio=order.preferredLocation||request.preferredLocation;
