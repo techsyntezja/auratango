@@ -304,3 +304,13 @@ body.public-wine-theme .venue-payment-summary{background:#f6e8e1!important;color
 body.public-wine-theme .venue-payment-summary :is(h3,p,dt,dd){color:#351521!important;opacity:1!important}
 .venue-payment-summary h3{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 16px}
 .venue-payment-summary dl{margin:0}.venue-payment-summary dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #d4ada5}.venue-payment-summary dt{font-weight:600}.venue-payment-summary dd{margin:0;font-size:1.3em;font-weight:700;white-space:nowrap}.venue-payment-summary p{margin:16px 0 0;line-height:1.5}
+/* Event invitation choices must retain dark text on their light surfaces. */
+body.public-wine-theme .host-proposal-form .host-format-card{background:#fff4ed!important;color:#351521!important;border-color:#b68b91!important;opacity:1!important}
+body.public-wine-theme .host-proposal-form .host-format-card :is(span,.icon){color:#351521!important;opacity:1!important}
+body.public-wine-theme .host-proposal-form .host-format-card:is(:hover,:has(input:checked)){background:#f2c9bd!important;border-color:#9c4257!important;box-shadow:inset 0 0 0 1px #9c4257}
+body.public-wine-theme .host-proposal-form .host-format-card:focus-within{outline:2px solid #ffc1ae;outline-offset:3px}
+body.public-wine-theme .host-wizard-progress .trial-progress li{opacity:1!important}
+body.public-wine-theme .host-wizard-progress .trial-progress-name{color:#ead5dc!important;opacity:1!important}
+body.public-wine-theme .host-wizard-progress .trial-progress .is-current .trial-progress-name{color:#ffc1ae!important}
+body.public-wine-theme .host-wizard-progress .trial-progress-dot{background:#fff4ed!important;color:#351521!important;opacity:1!important}
+body.public-wine-theme .host-wizard-progress .is-current .trial-progress-dot{background:#ffc1ae!important;color:#351521!important}
