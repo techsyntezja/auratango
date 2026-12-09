@@ -24,6 +24,21 @@
       "source": "/dashboard.html",
       "destination": "/backstage",
       "permanent": false
+    },
+    {
+      "source": "/studio",
+      "destination": "/backstage",
+      "permanent": false
+    },
+    {
+      "source": "/studio.html",
+      "destination": "/backstage",
+      "permanent": false
+    },
+    {
+      "source": "/studio/:path*",
+      "destination": "/backstage",
+      "permanent": false
     }
   ],
   "headers": [
