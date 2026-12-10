@@ -1,4 +1,7 @@
 import crmHandler from '../../api/crm.mjs';
+import captchaHandler from '../../api/captcha.mjs';
+import memberHandler from '../../api/member.mjs';
+import requestHandler from '../../api/request.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -13,6 +16,10 @@ const browserConfig = JSON.stringify({supabaseUrl: SUPABASE_URL, supabaseKey: SU
 const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'};
 http.createServer(async(req,res)=>{
+ const apiPath=new URL(req.url,'http://localhost').pathname;
+ if(apiPath==='/api/captcha')return captchaHandler(req,res);
+ if(apiPath==='/api/member')return memberHandler(req,res);
+ if(apiPath==='/api/request')return requestHandler(req,res);
  if(new URL(req.url,'http://localhost').pathname==='/api/crm'||['/dashboard','/backstage'].includes(new URL(req.url,'http://localhost').pathname)){if(req.url==='/dashboard')req.url='/api/crm?action=page';return crmHandler(req,res);}
 
  if (new URL(req.url, 'http://localhost').pathname === '/config.js') {

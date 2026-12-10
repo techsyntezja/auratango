@@ -1,4 +1,6 @@
 import {readFile} from 'node:fs/promises';
+import {verifyTurnstile} from '../auratango-web/server/turnstile.mjs';
+import {captchaAction} from '../auratango-web/dist/captcha-policy.js';
 import {renderEmail,validateEmailTemplate,sampleEmailData} from '../auratango-web/dist/email-templates.js';
 import {dispatchConfirmationEmails,sendTestEmail} from '../auratango-web/server/confirmation-emails.mjs';
 const COOKIE='aura_crm_session', REFRESH='aura_crm_refresh';
@@ -24,6 +26,7 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
     if(JSON.stringify(payload).length>2000000)return send(413,{message:'Request too large'});
    }
    const action=payload.action||url.searchParams.get('action')||'session';
+   if(req.method==='POST')await verifyTurnstile({req,token:payload.captchaToken,action:captchaAction('/api/crm',payload),env,fetcher});
    const base=env.SUPABASE_URL,key=env.SUPABASE_PUBLISHABLE_KEY;
    if(!base||!key?.startsWith('sb_publishable_')){
     if(page){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(await readPage());}

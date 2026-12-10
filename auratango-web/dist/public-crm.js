@@ -1,6 +1,6 @@
 // Save requests and send a receipt through the same-origin server. Staff confirmation stays separate.
 async function submitPublicRequest(kind,data){
- const response=await fetch("/api/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,data})});
+ const response=await window.auraProtectedFetch("/api/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,data})});
  const result=await response.json().catch(()=>({}));
  if(!response.ok||!result?.saved)throw Error(result.message||"Your request could not be saved. Please try again.");
  return result;

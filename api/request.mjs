@@ -1,4 +1,6 @@
 import {dispatchConfirmationEmails} from '../auratango-web/server/confirmation-emails.mjs';
+import {verifyTurnstile,turnstileEnabled} from '../auratango-web/server/turnstile.mjs';
+import {captchaAction} from '../auratango-web/dist/captcha-policy.js';
 
 // The browser never chooses a mail recipient or supplies email HTML. Both come
 // from the validated, persisted request and the administrator's saved template.
@@ -14,9 +16,11 @@ export function createHandler({fetcher=fetch,env=process.env}={}){
    if(typeof input==='string')input=JSON.parse(input);
    if(JSON.stringify(input).length>16000)return send(413,{message:'Request too large'});
    if(!['trial','contact','checkout'].includes(input.kind))return send(400,{message:'Invalid request type'});
+   await verifyTurnstile({req,token:input.captchaToken,action:captchaAction('/api/request',input),env,fetcher});
+   if(turnstileEnabled(env)&&!env.SUPABASE_SECRET_KEY)return send(503,{message:'Secure request storage is not configured.'});
    if(!env.SUPABASE_URL||!env.SUPABASE_PUBLISHABLE_KEY)return send(503,{message:'Requests are temporarily unavailable.'});
    const rpc=async(name,data)=>{
-    const response=await fetcher(env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
+    const response=await fetcher(env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:env.SUPABASE_SECRET_KEY||env.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
     const body=await response.json().catch(()=>({}));
     if(!response.ok){const error=Error(body.message||'Your request could not be saved.');error.status=response.status;throw error;}return body;
    };
@@ -37,7 +41,7 @@ export function createHandler({fetcher=fetch,env=process.env}={}){
    }
    // A delivery failure must never turn a saved request into a failed submission.
    return send(200,{...result,notifications});
-  }catch(error){return send(error.status===400?400:503,{message:error.status===400?error.message:'Your request could not be saved. Please try again.'});}
+  }catch(error){return send([400,403,503].includes(error.status)?error.status:503,{message:[400,403,503].includes(error.status)?error.message:'Your request could not be saved. Please try again.'});}
  };
 }
 export default createHandler();

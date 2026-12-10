@@ -1,3 +1,5 @@
+import {verifyTurnstile} from '../auratango-web/server/turnstile.mjs';
+import {captchaAction} from '../auratango-web/dist/captcha-policy.js';
 const ACCESS='aura_member_session',REFRESH='aura_member_refresh';
 const readCookies=req=>Object.fromEntries(String(req.headers.cookie||'').split(';').filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),decodeURIComponent(x.slice(i+1))];}));
 function sessionCookies(req,res,session){const secure=/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')?'':'; Secure';res.setHeader('Set-Cookie',[[ACCESS,session?.access_token,Math.min(session?.expires_in||3600,3600)],[REFRESH,session?.refresh_token,604800]].map(([name,value,age])=>`${name}=${encodeURIComponent(value||'')}; Path=/api/member; HttpOnly; SameSite=Strict; Max-Age=${session?age:0}${secure}`));}
@@ -10,6 +12,7 @@ export function createMemberHandler({fetcher=fetch,env=process.env,preview=false
   let body=req.body;if(!body){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>510000)return send(413,{message:'Request too large'});}body=JSON.parse(raw||'{}');}else if(typeof body==='string')body=JSON.parse(body);
   if(JSON.stringify(body).length>510000)return send(413,{message:'Request too large'});
   const {action}=body;if(!['session','send_code','verify','logout','history','profile_save','contact_save'].includes(action))return send(400,{message:'Unknown account action'});
+  await verifyTurnstile({req,token:body.captchaToken,action:captchaAction('/api/member',body),env,fetcher});
   const base=env.SUPABASE_URL,key=env.SUPABASE_PUBLISHABLE_KEY;if(!base||!key)return send(503,{message:'Account sign-in is not configured yet.'});
   const upstream=async(path,payload,token)=>{const result=await fetcher(base.replace(/\/$/,'')+'/auth/v1/'+path,{method:payload?'POST':'GET',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(payload?{body:JSON.stringify(payload)}:{}),signal:AbortSignal.timeout(15000)});const data=await result.json().catch(()=>({}));if(!result.ok){const error=Error(data.msg||data.message||data.error_description||'Sign-in failed. Please retry.');error.status=result.status;throw error;}return data;};
   const saved=readCookies(req);let token=saved[ACCESS];
