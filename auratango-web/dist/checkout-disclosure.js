@@ -11,9 +11,19 @@ function showCheckoutDisclosures(){
  const actions=document.querySelectorAll('.trial-registration button[type="submit"],.package-popup button[type="submit"],#trial-pay,#pay-now');
  for(const action of actions){
   if(action.previousElementSibling?.classList.contains('checkout-enquiry-disclosure'))continue;
-  const notice=document.createElement('aside');notice.className='notice checkout-enquiry-disclosure';
-  const copy=document.createElement('p');copy.textContent=checkoutEnquiryDisclosure();notice.append(copy);
-  const link=document.createElement('a');link.href='/privacy';link.target='_blank';link.rel='noopener';link.textContent=L('Privacy and retention details','Prywatność i przechowywanie danych','Конфиденциальность и хранение','Конфіденційність і зберігання');notice.append(link);
+  const notice=document.createElement('aside');notice.className='checkout-enquiry-disclosure';
+  const intro=document.createElement('div');intro.className='checkout-disclosure-intro';
+  const heading=document.createElement('h3');heading.textContent=L('A little clarity before you continue','Kilka słów przed kolejnym krokiem','Перед следующим шагом','Перед наступним кроком');intro.append(heading);
+  const columns=document.createElement('div');columns.className='checkout-disclosure-columns';
+  const facts=[
+   [L('Pay at the studio','Płatność w studiu','Оплата в студии','Оплата в студії'),L('Pay your teacher in person when you attend. No online payment is required.','Zapłać nauczycielowi na miejscu, gdy przyjdziesz na zajęcia. Płatność online nie jest wymagana.','Оплатите преподавателю на месте. Онлайн-оплата не требуется.','Сплатіть викладачеві на місці. Онлайн-оплата не потрібна.')],
+   [L('We’ll arrange the details','Ustalimy szczegóły','Мы согласуем детали','Ми узгодимо деталі'),L('Your details go to the AuraTango team to review your request and arrange your visit. The studio will confirm your class details.','Twoje dane trafiają do zespołu AuraTango, aby rozpatrzyć zgłoszenie i ustalić wizytę. Studio potwierdzi szczegóły zajęć.','Команда AuraTango получит ваши данные, рассмотрит заявку и подтвердит детали занятия.','Команда AuraTango отримає ваші дані, розгляне заявку й підтвердить деталі заняття.')]
+  ];
+  for(const [title,text] of facts){const block=document.createElement('div'),label=document.createElement('h4'),description=document.createElement('p');label.textContent=title;description.textContent=text;block.append(label,description);columns.append(block);}intro.append(columns);notice.append(intro);
+  const details=document.createElement('details');details.className='checkout-disclosure-details';
+  const summary=document.createElement('summary');summary.textContent=L('How we use your details','Jak wykorzystujemy Twoje dane','Как мы используем ваши данные','Як ми використовуємо ваші дані');
+  const copy=document.createElement('p');copy.textContent=checkoutEnquiryDisclosure();details.append(summary,copy);notice.append(details);
+  const link=document.createElement('a');link.href='/privacy';link.target='_blank';link.rel='noopener noreferrer';link.textContent=L('Privacy and retention details ↗','Prywatność i przechowywanie danych ↗','Конфиденциальность и хранение ↗','Конфіденційність і зберігання ↗');details.append(link);
   action.before(notice);
  }
 }

@@ -330,3 +330,16 @@ body.public-wine-theme .cookie-preferences-modal a{color:#ffc1ae!important}
 .cookie-notice .cookie-actions button{min-height:44px}.cookie-preferences-modal p{font-size:16px;line-height:1.65}
 
 .studio-phone[hidden]{display:none!important}.studio-phone-link{display:inline-block;padding:8px 0;color:#ffc1ae!important;font-weight:600;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.studio-phone{margin:8px 0}
+
+/* A full-width, scannable disclosure shared by every booking flow. */
+.checkout-enquiry-disclosure{grid-column:1/-1!important;flex-basis:100%;box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0;margin:24px 0 18px;padding:24px 28px;border:1px solid #845565;border-radius:20px;background:linear-gradient(120deg,#3c202e,#2a1722);color:#fff0e7!important;text-align:left;overflow-wrap:anywhere}
+.checkout-enquiry-disclosure h3{margin:0 0 20px;color:#fff0e7!important;font-size:1.15rem;line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.checkout-disclosure-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.checkout-enquiry-disclosure h4{margin:0 0 7px;color:#ffc4af!important;font-size:1rem;line-height:1.5;font-weight:600}
+.checkout-enquiry-disclosure p{margin:0;color:#e8d1d7!important;font-size:1rem;line-height:1.65;max-width:70ch}
+.checkout-disclosure-details{margin-top:20px;padding-top:16px;border-top:1px solid #704654}
+.checkout-disclosure-details summary{width:fit-content;cursor:pointer;color:#f8d4c7;font-size:.95rem;line-height:1.6;font-weight:500;padding:4px 0}
+.checkout-disclosure-details summary:focus-visible,.checkout-disclosure-details a:focus-visible{outline:2px solid #ffc4af;outline-offset:5px;border-radius:3px}
+.checkout-disclosure-details[open] summary{margin-bottom:12px}
+.checkout-disclosure-details a{display:inline-block;margin-top:14px;padding:5px 0;color:#ffc4af!important;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.checkout-enquiry-disclosure{padding:20px;margin-top:20px;border-radius:16px}.checkout-disclosure-columns{grid-template-columns:minmax(0,1fr);gap:18px}.checkout-enquiry-disclosure h3{margin-bottom:18px}}
