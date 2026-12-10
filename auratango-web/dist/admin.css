@@ -27,3 +27,5 @@
 
 .embedded-studio aside,.embedded-studio main>header{display:none}.embedded-studio main{margin:0;padding:0;max-width:none}.embedded-studio #status{margin:0 0 12px}.embedded-studio .toolbar{position:sticky;top:0;background:#f8efe5;padding:10px 0;z-index:5}.embedded-studio .editor-layout{grid-template-columns:minmax(260px,1fr) 280px}.embedded-studio #teacher-settings{max-width:none}@media(max-width:1000px){.embedded-studio .editor-layout{grid-template-columns:1fr}.embedded-studio .inspector{order:-1}}
 #music-form{max-width:700px;display:grid;gap:18px}#music-form audio{display:block;width:100%;margin-top:10px}#music-form input[type=checkbox]{width:auto;margin-right:8px}#music-form input[type=range]{width:100%}#music-form .music-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.studio-details-card{padding:20px 0;border-bottom:1px solid #dfc6bf}.studio-details-card input{width:100%;max-width:420px}.studio-details-card label{display:grid;gap:8px}#studio-details-form>button{margin-top:20px}

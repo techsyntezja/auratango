@@ -328,3 +328,5 @@ body.public-wine-theme .cookie-notice :is(h2,p){color:#351521!important;opacity:
 body.public-wine-theme .cookie-preferences-modal :is(h2,h3,p){color:#fff4ed!important;opacity:1!important}
 body.public-wine-theme .cookie-preferences-modal a{color:#ffc1ae!important}
 .cookie-notice .cookie-actions button{min-height:44px}.cookie-preferences-modal p{font-size:16px;line-height:1.65}
+
+.studio-phone[hidden]{display:none!important}.studio-phone-link{display:inline-block;padding:8px 0;color:#ffc1ae!important;font-weight:600;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.studio-phone{margin:8px 0}

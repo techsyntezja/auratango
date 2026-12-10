@@ -1,3 +1,4 @@
+import {applyStudioPhones} from './studio-phones.js';
 import {configured,load,loadPrivateLessons,request} from './cms-api.js';
 import {finderVideoUrl} from './finder-videos.js';
 import {privateLessonCatalog,warsawToIso} from './private-lessons.js';
@@ -14,6 +15,7 @@ function language(){return document.documentElement.lang || 'en';}
 function context(){return (('#'+location.pathname) || '#/')+'|'+language();}
 function find(key){let node=document.getElementById('app');for(const i of key.split('.'))node=node?.children[Number(i)];return node;}
 function apply(){
+  applyStudioPhones(content.studioPhones);
   if(Object.hasOwn(content,'music'))window.auraSetMusicSettings?.(content.music);
   for (const link of document.querySelectorAll('#modal-root [data-finder-video]')) {
     const href = finderVideoUrl(content.finderVideos, language(), link.dataset.finderVideo, link.dataset.videoId);
@@ -21,7 +23,7 @@ function apply(){
   }
   for(const [key,value] of Object.entries(content.theme||{}))if(/^--[a-z-]+$/.test(key)&&/^#[0-9a-f]{6}$/i.test(value))document.documentElement.style.setProperty(key,value);
   for(const [key,edit] of Object.entries(content.edits?.[context()]||{})){
-    const el=find(edit.targetKey||key);if(!el || el.tagName!==edit.tag || el.closest('[data-commerce-value]'))continue;
+    const el=find(edit.targetKey||key);if(!el || el.tagName!==edit.tag || el.closest('[data-commerce-value],[data-studio-phone]'))continue;
     if(edit.kind==='text-node'){const node=el.childNodes[edit.nodeIndex];if(node?.nodeType===3&&node.nodeValue.trim()!==edit.value)node.nodeValue=edit.value;}
     if(edit.kind==='text' && !el.children.length && el.textContent!==edit.value)el.textContent=edit.value;
     if(edit.kind==='image' && el.tagName==='IMG' && validUrl(edit.value) && el.getAttribute('src')!==edit.value)el.src=edit.value;
@@ -46,7 +48,7 @@ if(editing){
     const nodes=[block,...block.querySelectorAll('*')];
     let textCount=0,imageCount=0,linkCount=0;
     for(const target of nodes){
-      if(target.closest('svg,script,style,select'))continue;
+      if(target.closest('svg,script,style,select,[data-studio-phone]'))continue;
       if(target.tagName==='IMG'){add(target,'image',target.getAttribute('src'));choices.at(-1).label='Image '+(++imageCount)+' · URL';}
       if(target.tagName==='A'){add(target,'link',target.getAttribute('href'));if(choices.at(-1)?.key===keyFor(target))choices.at(-1).label='Link '+(++linkCount)+' · '+target.textContent.trim().slice(0,45);}
       Array.from(target.childNodes).forEach((node,index)=>{if(node.nodeType!==3||!node.nodeValue.trim())return;add(target,target.children.length?'text-node':'text',target.children.length?node.nodeValue.trim():target.textContent,index);const choice=choices.at(-1);if(choice?.key===keyFor(target))choice.label=(/^H[1-6]$/.test(target.tagName)?'Heading':target.closest('button,a')?'Button / link text':'Text')+' '+(++textCount);});
