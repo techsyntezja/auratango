@@ -148,8 +148,8 @@
       "destination": "/api/crm?action=page"
     },
     {
-      "source": "/((?!api/|media/|studio(?:/|$)|.*\\.).*)",
-      "destination": "/index.html"
+      "source": "/:path((?!api/|media/|studio(?:/|$)|.*\\.).*)",
+      "destination": "/"
     }
   ],
   "functions": {

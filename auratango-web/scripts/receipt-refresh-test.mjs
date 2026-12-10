@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const config=JSON.parse(fs.readFileSync('../vercel.json','utf8'));
+const fallback=config.rewrites.find(r=>r.source.startsWith('/:path('));
+assert.equal(fallback.destination,'/');assert.equal(config.cleanUrls,true);
+const pattern=new RegExp('^/'+fallback.source.slice('/:path('.length,-1)+'$');
+for(const path of ['/receipt/AT-example','/story','/journal/first-class','/member/purchases'])assert(pattern.test(path),path);
+for(const path of ['/api/member','/api/captcha','/media/dance.mp4','/studio/requests','/site-runtime-2.js'])assert(!pattern.test(path),path);
+const code=fs.readFileSync('dist/venue-checkout.js','utf8');const start=code.indexOf('receiptPage=function(id){');const end=code.indexOf('\nshowPostPaymentChoice=',start);
+const ctx={V:{orders:[]},L:s=>s,ESC:s=>s.replaceAll('<','&lt;').replaceAll('>','&gt;'),pageHead:s=>s,A:(url,text)=>url+' '+text,receiptBeforeVenue:()=> 'legacy-receipt',venueOrderConfirmation:()=> 'venue-receipt'};vm.createContext(ctx);vm.runInContext(code.slice(start,end),ctx);
+const result=ctx.receiptPage('<fake-reference>');assert(result.includes('/member/purchases'));assert(result.includes('&lt;fake-reference&gt;'));assert(!result.includes('<fake-reference>'));
+ctx.V.orders=[{id:'known',paymentMode:'at_venue'}];assert.equal(ctx.receiptPage('known'),'venue-receipt');ctx.V.orders=[{id:'legacy'}];assert.equal(ctx.receiptPage('legacy'),'legacy-receipt');
+console.log('PASS: clean-URL refreshes resolve to app root; assets/APIs excluded; missing in-memory receipts offer authenticated retrieval without exposing personal data.');
