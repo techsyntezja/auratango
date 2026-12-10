@@ -28,7 +28,7 @@ begin
  perform pg_advisory_xact_lock(hashtextextended(v_email,0));
  if exists(select 1 from school_crm.leads where submission_id=v_submission) then
  return jsonb_build_object('saved',true); end if;
- if (select count(*) from school_crm.leads where email=v_email and created_at>now()-interval '1 day')>=5 then
+ if (select count(*) from school_crm.leads where source in ('Event invitation','Cooperation') and email=v_email and created_at>now()-interval '1 day')>=5 then
  raise exception 'Too many inquiries. Please contact the studio directly.'; end if;
  insert into school_crm.leads(submission_id,name,email,phone,contact_method,preference,source)
  values(v_submission,v_name,v_email,v_phone,'Email',concat_ws(' · ',v_source,v_date::text,nullif(trim(p_data->>'venue'),'')),v_source)

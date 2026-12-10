@@ -76,7 +76,7 @@ begin
  or length(p_data::text)>10000 then raise exception 'Please check your name, contact details and agreements'; end if;
  perform pg_advisory_xact_lock(hashtextextended(coalesce(v_email,v_phone),0));
  if exists(select 1 from school_crm.leads where submission_id=v_submission) then return '{"saved":true}'::jsonb; end if;
- if (select count(*) from school_crm.leads where created_at>now()-interval '1 day' and (email=v_email or phone=v_phone))>=5 then
+ if (select count(*) from school_crm.leads where source='Website trial' and created_at>now()-interval '1 day' and (email=v_email or phone=v_phone))>=5 then
  raise exception 'Too many inquiries. Please contact the studio directly.'; end if;
  insert into school_crm.leads(submission_id,name,email,phone,contact_method,preference,source)
  values(v_submission,trim(p_data->>'name'),v_email,v_phone,coalesce(nullif(p_data->>'contact_method',''),'Email'),left(coalesce(p_data->>'preference',''),1000),'Website trial') returning id into v_id;
