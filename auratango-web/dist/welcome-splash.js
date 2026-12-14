@@ -6,7 +6,7 @@
  if(reduced)return;
  const style=document.createElement('style');
  style.textContent=`
- .aura-welcome{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;display:grid;place-items:center;background:#f8efe5;z-index:2147483100;overflow:hidden;opacity:1;transition:opacity .6s ease}
+ .aura-welcome{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;display:grid;place-items:center;background:#f8efe5;z-index:2147483100;overflow:hidden;opacity:1}
  .aura-welcome::backdrop{background:#f8efe5}.aura-welcome.leaving{opacity:0;pointer-events:none}
  .aura-welcome-film{display:block;width:min(420px,65vw,calc(100dvh * .6));max-width:100%;height:auto;max-height:100dvh;aspect-ratio:9/8;object-fit:contain;border:0;outline:none;mix-blend-mode:darken;mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent),linear-gradient(to right,transparent,black 15%,black 85%,transparent);mask-composite:intersect}
  .aura-welcome-skip{position:absolute;z-index:2;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-height:48px;padding:12px 22px;border:1px solid #753b49;border-radius:28px;background:#351521;color:#fff4ed;font:600 16px Arial;cursor:pointer}

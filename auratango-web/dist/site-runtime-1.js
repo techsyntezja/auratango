@@ -161,8 +161,9 @@ window.addEventListener('scroll',updateScrollMeter,{passive:true});
 let renderCount=0;
 function decorate(){document.querySelectorAll('.field').forEach((field,i)=>{let input=field.querySelector('input,select,textarea'),label=field.querySelector('label');if(input&&label&&!label.contains(input)){input.id=input.id||('auto-'+renderCount+'-'+i);label.htmlFor=input.id}});document.querySelectorAll('a[target="_blank"]').forEach(a=>{a.rel='noopener noreferrer'});const els=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const ob=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');ob.unobserve(entry.target)}}),{threshold:.06});els.forEach(el=>ob.observe(el))}else els.forEach(el=>el.classList.add('visible'))}
 function render(){renderCount++;document.documentElement.lang=state.lang;document.body.classList.toggle('polish',state.lang==='pl');const r=route(),parts=r.split('/').filter(Boolean);let body='';if(r==='/')body=home();else if(parts[0]==='classes')body=classesPage();else if(parts[0]==='class')body=classPage(parts[1]);else if(parts[0]==='timetable')body=timetable();else if(parts[0]==='events')body=eventsPage();else if(parts[0]==='event')body=eventPage(parts[1]);else if(parts[0]==='story')body=story();else if(parts[0]==='guide')body=guide();else if(parts[0]==='journal')body=journal(parts[1]);else if(parts[0]==='film')body=filmPage(parts[1]);else if(parts[0]==='contact')body=contact();else if(parts[0]==='pricing')body=pricing();else if(parts[0]==='gift')body=gift();else if(parts[0]==='book')body=checkout();else if(parts[0]==='confirmation')body=confirmation();else if(parts[0]==='login')body=login();else if(parts[0]==='member')body=memberShell(parts[1]||'');else body=notFound();let title={classes:T('Learn tango','Nauka tanga'),timetable:T('Timetable','Grafik'),events:T('Nights & moments','Wieczory i spotkania'),story:T('The people','Ludzie'),guide:T('First-class guide','Poradnik na start'),member:T('My studio','Moje studio'),studio:T('Studio preview','Podgląd studia'),book:T('Book your first step','Zarezerwuj pierwszy krok')}[parts[0]]||(parts[0]==='class'?txt(classes[parts[1]]?.name||'AuraTango'):T('Argentine Tango in Warsaw','Tango argentyńskie w Warszawie'));document.title='AuraTango — '+(r==='/'?T('Some things are better felt.','Nie wszystko trzeba mówić. Poczuj.'):title);let isPortal=parts[0]==='member'||parts[0]==='studio',isCheckout=parts[0]==='book'||parts[0]==='confirmation';document.getElementById('app').innerHTML='<div class="scroll-meter" id="scroll-meter" aria-hidden="true"></div>'+header()+`<main id="main" class="page-enter" tabindex="-1">${body}</main>`+((isPortal||isCheckout)?`<div class="wrap" style="padding-bottom:92px"><div class="footer-bottom" style="margin-top:0"><span>AuraTango · ${T('Interactive concept, not a live service.','Koncepcja interaktywna, nie usługa aktywna.')}</span><button class="text-link" style="" onclick="showInfo()">${T('Prototype notes','O prototypie')}</button></div></div>`:footer());decorate();enhanceRouge();updateScrollMeter()}
-let pageTransition;
+let pageTransition,routeInitialized=false;
 window.addEventListener('hashchange', () => {
+  const initialRoute=!routeInitialized;routeInitialized=true;
   const updatePage = () => {
     closeModal();
     document.getElementById('chat-root').innerHTML = '';
@@ -172,7 +173,7 @@ window.addEventListener('hashchange', () => {
   const reducedMotion = document.documentElement.dataset.motion === 'reduced'
     || matchMedia('(prefers-reduced-motion: reduce)').matches;
   pageTransition?.skipTransition();
-  if (reducedMotion || matchMedia('(max-width: 700px)').matches || !document.startViewTransition) {
+  if (initialRoute || document.querySelector('dialog[data-loading-intro][open]') || reducedMotion || matchMedia('(max-width: 700px)').matches || !document.startViewTransition) {
     updatePage();
     return;
   }
