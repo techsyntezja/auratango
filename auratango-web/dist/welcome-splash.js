@@ -41,6 +41,8 @@
  try{splash.showModal();document.body.style.overflow='hidden';skip.focus();}catch{splash.remove();style.remove();return;}
  if(video){
   video.defaultMuted=true;video.muted=true;video.playsInline=true;video.autoplay=true;
+  // Give the complete dance more time on screen: 4.47 seconds at half speed.
+  video.defaultPlaybackRate=.5;video.playbackRate=.5;
   let starting=false,playing=false;
   const start=()=>{
    if(closed||starting||playing)return;
@@ -59,6 +61,6 @@
   start();
  }
  else exitTimer=setTimeout(dismiss,800);
- watchdog=setTimeout(dismiss,reduced?1200:10000);
+ watchdog=setTimeout(dismiss,reduced?1200:18000);
  window.addEventListener('hashchange',dismiss,{once:true});window.addEventListener('pagehide',dismiss,{once:true});
 })();

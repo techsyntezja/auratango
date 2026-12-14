@@ -1,7 +1,17 @@
 /* Compact phone layouts: preserve readable copy, prices and touch targets. */
 .stage-packages-heading h1{font-size:clamp(40px,5.7vw,100px);line-height:1.05;letter-spacing:-.055em;margin:0;color:#fff5ef}
 .stage-packages-heading h1 em{font-family:'Cormorant Garamond',serif;font-weight:400;color:#ffb4a1}
+/* Finder dialogs use explicit colors rather than the cream-page muted token. */
+#modal-root .modal :is(.finder-intro,.finder-card-copy p,.trial-lead,.trial-class-options legend){color:#ead3da!important}
+#modal-root .modal .finder-card{background:#291621;border-color:#89616f}
+#modal-root .modal .finder-card-copy h3{color:#fff4ed}
+#modal-root .modal .finder-photo img{object-position:center 24%}
 @media(max-width:700px){
+ #modal-root .modal .finder-photo{aspect-ratio:16/9;max-height:180px}
+ #modal-root .modal .finder-card-copy{padding:16px;gap:8px}
+ #modal-root .modal .trial-class-photo{height:150px;margin-bottom:14px;object-position:center 24%!important}
+ #modal-root .modal .trial-class-option{padding:16px;gap:12px}
+ #modal-root .modal .trial-class-option b{margin-top:12px}
  /* One header geometry for the homepage and every inner page. */
  body .header,body.home-page-flow .header,body.home-hero-menu .header{background:#29131e!important;transition:none;border-bottom:1px solid #79505e55!important;backdrop-filter:none}
  body .header .nav,body.home-page-flow .header .nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;height:72px;min-height:72px;padding:0 16px;gap:8px;max-width:none}
