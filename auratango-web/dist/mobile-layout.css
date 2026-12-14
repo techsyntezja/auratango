@@ -104,3 +104,16 @@ body.home-page-flow .stage-hero .rouge-copy h1.stage-school-title{font-size:clam
 @media(max-width:700px){body.home-page-flow .stage-hero .rouge-copy h1.stage-school-title{font-size:clamp(1.75rem,7.8vw,2.5rem);line-height:1.12;overflow-wrap:anywhere}body.home-page-flow .stage-hero .rouge-copy h1.stage-school-title em{font-size:1em}}
 
 .package-couple-benefit{margin-top:20px;padding:16px;border:1px solid #c68d83;border-radius:16px;background:#452330;color:#fff4ed}.package-couple-badge{display:inline-block;padding:6px 12px;border-radius:999px;background:#ffd1bc;color:#351521;font-weight:700;font-size:0.9em}.package-couple-benefit p{margin:12px 0 8px;color:#fff4ed;font-weight:600;font-size:1rem;line-height:1.5}.package-couple-original{display:block;color:#e6c4cc;font-weight:400}.package-couple-benefit small{display:block;color:#edd3da;font-size:.875rem;line-height:1.5}
+/* Keep the complete brand lockup consistent across public page templates. */
+body .header .nav>a.logo .logo-text small{display:block!important;color:#fff4ed!important;font-size:9px!important;font-weight:600;letter-spacing:1.6px;line-height:1.4;margin-top:7px;white-space:nowrap}
+@media(min-width:701px){
+ body .header .nav>a.logo{display:flex;align-items:center;gap:12px;min-width:0}
+ body .header .nav>a.logo .brand-mark{width:44px;height:44px;flex:0 0 44px;object-fit:contain;transform:none}
+ body .header .nav>a.logo .logo-text{font-size:30px;line-height:1;white-space:nowrap}
+}
+@media(max-width:700px){
+ body .header .nav>a.logo .logo-text small{font-size:5.5px!important;letter-spacing:.5px;margin-top:5px;line-height:1.3}
+}
+@media(max-width:360px){
+ body .header .nav>a.logo .logo-text small{font-size:4.8px!important;letter-spacing:.25px}
+}
