@@ -1,0 +1,7 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import {emailDetails} from '../dist/email-details.js';
+let payload;const context={window:{AURA_CONFIG:{supabaseUrl:'test',supabaseKey:'test'},auraProtectedFetch:async(url,options)=>{payload=JSON.parse(options.body);return {ok:true,json:async()=>({saved:true})}}},document:{documentElement:{lang:'ru'}},crypto:{randomUUID:()=> 'synthetic-id'},SLOTS:[{id:'sat-1615',start:'16:15',end:'17:30'}]};vm.createContext(context);vm.runInContext(fs.readFileSync('dist/public-crm.js','utf8'),context);
+await context.window.persistTrialLead({offer:'partnered',party:'couple',details:{fullName:'Synthetic',email:'test@example.invalid',preferredLocation:'solec',preferredDate:'2026-12-26','trial-slot':'sat-1615',agreeTerms:'on',agreePrivacy:'on'}});
+assert.equal(payload.data.studio,'solec');assert.equal(payload.data.date,'2026-12-26');assert.equal(payload.data.time,'16:15–17:30');assert.equal(payload.data.offer,'partnered');
+const rendered=emailDetails('request',{offer:'partnered',purchase_kind:'trial',date:payload.data.date,time:payload.data.time,studio:'Solec · ul. Solec 38, Warszawa'},'ru');
+for(const value of ['2026-12-26','16:15–17:30','Solec · ul. Solec 38, Warszawa','Пробное занятие']){assert(rendered.html.includes(value));assert(rendered.text.includes(value));}assert(rendered.text.includes('Это ещё не подтверждённая запись'));
+console.log('PASS: selected trial date, time and studio reach the request payload and both email versions without implying confirmed booking.');

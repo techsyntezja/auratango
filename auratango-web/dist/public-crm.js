@@ -9,11 +9,13 @@ window.persistTrialLead=async function(trial){
  const config=window.AURA_CONFIG;
  if(!config?.supabaseUrl||!config.supabaseKey)throw Error('Trial inquiries are temporarily unavailable. Please contact the studio.');
  const d=trial.details;
+ const slot=typeof SLOTS!=='undefined'?SLOTS.find(s=>s.id===d['trial-slot']):null;
  trial.crmSubmissionId||=crypto.randomUUID();
  let phone=String(d.phone||'').replace(/\D/g,'');
  if(phone&&!String(d.phone).startsWith('+'))phone=(typeof phoneCallingCodes!=='undefined'?phoneCallingCodes[d.phoneCountry||'PL']:'48')+phone;
  const data={submission_id:trial.crmSubmissionId,name:d.fullName,email:d.email,phone,contact_method:d.contactMethod||'Email',
  preference:[trial.offer==='private'?'Private class':trial.offer==='ladies'?'Ladies’ Solo':'Partner group',trial.party==='couple'?'Couple':'One person',d.preferredLocation||'',d.preferredDate||'',d['trial-slot']||''].filter(Boolean).join(' · '),
+ offer:trial.offer,party:trial.party,date:d.preferredDate||'',time:d.preferredTime||(slot?slot.start+'–'+slot.end:''),studio:d.preferredLocation||'',teacher:d.teacher||'',
  language:document.documentElement.lang||'en',discovery_source:d.source||'',consent:d.agreeTerms==='on'&&d.agreePrivacy==='on',website:d.website||''};
  const result=await submitPublicRequest('trial',data);
  trial.crmSaved=true;return result;
