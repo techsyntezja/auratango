@@ -17,7 +17,7 @@
  document.head.append(style);
  const splash=document.createElement('dialog');splash.className='aura-welcome';splash.setAttribute('aria-label','AuraTango');
  splash.setAttribute('data-loading-intro','');
- splash.innerHTML=reduced?'<img class="aura-welcome-film" src="/media/welcome-logo-poster.jpg?v=16" alt="AuraTango" width="1216" height="1080">':'<video class="aura-welcome-film" data-aura-intro muted playsinline preload="auto" poster="/media/welcome-logo-poster.jpg?v=16" aria-label="AuraTango logo reveal" width="1216" height="1080"><source src="/media/welcome-logo-reveal.mp4?v=16" type="video/mp4"></video>';
+ splash.innerHTML=reduced?'<img class="aura-welcome-film" src="/media/welcome-logo-poster.jpg?v=16" alt="AuraTango" width="1216" height="1080">':'<video class="aura-welcome-film" data-aura-intro autoplay muted playsinline preload="auto" poster="/media/welcome-logo-poster.jpg?v=16" aria-label="AuraTango logo reveal" width="1216" height="1080"><source src="/media/welcome-logo-reveal.mp4?v=16" type="video/mp4"></video>';
  const skip=document.createElement('button');skip.type='button';skip.className='aura-welcome-skip';skip.textContent=({pl:'Pomiń intro',ru:'Пропустить',uk:'Пропустити'})[document.documentElement.lang]||'Skip intro';skip.addEventListener('click',dismiss);splash.append(skip);
  document.body.append(splash);
  let closed=false,exitTimer,watchdog;
@@ -30,10 +30,23 @@
  splash.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
  try{splash.showModal();document.body.style.overflow='hidden';skip.focus();}catch{splash.remove();style.remove();return;}
  if(video){
-  video.muted=true;
+  video.defaultMuted=true;video.muted=true;video.playsInline=true;video.autoplay=true;
+  let starting=false,playing=false;
+  const start=()=>{
+   if(closed||starting||playing)return;
+   starting=true;
+   video.play().catch(()=>{
+    if(closed||playing)return;
+    // Slow mobile loading can reject the first attempt before media is ready.
+    // Keep the poster while waiting for canplay, without asking for a tap.
+    clearTimeout(exitTimer);exitTimer=setTimeout(dismiss,5000);
+   }).finally(()=>{starting=false;});
+  };
+  video.addEventListener('canplay',start,{once:true});
+  video.addEventListener('playing',()=>{playing=true;clearTimeout(exitTimer);},{once:true});
   video.addEventListener('ended',()=>{exitTimer=setTimeout(dismiss,200);},{once:true});
   video.addEventListener('error',dismiss,{once:true});
-  video.play().catch(()=>{video.poster='/media/welcome-logo-poster.jpg?v=16';exitTimer=setTimeout(dismiss,1600);});
+  start();
  }
  else exitTimer=setTimeout(dismiss,800);
  watchdog=setTimeout(dismiss,reduced?1200:10000);
