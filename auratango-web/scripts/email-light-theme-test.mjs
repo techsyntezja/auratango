@@ -7,8 +7,8 @@ for(const html of [auth,...defaultEmailTemplates.map(t=>renderEmail(t,sampleEmai
  assert(html.includes('<meta name="color-scheme" content="light only">'));
  assert(html.includes('<meta name="supported-color-schemes" content="light">'));
  assert(html.includes('bgcolor="#fffaf5"'));assert(html.includes('bgcolor="#f3e5dc"'));
- assert(!html.includes('background:#351521'));assert.equal(header(html),header(auth));
+ assert(header(html).includes('bgcolor="#351521"'));assert(header(html).includes('color:#fff4ed'));assert(header(html).includes('color:#ffc1ae'));assert.equal(header(html),header(auth));
  assert(html.includes('alt="AuraTango"'));assert(html.includes('@media(max-width:480px)'));
 }
 assert(auth.includes('{{ .Token }}'));
-console.log('PASS: authentication and all transactional emails share the same light logo header, light-only theme, readable colors and mobile spacing.');
+console.log('PASS: authentication and all transactional emails share the same burgundy logo header and light body, light-only theme, readable colors and mobile spacing.');
