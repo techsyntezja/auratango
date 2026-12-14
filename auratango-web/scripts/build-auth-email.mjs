@@ -1,0 +1,6 @@
+import {writeFile} from 'node:fs/promises';
+import {emailShell} from '../dist/email-shell.js';
+const content=`<h1 style="margin:0 0 20px;font-size:28px;line-height:1.25;color:#351521">Your AuraTango sign-in code</h1><p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#65505a">Enter this one-time code on the AuraTango sign-in page:</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" bgcolor="#f2e1db" style="padding:24px 12px;background:#f2e1db;border:1px solid #e1cfc7;border-radius:12px"><span style="font-size:32px;font-weight:bold;letter-spacing:5px;color:#741522">{{ .Token }}</span></td></tr></table><p style="margin:24px 0 0;font-size:14px;line-height:1.65;color:#65505a">Keep this code private. If you didn’t request it, you can safely ignore this email.</p>`;
+const html=emailShell({title:'Your AuraTango sign-in code',preview:'Your one-time AuraTango sign-in code is inside.',content,footer:'AuraTango · Move / Connect / Belong<br><a href="https://auratango.vercel.app/" style="color:#741522">Visit AuraTango</a>'});
+await writeFile(new URL('../supabase/templates/verify-email.html',import.meta.url),html);
+console.log('Authentication template generated from the shared light email shell.');

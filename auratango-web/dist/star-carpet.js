@@ -7,6 +7,7 @@
   const main=document.getElementById('main'),home=!!main?.querySelector(':scope>.rouge-hero');
   const privatePage=/^#\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation|start)(\/|$)/.test(('#'+location.pathname));
   const section=privatePage?null:home?main.querySelector(':scope>.home-paths'):main?.querySelector(':scope>section:not(.page-head),:scope>article');
+  if(matchMedia('(max-width: 700px), (pointer: coarse)').matches){dispose();dispose=()=>{};current=null;return;}
   if(section===current)return;dispose();current=section;if(!section)return;
   section.classList.add('star-carpet-section');
   const canvas=document.createElement('canvas');canvas.className='star-carpet';canvas.setAttribute('aria-hidden','true');section.prepend(canvas);
@@ -103,5 +104,6 @@
   document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
   dispose=()=>{events.abort();section.removeEventListener('pointermove',pointerMove);section.removeEventListener('pointerleave',pointerLeave);section.removeEventListener('scroll',pointerLeave);removed=true;cancelAnimationFrame(frame);sizeObserver.disconnect();intersection.disconnect();preferences.disconnect();document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',sync);canvas.remove();falling?.remove();waveLayer?.remove();for(const scene of extraWaves){scene.layer.remove();scene.element.classList.remove('star-wave-section');}next?.classList.remove('starfall-section');section.classList.remove('star-carpet-section');};
  }
+ window.addEventListener('resize',mount,{passive:true});
  new MutationObserver(mount).observe(document.getElementById('app'),{childList:true});mount();
 })();

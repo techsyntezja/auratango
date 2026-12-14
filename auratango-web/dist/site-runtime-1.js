@@ -172,7 +172,7 @@ window.addEventListener('hashchange', () => {
   const reducedMotion = document.documentElement.dataset.motion === 'reduced'
     || matchMedia('(prefers-reduced-motion: reduce)').matches;
   pageTransition?.skipTransition();
-  if (reducedMotion || !document.startViewTransition) {
+  if (reducedMotion || matchMedia('(max-width: 700px)').matches || !document.startViewTransition) {
     updatePage();
     return;
   }

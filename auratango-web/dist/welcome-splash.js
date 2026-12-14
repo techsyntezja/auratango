@@ -21,6 +21,16 @@
  const skip=document.createElement('button');skip.type='button';skip.className='aura-welcome-skip';skip.textContent=({pl:'Pomiń intro',ru:'Пропустить',uk:'Пропустити'})[document.documentElement.lang]||'Skip intro';skip.addEventListener('click',dismiss);splash.append(skip);
  document.body.append(splash);
  let closed=false,exitTimer,watchdog;
+ let pageReady=false,filmEnded=false;
+ const revealWhenReady=()=>{pageReady=true;if(filmEnded)dismiss();};
+ function prepareReveal(){
+  const hero=document.querySelector('.rouge-hero img');
+  const image=hero?.decode?hero.decode().catch(()=>{}):Promise.resolve();
+  Promise.allSettled([document.fonts?.ready||Promise.resolve(),image]).then(revealWhenReady);
+  // A failed font or image must never trap someone behind the intro.
+  setTimeout(revealWhenReady,2500);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prepareReveal,{once:true});else prepareReveal();
  const previousOverflow=document.body.style.overflow,video=splash.querySelector('video');
  function dismiss(){
   if(closed)return;closed=true;clearTimeout(exitTimer);clearTimeout(watchdog);video?.pause();document.body.style.overflow=previousOverflow;
@@ -44,7 +54,7 @@
   };
   video.addEventListener('canplay',start,{once:true});
   video.addEventListener('playing',()=>{playing=true;clearTimeout(exitTimer);},{once:true});
-  video.addEventListener('ended',()=>{exitTimer=setTimeout(dismiss,200);},{once:true});
+  video.addEventListener('ended',()=>{filmEnded=true;if(pageReady)exitTimer=setTimeout(dismiss,200);},{once:true});
   video.addEventListener('error',dismiss,{once:true});
   start();
  }

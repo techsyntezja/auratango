@@ -1,0 +1,90 @@
+/* Compact phone layouts: preserve readable copy, prices and touch targets. */
+.stage-packages-heading h1{font-size:clamp(40px,5.7vw,100px);line-height:1.05;letter-spacing:-.055em;margin:0;color:#fff5ef}
+.stage-packages-heading h1 em{font-family:'Cormorant Garamond',serif;font-weight:400;color:#ffb4a1}
+@media(max-width:700px){
+ /* One header geometry for the homepage and every inner page. */
+ body .header,body.home-page-flow .header,body.home-hero-menu .header{background:#29131e!important;transition:none;border-bottom:1px solid #79505e55!important;backdrop-filter:none}
+ body .header .nav,body.home-page-flow .header .nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;height:72px;min-height:72px;padding:0 16px;gap:8px;max-width:none}
+ body .header .nav>.logo{display:flex;grid-column:1;align-items:center;gap:5px;margin:0;min-width:0;padding:0}
+ body .header .nav .logo .brand-mark,body.home-page-flow .header .nav .logo .brand-mark{width:30px;height:36px;padding:0;transform:none;align-self:center;flex:0 0 30px}
+ body .header .nav .logo-text,body.home-page-flow .header .nav .logo-text{font-size:22px;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+ body .header .logo-text small{display:none!important}
+ body .header .nav-links{display:none!important}
+ body .header .nav>.nav-actions{display:flex;grid-column:2;align-items:center;gap:4px;margin:0;justify-self:end;flex-shrink:0}
+ body .header .nav-actions>.btn{display:none!important}
+ body .header .nav-actions :is(.reading-trigger,.mobile-menu,.nav-user),body.home-page-flow .header .nav-actions .nav-user{display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0;padding:0!important;flex:0 0 44px;border-radius:50%;box-sizing:border-box;font-size:17px;line-height:1;box-shadow:none}
+ body .header .nav-actions :is(.reading-trigger,.mobile-menu){border:1px solid #79505e!important;background:#351d2a!important}
+ body .header .nav-actions .nav-user,body.home-page-flow .header .nav-actions .nav-user{border:0!important;background:transparent!important}
+ body .header .nav-actions .nav-user span{display:none!important}
+ body .header .nav-actions :is(.nav-user,.mobile-menu) .icon{display:block;width:22px;height:22px;margin:0}
+ body .header .nav-actions select.language-trigger{appearance:none;-webkit-appearance:none;display:block;flex:0 0 60px;width:60px;min-width:60px;max-width:60px;height:44px;min-height:44px;margin:0;padding:0 20px 0 10px;font-size:12px;line-height:normal;border:1px solid #79505e!important;border-radius:24px;background-color:#351d2a!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23fff4ed' stroke-width='1.3'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:10px 6px!important;background-position:right 9px center!important;box-shadow:none}
+ html{scroll-behavior:auto;scroll-padding-top:88px}
+ #main{min-width:0}
+ #main .wrap{padding-inline:20px}
+ #main :is(.section,.section-sm,.home-paths,.signature-people,.home-journal,.rouge-journal,.home-cinema){padding-block:28px}
+ #main :is(.grid2,.grid3,.detail-layout,.guide-layout,.story-split){gap:20px;min-width:0}
+ #main .page-head{padding-block:18px!important}
+ #main .page-head .breadcrumb{margin-bottom:10px!important}
+ #main .page-head .lead{margin-top:12px!important}
+ #main .section-head{margin-bottom:18px}
+ body.home-page-flow .stage-hero .stage-actions{align-items:center;justify-content:flex-start;gap:12px 16px}
+ body.home-page-flow .stage-hero .stage-watch{position:static;margin:16px 0 0;align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+ #main :is(.section-head h2,.stage-packages-heading h2,.stage-packages-heading h1){font-size:clamp(30px,8vw,40px);line-height:1.12}
+ #main .stage-packages-heading{gap:12px;margin-bottom:20px}
+ #main .stage-packages-heading p{font-size:1rem;line-height:1.55}
+ #main .stage-duration-grid{gap:14px}
+ #main .stage-duration-card{min-height:0;padding:20px}
+ #main .stage-duration-card h3{font-size:30px;margin-block:12px}
+ #main .stage-duration-label{margin-bottom:8px}
+ #main .stage-duration-validity{margin-bottom:8px}
+ #main .stage-duration-description{margin-block:8px;min-height:0;line-height:1.5}
+ #main .stage-duration-prices{margin-top:12px;padding-top:10px}
+ #main .stage-packages-footer{margin-top:20px;gap:16px}
+ #main .home-finder-paths :is(.path-image,.path-card:last-child .path-image){height:clamp(240px,72vw,320px)}
+ #main .path-bottom{padding:16px 20px}
+ #main :is(.card-pad,.card-body){padding:20px}
+ #main .course-card{padding:20px}
+ #main .course-result{padding:14px;gap:12px;margin-block:16px}
+ #main .course-result p{line-height:1.5}
+ #main .course-bloom-holder{display:none}
+ #main .course-package-choice{gap:10px;margin-bottom:12px}
+ #main .course-package-choice>.course-package{min-height:0;padding:16px;margin:0}
+ #main .course-package-choice>.package-buy-button{min-height:44px;padding:10px 14px;margin:0}
+ #main :is(.detail-layout,.guide-layout)>*{min-width:0}
+ #main :is(h1,h2,h3,.lead){overflow-wrap:break-word}
+ #main :is(.editorial-reveal,.section-flow>.wrap){opacity:1!important;translate:none!important;transition:none!important}
+ #main .flow-photo{translate:none!important;scale:none!important}
+ ::view-transition-group(aura-page),::view-transition-old(aura-page),::view-transition-new(aura-page){animation:none!important}
+ .mobile-nav-list .menu-link{min-height:44px;padding-block:10px}
+ .modal:has(.mobile-nav-list){padding:22px 20px;max-height:calc(100dvh - 24px);overflow-y:auto}
+ .modal:has(.mobile-nav-list) h2{font-size:26px;margin-bottom:14px}
+ .studio-visits{padding-block:28px}
+ .studio-visits .studio-visit-card{min-height:280px}
+ .studio-visits .studio-visit-content{padding:20px}
+ .studio-visits .studio-visit-content h3{font-size:26px;margin-bottom:12px}
+ .studio-visits .studio-visit-content .eyebrow{margin-bottom:10px}
+ .simple-footer{padding-block:24px}
+ .our-story-redesign .story-title{font-size:clamp(36px,10vw,48px)!important}
+ .our-story-redesign .story-cover-picture{height:180px;min-height:0}
+ .our-story-redesign .story-cover-actions{gap:12px}
+ .our-story-redesign .story-cover-actions .primary{padding:12px 16px;min-height:44px;font-size:14px}
+ .our-story-redesign .story-film-link{font-size:14px}
+ .our-story-redesign :is(.faculty-frame,.practice-frame,.story-invite-frame){padding-block:26px}
+ .our-story-redesign .story-heading{font-size:clamp(30px,8vw,40px)}
+ .our-story-redesign .founder-photo{max-height:320px;overflow:hidden}
+ .journal-redesign .journal-mast-inner{padding-block:24px;gap:16px}
+ .journal-redesign .journal-name{font-size:clamp(36px,10vw,48px)}
+ .journal-redesign .entries{row-gap:26px}
+ .journal-redesign .is-cover .cover .entry-text{padding:20px}
+ html[data-type=large] #main :is(.stage-packages-heading p,.stage-duration-description){font-size:1.125rem}
+ html[data-type=large] #main :is(.stage-duration-card h3,.stage-duration-prices strong){font-size:34px}
+}
+@media(max-width:360px){
+ body .header .nav,body.home-page-flow .header .nav{padding-inline:12px;gap:4px}
+ body .header .nav>.logo{gap:3px}
+ body .header .nav .logo .brand-mark,body.home-page-flow .header .nav .logo .brand-mark{width:24px;height:32px;flex-basis:24px}
+ body .header .nav .logo-text,body.home-page-flow .header .nav .logo-text{font-size:18px}
+ body .header .nav>.nav-actions{gap:2px}
+ body .header .nav-actions :is(.reading-trigger,.mobile-menu,.nav-user),body.home-page-flow .header .nav-actions .nav-user{width:40px!important;min-width:40px!important;flex-basis:40px}
+ body .header .nav-actions select.language-trigger{width:52px;min-width:52px;max-width:52px;flex-basis:52px;padding-left:8px;padding-right:18px;background-position:right 7px center!important}
+}
