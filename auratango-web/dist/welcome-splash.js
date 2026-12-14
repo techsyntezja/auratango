@@ -42,8 +42,8 @@
  try{splash.showModal();document.body.style.overflow='hidden';skip.focus();}catch{splash.remove();style.remove();return;}
  if(video){
   video.defaultMuted=true;video.muted=true;video.playsInline=true;video.autoplay=true;
-  // Give the complete dance more time on screen: 4.47 seconds at half speed.
-  video.defaultPlaybackRate=.5;video.playbackRate=.5;
+  // Play the complete 4.47-second dance in about six seconds.
+  video.defaultPlaybackRate=.75;video.playbackRate=.75;
   let starting=false,playing=false;
   const start=()=>{
    if(closed||starting||playing)return;
