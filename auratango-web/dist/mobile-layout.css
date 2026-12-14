@@ -108,7 +108,7 @@ body.home-page-flow .stage-hero .rouge-copy h1.stage-school-title{font-size:clam
 body .header .nav>a.logo .logo-text small{display:block!important;color:#fff4ed!important;font-size:9px!important;font-weight:600;letter-spacing:1.6px;line-height:1.4;margin-top:7px;white-space:nowrap}
 @media(min-width:701px){
  body .header .nav>a.logo{display:flex;align-items:center;gap:12px;min-width:0}
- body .header .nav>a.logo .brand-mark{width:60px;height:60px;flex:0 0 60px;object-fit:contain;transform:none}
+ body .header .nav>a.logo .brand-mark{width:76px;height:76px;flex:0 0 76px;object-fit:contain;transform:none}
  body .header .nav>a.logo .logo-text{font-size:34px;line-height:1;white-space:nowrap}
 }
 @media(max-width:700px){
