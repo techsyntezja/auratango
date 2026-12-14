@@ -98,3 +98,9 @@
  body .header .nav-actions :is(.reading-trigger,.mobile-menu,.nav-user),body.home-page-flow .header .nav-actions .nav-user{width:40px!important;min-width:40px!important;flex-basis:40px}
  body .header .nav-actions select.language-trigger{width:52px;min-width:52px;max-width:52px;flex-basis:52px;padding-left:8px;padding-right:18px;background-position:right 7px center!important}
 }
+
+/* Descriptive homepage heading, with room for each localized school name. */
+body.home-page-flow .stage-hero .rouge-copy h1.stage-school-title{font-size:clamp(2rem,4.2vw,4rem);line-height:1.12;overflow-wrap:normal}
+@media(max-width:700px){body.home-page-flow .stage-hero .rouge-copy h1.stage-school-title{font-size:clamp(1.75rem,7.8vw,2.5rem);line-height:1.12;overflow-wrap:anywhere}body.home-page-flow .stage-hero .rouge-copy h1.stage-school-title em{font-size:1em}}
+
+.package-couple-benefit{margin-top:20px;padding:16px;border:1px solid #c68d83;border-radius:16px;background:#452330;color:#fff4ed}.package-couple-badge{display:inline-block;padding:6px 12px;border-radius:999px;background:#ffd1bc;color:#351521;font-weight:700;font-size:0.9em}.package-couple-benefit p{margin:12px 0 8px;color:#fff4ed;font-weight:600;font-size:1rem;line-height:1.5}.package-couple-original{display:block;color:#e6c4cc;font-weight:400}.package-couple-benefit small{display:block;color:#edd3da;font-size:.875rem;line-height:1.5}
