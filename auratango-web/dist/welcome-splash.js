@@ -34,6 +34,7 @@
  const previousOverflow=document.body.style.overflow,video=splash.querySelector('video');
  function dismiss(){
   if(closed)return;closed=true;clearTimeout(exitTimer);clearTimeout(watchdog);video?.pause();document.body.style.overflow=previousOverflow;
+  window.removeEventListener('hashchange',dismissOnNavigation);
   if(splash.open)splash.close();splash.remove();style.remove();
   document.getElementById('main')?.focus({preventScroll:true});
  }
@@ -62,5 +63,9 @@
  }
  else exitTimer=setTimeout(dismiss,800);
  watchdog=setTimeout(dismiss,reduced?1200:18000);
- window.addEventListener('hashchange',dismiss,{once:true});window.addEventListener('pagehide',dismiss,{once:true});
+ function dismissOnNavigation(){
+  // Route initialization also emits hashchange. Keep playing on the homepage.
+  if(!['/','/index.html'].includes(location.pathname)||!['','#/'].includes(location.hash))dismiss();
+ }
+ window.addEventListener('hashchange',dismissOnNavigation);window.addEventListener('pagehide',dismiss,{once:true});
 })();
