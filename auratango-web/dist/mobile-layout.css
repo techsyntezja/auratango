@@ -117,3 +117,8 @@ body .header .nav>a.logo .logo-text small{display:block!important;color:#fff4ed!
 @media(max-width:360px){
  body .header .nav>a.logo .logo-text small{font-size:4.8px!important;letter-spacing:.25px}
 }
+/* Center the wordmark over its tagline and the dancer against the complete lockup. */
+body .header .nav>a.logo{align-items:center}
+body .header .nav>a.logo .logo-text{display:block;text-align:center}
+body .header .nav>a.logo .logo-text small{margin-inline:auto;text-align:center}
+body .header .nav>a.logo .brand-mark{align-self:center;object-fit:contain;object-position:center;padding:0}
