@@ -9,19 +9,20 @@ export function createHandler({env=process.env,fetcher=fetch}={}){return async(r
   let body=req.body;if(!body){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>16000)return send(413,{message:'Request too large'});}body=JSON.parse(raw||'{}');}if(typeof body==='string')body=JSON.parse(body);if(JSON.stringify(body).length>16000)return send(413,{message:'Request too large'});
   service=stripeServices({env,fetcher});
   if(body.action==='status'){
-   if(!/^cs_test_[a-zA-Z0-9]{10,240}$/.test(body.session_id||''))return send(400,{message:'Invalid checkout reference'});
+   if(!/^cs_(?:test|live)_[a-zA-Z0-9]{10,240}$/.test(body.session_id||''))return send(400,{message:'Invalid checkout reference'});
    const session=await service.stripe('checkout/sessions/'+encodeURIComponent(body.session_id));const state=await service.sync(session);
    if(!state.matched)return send(404,{message:'Order not found'});
-   return send(200,{...state,sandbox:true,session_status:session.status});
+   return send(200,{...state,sandbox:!service.live,session_status:session.status});
   }
   if(body.action!=='create')return send(400,{message:'Invalid action'});
   await verifyTurnstile({req,token:body.captchaToken,action:'request_checkout',env,fetcher});
-  const order=preparedOrder=await service.rpc('website_prepare_stripe_checkout',{p_data:body.data||{}});
+  await service.ready();
+  const order=preparedOrder=await service.rpc('website_prepare_stripe_checkout',{p_data:{...(body.data||{}),payment_mode:service.paymentMode}});
   if(order.session_id){const existing=await service.stripe('checkout/sessions/'+encodeURIComponent(order.session_id));if(existing.status==='open'&&existing.url)return send(200,{saved:true,url:existing.url,total:order.total});return send(409,{message:'This checkout has finished or expired. Check My purchases or start a new order.'});}
   const amount=Math.round(Number(order.total)*100);if(!Number.isSafeInteger(amount)||amount<0||amount>100000000)throw Error('Invalid order amount');
   const origin=new URL(env.EMAIL_SITE_URL||'https://auratango.vercel.app').origin;
-  const form=new URLSearchParams({mode:'payment','adaptive_pricing[enabled]':'false',client_reference_id:order.id,customer_email:order.email,'metadata[checkout_id]':order.id,'metadata[app]':'auratango','metadata[environment]':'sandbox','line_items[0][quantity]':'1','line_items[0][price_data][currency]':'pln','line_items[0][price_data][unit_amount]':String(amount),'line_items[0][price_data][product_data][name]':`AuraTango · ${order.kind} · ${order.sessions} class(es) · ${order.people} person(s)`,'success_url':origin+'/stripe-return.html?session_id={CHECKOUT_SESSION_ID}','cancel_url':origin+'/stripe-return.html?cancelled=1'});
-  const session=await service.stripe('checkout/sessions',{body:form,idempotency:'auratango-sandbox-checkout/'+order.id});
+  const form=new URLSearchParams({mode:'payment','adaptive_pricing[enabled]':'false',client_reference_id:order.id,customer_email:order.email,'metadata[checkout_id]':order.id,'metadata[app]':'auratango','metadata[environment]':service.live?'live':'sandbox','line_items[0][quantity]':'1','line_items[0][price_data][currency]':'pln','line_items[0][price_data][unit_amount]':String(amount),'line_items[0][price_data][product_data][name]':`AuraTango · ${order.kind} · ${order.sessions} class(es) · ${order.people} person(s)`,'success_url':origin+'/stripe-return.html?session_id={CHECKOUT_SESSION_ID}','cancel_url':origin+'/stripe-return.html?cancelled=1'});
+  const session=await service.stripe('checkout/sessions',{body:form,idempotency:'auratango-'+service.paymentMode+'-checkout/'+order.id});
   await service.rpc('website_attach_stripe_session',{p_id:order.id,p_session:session});
   if(!session.url||new URL(session.url).hostname!=='checkout.stripe.com')throw Error('Invalid checkout destination');
   return send(200,{saved:true,url:session.url,total:order.total});

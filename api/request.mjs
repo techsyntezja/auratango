@@ -25,6 +25,7 @@ export function createHandler({fetcher=fetch,env=process.env}={}){
     const body=await response.json().catch(()=>({}));
     if(!response.ok){const error=Error(body.message||'Your request could not be saved.');error.status=response.status;throw error;}return body;
    };
+   if(input.kind==='trial')input.data={...(input.data||{}),payment_mode:env.STRIPE_MODE==='live'?'stripe_live':'stripe_sandbox'};
    const {result,job}=await rpc('website_submit_request',{p_kind:input.kind,p_data:input.data||{}});
    let notifications={sent:0};
    if(job){
