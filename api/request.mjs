@@ -15,6 +15,7 @@ export function createHandler({fetcher=fetch,env=process.env}={}){
    if(!input){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>16000)return send(413,{message:'Request too large'});}input=JSON.parse(raw||'{}');}
    if(typeof input==='string')input=JSON.parse(input);
    if(JSON.stringify(input).length>16000)return send(413,{message:'Request too large'});
+   if(input.kind==='checkout')return send(409,{message:'Booking checkout has changed. Refresh the page to continue with secure Stripe checkout.'});
    if(!['trial','contact','checkout'].includes(input.kind))return send(400,{message:'Invalid request type'});
    await verifyTurnstile({req,token:input.captchaToken,action:captchaAction('/api/request',input),env,fetcher});
    if(turnstileEnabled(env)&&!env.SUPABASE_SECRET_KEY)return send(503,{message:'Secure request storage is not configured.'});

@@ -159,6 +159,12 @@
     "api/crm.mjs": {
       "includeFiles": "auratango-web/dist/dashboard.html",
       "maxDuration": 60
+    },
+    "api/stripe-checkout.mjs": {
+      "maxDuration": 60
+    },
+    "api/stripe-webhook.mjs": {
+      "maxDuration": 60
     }
   }
 }

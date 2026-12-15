@@ -25,13 +25,14 @@ export function emailDetails(kind,data,language='en'){
  }
  const hasClass=!d.is_contact&&!!(d.offer||d.class&&d.class!=='Contact request');
  if(hasClass){d.date||=l[23];d.time||=l[23];d.teacher||=l[23];d.studio||=l[23];}
- if(hasClass)d.payment=d.payment_status==='paid'||kind==='payment'?l[22]:l[19];
+ if(hasClass&&d.payment_mode==='stripe_sandbox')d.payment=d.payment_status==='paid'?({en:'Stripe test payment received · no real funds charged',pl:'Płatność testowa Stripe otrzymana · bez pobrania prawdziwych pieniędzy',ru:'Тестовая оплата Stripe получена · реальные деньги не списаны',uk:'Тестову оплату Stripe отримано · реальні гроші не списано'})[language]:({en:'Awaiting Stripe test payment',pl:'Oczekujemy na płatność testową Stripe',ru:'Ожидается тестовая оплата Stripe',uk:'Очікується тестова оплата Stripe'})[language];
+ else if(hasClass)d.payment=d.payment_status==='paid'||kind==='payment'?l[22]:l[19];
  const rows=keys.flatMap((key,i)=>d[key]!==undefined&&d[key]!==null&&String(d[key]).trim()!==''?[[l[i+1],String(d[key])]]:[]);
  const validity={en:['Valid from','Valid through'],pl:['Ważny od','Ważny do'],ru:['Действует с','Действует до'],uk:['Діє з','Діє до']}[language]||['Valid from','Valid through'];
  for(const [i,key]of ['valid_from','valid_through'].entries())if(d[key])rows.push([validity[i],String(d[key])]);
  if(!rows.length)return {html:'',text:''};
  const contactNext={en:'The AuraTango team will review your message and reply to discuss the details.',pl:'Zespół AuraTango zapozna się z wiadomością i odpowie, aby omówić szczegóły.',ru:'Команда AuraTango рассмотрит сообщение и ответит для обсуждения деталей.',uk:'Команда AuraTango розгляне повідомлення й відповість для обговорення деталей.'};
- const next=kind==='booking'?l[21]:kind==='request'?(d.is_contact?contactNext[language]||contactNext.en:l[20]):'';
+ const next=kind==='payment'&&d.payment_mode==='stripe_sandbox'?l[20]:kind==='booking'?l[21]:kind==='request'?(d.is_contact?contactNext[language]||contactNext.en:l[20]):'';
  const html=`<h2 style="margin:24px 0 14px;font-size:20px;color:#351521">${escape(l[0])}</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse">${rows.map(([label,value])=>`<tr><td valign="top" style="padding:11px 8px 11px 0;border-bottom:1px solid #e1cfc7;width:36%;font-size:14px;line-height:1.5;color:#71515f">${escape(label)}</td><td valign="top" style="padding:11px 0;border-bottom:1px solid #e1cfc7;font-size:15px;line-height:1.5;color:#351521;word-break:break-word">${escape(value).replaceAll('\n','<br>')}</td></tr>`).join('')}</table>${next?`<p style="margin:20px 0 24px;padding:16px;background:#f2e1db;border-radius:10px;font-size:15px;line-height:1.6;color:#351521"><strong>${escape(l[18])}</strong><br>${escape(next)}</p>`:''}`;
  return {html,text:l[0]+'\n'+rows.map(([key,value])=>key+': '+value).join('\n')+(next?'\n\n'+l[18]+'\n'+next:'')};
 }

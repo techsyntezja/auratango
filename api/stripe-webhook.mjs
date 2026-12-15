@@ -1,6 +1,7 @@
+import {stripeServices} from '../auratango-web/server/stripe-checkout.mjs';
 import {createHmac,timingSafeEqual} from 'node:crypto';
 export const config={api:{bodyParser:false}};
-const TYPES=new Set(['checkout.session.completed','checkout.session.async_payment_succeeded','checkout.session.async_payment_failed','payment_intent.succeeded','payment_intent.payment_failed','charge.refunded']);
+const TYPES=new Set(['checkout.session.expired','checkout.session.completed','checkout.session.async_payment_succeeded','checkout.session.async_payment_failed','payment_intent.succeeded','payment_intent.payment_failed','charge.refunded']);
 export function createHandler({env=process.env,fetcher=fetch,now=()=>Date.now()}={}){return async(req,res)=>{
  res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.setHeader('X-Content-Type-Options','nosniff');
  const send=(status,message)=>{res.statusCode=status;res.end(JSON.stringify(message));};
@@ -20,7 +21,7 @@ export function createHandler({env=process.env,fetcher=fetch,now=()=>Date.now()}
  if(!TYPES.has(event.type))return send(200,{received:true,ignored:true});
  // Store only delivery metadata; sandbox events never mark real bookings as paid.
  const record={id:event.id,type:event.type,created:event.created,object_id:String(event.data.object.id).slice(0,200),account_id:env.STRIPE_ACCOUNT_ID||null};
- try{const response=await fetcher(env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/website_record_stripe_sandbox_event',{method:'POST',headers:{apikey:env.SUPABASE_SECRET_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_event:record}),signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();return send(200,{received:true});}catch{return send(503,{message:'Unable to record event; retry delivery'});}
+ try{const response=await fetcher(env.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/website_record_stripe_sandbox_event',{method:'POST',headers:{apikey:env.SUPABASE_SECRET_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_event:record}),signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();if(event.type.startsWith('checkout.session.')&&env.STRIPE_SECRET_KEY){await stripeServices({env,fetcher}).sync(event.data.object,event.type);}return send(200,{received:true});}catch{return send(503,{message:'Unable to record event; retry delivery'});}
 };}
 export default createHandler();
 
