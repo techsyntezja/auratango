@@ -3,6 +3,7 @@ import {verifyTurnstile} from '../auratango-web/server/turnstile.mjs';
 import {captchaAction} from '../auratango-web/dist/captcha-policy.js';
 import {renderEmail,validateEmailTemplate,sampleEmailData} from '../auratango-web/dist/email-templates.js';
 import {dispatchConfirmationEmails,sendTestEmail} from '../auratango-web/server/confirmation-emails.mjs';
+// Staff HTML and its module dependencies must ship in the same deployment.
 const COOKIE='aura_crm_session', REFRESH='aura_crm_refresh';
 const actions=new Set(['load','lead_save','note','class_save','book','cancel','attendance','convert','membership','discount_list','discount_save','discount_toggle','website_confirm','website_decline']);
 function cookies(req){return Object.fromEntries(String(req.headers.cookie||'').split(';').filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),decodeURIComponent(x.slice(i+1))];}));}

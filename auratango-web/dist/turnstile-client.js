@@ -24,7 +24,7 @@ async function challenge(siteKey,action){
   try{widget=window.turnstile.render(dialog.querySelector('[data-widget]'),{sitekey:siteKey,action,size:window.innerWidth<380?'compact':'flexible',theme:'light',callback:token=>finish(token),'error-callback':()=>finish(null,'Security verification failed. Please retry.'),'expired-callback':()=>finish(null,'Verification expired. Please retry.'),'timeout-callback':()=>finish(null,'Verification timed out. Please retry.')});}catch{finish(null,'Security verification could not start. Please retry.');}
  });
 }
-window.auraProtectedFetch=async function(input,options={}){
+export async function protectedFetch(input,options={}){
  const url=new URL(input,location.href);let body;
  try{body=JSON.parse(options.body);}catch{return nativeFetch(input,options);}
  const action=url.origin===location.origin&&options.method?.toUpperCase()==='POST'?captchaAction(url.pathname,body):null;
@@ -39,4 +39,5 @@ window.auraProtectedFetch=async function(input,options={}){
   }
   return nativeFetch(input,options);
  }catch(error){return Response.json({message:error.message},{status:403});}
-};
+}
+window.auraProtectedFetch=protectedFetch;

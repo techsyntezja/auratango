@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {captchaAction} from '../dist/captcha-policy.js';
-const source=(await readFile(new URL('../dist/turnstile-client.js',import.meta.url),'utf8')).replace("import {captchaAction} from './captcha-policy.js';",'');
+const source=(await readFile(new URL('../dist/turnstile-client.js',import.meta.url),'utf8')).replace(/^import .*captcha-policy[^\n]*\n/,'').replace('export async function protectedFetch','async function protectedFetch');
 async function fixture({enabled=true,mode='success'}={}){
  const calls=[],renders=[],removed=[];let focusRestored=0,token=0;
  const previous={isConnected:true,focus(){focusRestored++;}};
@@ -11,7 +11,8 @@ async function fixture({enabled=true,mode='success'}={}){
  }};
  const window={fetch:async(url,options)=>{calls.push({url,options});if(url==='/api/captcha')return Response.json({enabled,siteKey:'test-key'});return Response.json({saved:true});},turnstile:{render(node,options){renders.push(options);queueMicrotask(()=>{if(mode==='success')options.callback('fresh-'+(++token));else if(mode==='expire')options['expired-callback']();});return renders.length;},remove(id){removed.push(id);}}};
  const context=vm.createContext({window,document,location:{href:'https://school.example/',origin:'https://school.example'},URL,Response,captchaAction,setTimeout,clearTimeout,console});vm.runInContext(source,context);
- return {send:(body={kind:'trial'},path='/api/request')=>window.auraProtectedFetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),calls,renders,removed,get focusRestored(){return focusRestored;}};
+ delete window.auraProtectedFetch; // Staff modules must work without the optional global loader.
+ return {send:(body={kind:'trial'},path='/api/request')=>context.protectedFetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),calls,renders,removed,get focusRestored(){return focusRestored;}};
 }
 let f=await fixture();const responses=await Promise.all([f.send(),f.send()]);assert(responses.every(r=>r.ok));assert.equal(f.renders.length,2);assert.equal(f.removed.length,2);assert.equal(f.focusRestored,2);const submissions=f.calls.filter(c=>c.url==='/api/request');assert.equal(JSON.parse(submissions[0].options.body).captchaToken,'fresh-1');assert.equal(JSON.parse(submissions[1].options.body).captchaToken,'fresh-2');assert.equal(f.calls.filter(c=>c.url==='/api/captcha').length,1);
 for(const mode of ['expire','cancel']){f=await fixture({mode});assert.equal((await f.send()).status,403);assert.equal(f.calls.filter(c=>c.url==='/api/request').length,0);assert.equal(f.focusRestored,1);}

@@ -1,3 +1,4 @@
+import {protectedFetch} from './turnstile-client.js?v=staff-security-2';
 import {renderEmailSettings,clearEmailSettings} from './crm-emails.js';
 import {membershipRenewalDefaults} from './crm-memberships.js';
 import {warsawClassDay,scheduleClasses,calendarMonthDays} from './crm-schedule.js';
@@ -29,7 +30,7 @@ async function signOutStaff(){
  finally{signOutStaff.running=false;}
 }
 
-const rpc=async(action,payload={})=>{const epoch=sessionEpoch;const response=await window.auraProtectedFetch('/api/crm',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,payload})});const body=await response.json();if(epoch!==sessionEpoch)throw Error('Workspace locked.');if(!response.ok){if(response.status===401){lockStaffWorkspace({pending:signoutPending});message('Your staff session expired. Please sign in again.',true);}throw Error(body.message||'Unable to complete request');}return body;};
+const rpc=async(action,payload={})=>{const epoch=sessionEpoch;const response=await protectedFetch('/api/crm',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,payload})});const body=await response.json();if(epoch!==sessionEpoch)throw Error('Workspace locked.');if(!response.ok){if(response.status===401){lockStaffWorkspace({pending:signoutPending});message('Your staff session expired. Please sign in again.',true);}throw Error(body.message||'Unable to complete request');}return body;};
 const login=(email,password)=>rpc('login',{email,password}),logout=()=>rpc('logout');
 const day=warsawClassDay;
 const today=()=>day(new Date()), date=value=>value?new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'—';
