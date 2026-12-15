@@ -197,6 +197,7 @@ const languages={en:'English',pl:'Polski',ru:'Русский',uk:'Українс
 asset.auratouch='auratouch-couple.png';
 asset.hero=asset.teachers;
 asset.couple=asset.teachers;
+asset.rick='/media/story-reference-2.webp';
 asset.anna='/media/anna-portrait-web.jpg';
 asset.ladies=asset.anna;
 asset.portraitRick='https://cdn.wdgtsrc.com/fccdc0112e7ef216c7aa88a8a3b841ce8391391/1.jpg';
