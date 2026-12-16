@@ -554,3 +554,24 @@ body.public-wine-theme :is(#main,#modal-root) .error:empty{display:none!importan
 body.public-wine-theme :is(#main,#modal-root) .button-row:has(>.error:not(:empty)){flex-wrap:wrap}
 body.public-wine-theme :is(#main,#modal-root) .button-row>.error:not(:empty){flex:0 0 100%!important;width:100%;box-sizing:border-box;margin:0 0 8px!important}
 body.public-wine-theme :is(#main,#modal-root) .error:focus{outline:2px solid #ffcfbb;outline-offset:3px}
+
+/* On phones, show the booking choices before the long class description. */
+@media(max-width:900px){
+ #main .partner-choice-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ #main .partner-choice-layout>.detail-body{display:contents}
+ #main .partner-choice-layout>.detail-body>*{grid-column:1;min-width:0}
+ #main .partner-choice-layout>.detail-body>.partner-detail-photo{grid-row:1;height:220px!important;min-height:0!important;margin:0!important;overflow:hidden;border-radius:18px}
+ #main .partner-choice-layout .partner-detail-photo img{width:100%;height:100%!important;object-fit:cover!important;object-position:center top!important}
+ #main .partner-choice-layout>aside{grid-column:1;grid-row:2;position:static!important;top:auto;min-height:0;height:auto;margin:0!important;padding:16px!important;border-radius:18px;align-self:start}
+ #main .partner-choice-layout>aside h3{font-size:23px;line-height:1.2;margin:0 0 10px!important}
+ #main .rick-booking-choice{gap:12px;margin:0}
+ #main .rick-booking-choice fieldset{gap:8px}
+ #main .rick-booking-choice legend{font-size:13px;margin:0 0 8px}
+ #main .rick-booking-option{padding:12px;margin:0!important;gap:10px;border-radius:12px;min-height:72px;box-sizing:border-box}
+ #main .rick-booking-option strong{font-size:16px;line-height:1.25}
+ #main .rick-booking-option small{font-size:13px;line-height:1.35;margin-top:4px}
+ #main .rick-booking-choice>.btn{min-height:48px;padding:12px 18px;width:100%;justify-content:center;margin:0}
+ #main .partner-choice-layout>aside>.button-row{margin:12px 0 0!important;gap:8px}
+ #main .partner-choice-layout>aside>.button-row .text-link{font-size:14px;padding-bottom:6px}
+}
+@media(max-width:360px){#main .partner-choice-layout>.detail-body>.partner-detail-photo{height:190px!important}#main .partner-choice-layout>aside{padding:14px!important}}
