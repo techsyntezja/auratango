@@ -19,7 +19,7 @@ updatePageTitle();
 const editorialRouteAssets=new Map();
 function loadEditorialRoute(){
  const page=route().split('/')[1];
- const assets=page==='story'?['/story-redesign.css?v=1','/site-runtime-5.js']:page==='journal'?['/journal-redesign.css?v=1','/journal-redesign.js?v=1']:null;
+ const assets=page==='story'?['/story-redesign.css?v=1','/site-runtime-5.js?v=rick-profile-2']:page==='journal'?['/journal-redesign.css?v=1','/journal-redesign.js?v=1']:null;
  if(!assets||editorialRouteAssets.has(page))return;
  const requestedPage=page;
  const css=document.createElement('link');css.rel='stylesheet';css.href=assets[0];document.head.append(css);
