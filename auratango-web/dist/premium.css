@@ -397,3 +397,8 @@ body.public-wine-theme #modal-root .modal .package-popup-options>.package-popup-
  #modal-root .trial-review-contact>div{padding:6px 0}
  #modal-root .error{color:#ffd0c8!important;font-size:14px;line-height:1.4}
 }
+@media(max-width:900px){
+ .current-member-account .sidebar .side-bottom{display:flex!important;justify-content:flex-end;margin:6px 0 0;padding:8px;border-top:1px solid #79505e}
+ .current-member-account .sidebar .side-bottom button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #b37b8b;border-radius:10px;color:#ffd3c0!important;font-weight:600}
+ #modal-root .mobile-account-signout{min-height:44px;margin-top:14px}
+}

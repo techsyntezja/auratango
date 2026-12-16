@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('dist/site-runtime-2.js','utf8');
+const start=source.indexOf('mobileMenu=function(){');
+const menu=source.slice(start,source.indexOf('\n',start));
+let html='';const ctx={window:{memberAuth:{user:null}},L:en=>en,NAV:()=>[],EXTRA:()=>[],A:(p,n)=>`<a href="${p}">${n}</a>`,modal:(_title,body)=>html=body};
+vm.createContext(ctx);vm.runInContext(menu,ctx);
+ctx.mobileMenu();assert(!html.includes('signOutMember()'));assert(html.includes('/login'));
+ctx.window.memberAuth.user={id:'synthetic'};ctx.mobileMenu();assert(html.includes('/member'));assert(html.includes('Sign out'));assert(html.includes('closeModal();signOutMember()'));
+const css=fs.readFileSync('dist/premium.css','utf8');assert(css.includes('.current-member-account .sidebar .side-bottom{display:flex!important'));
+console.log('PASS: signed-in mobile menu exposes real sign-out; signed-out menu keeps sign-in; account sidebar exit is visible on phones.');
