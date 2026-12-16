@@ -1,3 +1,4 @@
+import {editorPages} from './editor-pages.js?v=current-pages-1';
 import {setupStudioPhonePanel} from './admin-studios.js';
 import {editorUrlAllowed} from './editor-urls.js';
 import {setupMusicPanel} from './admin-music.js';
@@ -7,7 +8,7 @@ import {finderVideoUrl,youtubeVideoId} from './finder-videos.js';
 import {openTeacherPanel,hasUnsavedTeacherSettings} from './teacher-panel.js';
 const $=s=>document.querySelector(s), frame=$('#preview-frame');
 let draft={edits:{},theme:{}},published={},selected=null,authenticated=false,dirty=false,workspaceAccess={admin:false,teacher:null,preview:false};
-const pages={'/':'Home','/classes':'Classes','/class/partnered':'Partnered tango','/class/ladies':'Tango Ladies','/timetable':'Timetable','/workshops':'Workshops','/milonga':'Milonga','/auratouch':'AuraTouch','/community':'Community','/shop':'Atelier','/story':'About','/contact':'Contact','/pricing':'Pricing','/journal':'Journal','/guide':'Beginner guide','/gift':'Gift cards'};
+const pages=Object.fromEntries(editorPages);
 for(const [path,title] of Object.entries(pages))$('#route').add(new Option(title,path));
 function status(text){$('#status').textContent=text;const feedback=$('#edit-feedback');if(feedback)feedback.textContent=text;}
 function send(){frame.contentWindow?.postMessage({type:'aura-content',content:draft},location.origin);}
