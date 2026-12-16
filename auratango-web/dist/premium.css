@@ -476,3 +476,26 @@ body.public-wine-theme .course-detail-choice small{color:#ead4db!important;font-
 body.public-wine-theme .booking-slot-full{opacity:.5;cursor:not-allowed}
 body.public-wine-theme .booking-date-full{opacity:.35!important;text-decoration:line-through}
 body.public-wine-theme .availability-status{color:#ead4db!important;font-size:13px;line-height:1.4;margin:4px 0 8px}
+
+/* Compact private lesson date/time selection without shrinking touch targets. */
+.request-form-shell form:has(.private-schedule-grid){gap:12px}
+.request-form-shell .private-schedule-grid{grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:18px;align-items:start}
+.request-form-shell .private-schedule-grid h3{margin-bottom:8px;font-size:15px}
+.request-form-shell .private-inline-calendar{padding:10px;max-width:340px;margin:0}
+.request-form-shell .private-calendar-nav{margin-bottom:6px}
+.request-form-shell .private-calendar-days{gap:2px}
+.request-form-shell .private-calendar-days small{padding:3px 0}
+.request-form-shell .private-calendar-days button{min-height:32px;height:32px;padding:2px;font-size:12px}
+.request-form-shell .private-selected-date{margin:10px 0 4px}
+.request-form-shell .private-calendar-time .micro{margin:4px 0;font-size:12px}
+.request-form-shell form:has(.private-schedule-grid)>.notice{margin:0;padding:12px 14px;font-size:14px;line-height:1.4}
+.request-form-shell form:has(.private-schedule-grid)>.button-row{margin:0;padding-top:4px;position:sticky;bottom:0;z-index:3;background:transparent}
+@media(pointer:coarse){.request-form-shell .private-calendar-days button{min-height:40px;height:40px}}
+@media(max-width:650px){
+ .request-form-shell .private-schedule-grid{grid-template-columns:1fr;gap:12px}
+ .request-form-shell .private-inline-calendar{max-width:340px;width:100%;box-sizing:border-box;margin:0 auto}
+ .request-form-shell form:has(.private-schedule-grid)>.button-row{padding:8px 0}
+ .request-form-shell form:has(.private-schedule-grid)>.button-row .btn{width:auto;justify-content:center}
+}
+
+.request-form-shell form:has(.private-schedule-grid)>.button-row .btn{flex:0 0 auto;width:auto;min-width:0;min-height:44px;padding:12px 22px}

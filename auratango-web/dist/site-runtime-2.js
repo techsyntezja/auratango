@@ -1154,7 +1154,7 @@ function privateCalendarMarkup(wizard){
  for(let day=1;day<=days;day++){const date=month+'-'+String(day).padStart(2,'0'),selected=date===wizard.preferredDate;cells+='<button type="button" '+(date<today?'disabled':'')+' class="'+(selected?'selected':'')+'" aria-pressed="'+selected+'" aria-label="'+ESC(new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z')))+'" onclick="selectPrivateCalendarDate(this.form,&quot;'+date+'&quot;)">'+day+'</button>';}
  return '<div class="private-inline-calendar"><div class="private-calendar-nav"><button type="button" '+(month<=today.slice(0,7)?'disabled':'')+' aria-label="'+L('Previous month','Poprzedni miesiąc','Предыдущий месяц','Попередній місяць')+'" onclick="movePrivateCalendar(this.form,-1)">‹</button><strong>'+new Intl.DateTimeFormat(locale,{month:'long',year:'numeric',timeZone:'UTC'}).format(first)+'</strong><button type="button" aria-label="'+L('Next month','Następny miesiąc','Следующий месяц','Наступний місяць')+'" onclick="movePrivateCalendar(this.form,1)">›</button></div><div class="private-calendar-days">'+Array.from({length:7},(_,index)=>'<small>'+new Intl.DateTimeFormat(locale,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2026,0,5+index)))+'</small>').join('')+cells+'</div></div>';
 }
-function refreshPrivateCalendar(form){const calendar=form?.querySelector('[data-private-calendar]');if(calendar)calendar.innerHTML=privateCalendarMarkup(U.wizard);const date=form?.elements.preferredDate;if(date)date.value=U.wizard.preferredDate||'';const caption=form?.querySelector('[data-private-selected-date]');if(caption)caption.textContent=U.wizard.preferredDate?dateLabel(U.wizard.preferredDate):L('Choose a date on the calendar','Wybierz datę w kalendarzu','Выберите дату в календаре','Оберіть дату в календарі');}
+function refreshPrivateCalendar(form){const calendar=form?.querySelector('[data-private-calendar]');if(calendar)calendar.innerHTML=privateCalendarMarkup(U.wizard);const date=form?.elements.preferredDate;if(date)date.value=U.wizard.preferredDate||'';const caption=form?.querySelector('[data-private-selected-date]');if(form?.elements.preferredTime)refreshPrivateAvailability(form);if(caption)caption.textContent=U.wizard.preferredDate?dateLabel(U.wizard.preferredDate):L('Choose a date on the calendar','Wybierz datę w kalendarzu','Выберите дату в календаре','Оберіть дату в календарі');}
 function movePrivateCalendar(form,change){const w=U.wizard;if(w?.id!=='private')return;keepRequestDraft();const today=warsawDateTime().slice(0,7),current=w.privateCalendarMonth||w.preferredDate?.slice(0,7)||today,[year,month]=current.split('-').map(Number);w.privateCalendarMonth=new Date(Date.UTC(year,month-1+change,1)).toISOString().slice(0,7);if(w.privateCalendarMonth<today)w.privateCalendarMonth=today;refreshPrivateCalendar(form);}
 function selectPrivateCalendarDate(form,date){if(U.wizard?.id!=='private'||date<warsawDateTime().slice(0,10))return;keepRequestDraft();if(U.wizard.preferredDate!==date){U.wizard.preferredDate=date;resetPrivateBookingChoices('preferredDate');const time=form.elements.preferredTime;if(time)time.value='';}refreshPrivateCalendar(form);}
 
@@ -1273,6 +1273,7 @@ async function requestNext(e,step){
       return;
     }
     const times=futurePrivateTimes(d.teacher);
+    if(times===null&&!await refreshPrivateAvailability(e.target,true))return;
     const [date,time]=times===null?[d.preferredDate,d.preferredTime]:String(d.scheduledTime||'').split('T');
     if((times!==null&&!times.includes(d.scheduledTime))||!validPrivateTime(date,time)){
       document.getElementById('private-request-error').textContent=privateTimeError();
@@ -1841,3 +1842,18 @@ function packageOffersPage(){return `<section class="section-sm home-packages st
 </div></section>`;}
 
 function packageCoupleBenefit(id,pack){const solo=groupPackagePrice(id,'partnered','solo'),couple=groupPackagePrice(id,'partnered','couple'),saving=solo*2-couple;if(saving<=0)return '';return `<div class="package-couple-benefit"><span class="package-couple-badge">${L('Better together','Razem korzystniej','Вдвоём выгоднее','Удвох вигідніше')}</span><p>${formatPriceAmount(couple/pack.lessons)} zł ${L('per couple / class','za parę / zajęcia','за пару / занятие','за пару / заняття')} <span class="package-couple-original">${L('instead of','zamiast','вместо','замість')} ${formatPriceAmount(solo*2/pack.lessons)} zł</span></p><small>${L('Save','Oszczędzasz','Экономия','Економія')} ${formatPriceAmount(saving)} zł ${L('per package compared with two individual places','na pakiecie w porównaniu z dwoma miejscami indywidualnymi','за абонемент по сравнению с двумя отдельными местами','за абонемент порівняно з двома окремими місцями')}</small></div>`;}
+
+// The server reserves the teacher atomically again when checkout is created.
+async function refreshPrivateAvailability(form,validate=false){
+ const date=form.elements.preferredDate?.value,teacher=form.elements.teacher?.value,select=form.elements.preferredTime;
+ if(!date||!select||!['rick','anna'].includes(teacher))return false;
+ const key=teacher+'/'+date;form.dataset.privateAvailability=key;
+ const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;
+ try{const response=await fetch('/api/availability?'+new URLSearchParams({offer:'private',teacher,date}),{cache:'no-store'});if(!response.ok)throw Error();const rows=await response.json();
+ if(!form.isConnected||form.dataset.privateAvailability!==key)return false;
+ for(const option of select.options){if(!option.value)continue;option.disabled=!rows.some(row=>row.time===option.value&&row.available);}
+ if(select.selectedOptions[0]?.disabled){select.value='';if(U.wizard)U.wizard.preferredTime='';}
+ if(validate&&!select.value){select.reportValidity();return false;}return true;
+ }catch{const error=form.querySelector('#private-request-error');if(error)error.textContent=L('Unable to check this time. Please retry.','Nie można sprawdzić terminu. Spróbuj ponownie.','Не удалось проверить время. Попробуйте ещё раз.','Не вдалося перевірити час. Спробуйте ще раз.');return false;}
+ finally{if(button&&form.dataset.privateAvailability===key)button.disabled=false;}
+}
