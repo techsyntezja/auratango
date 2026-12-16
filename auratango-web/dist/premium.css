@@ -35,6 +35,40 @@ body .notice{background:linear-gradient(120deg,var(--paper),color-mix(in srgb,va
 .course-package-choice>.course-package,.course-package-choice>.course-package[data-package-highlight]:not([data-package-highlight=""]){padding-top:18px}
 .course-package-choice>.course-package .package-ribbon{top:-14px}
 .course-package-choice>.package-buy-button{margin:0;min-width:0;justify-content:center}
+.course-selection{margin:0}
+.course-selection .course-package-form{min-width:0}
+.course-purchase-action{display:grid;justify-items:center;gap:14px;margin-top:28px;text-align:center}
+.course-purchase-action p{margin:0;color:var(--text)}
+.course-purchase-action .package-buy-button{width:min(100%,480px);min-height:54px;justify-content:center;flex-wrap:wrap}
+.checkout-account-summary{padding:18px;border:1px solid #af7b87;border-radius:16px;color:#fff3e8;line-height:1.6}
+.checkout-account-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.checkout-account-option{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0;padding:24px;border:1px solid #af7b87;border-radius:18px;background:#351c2a;color:#fff3e8;text-align:left;cursor:pointer;font:inherit}
+.checkout-account-option strong{font-size:1.15em;line-height:1.4}
+.checkout-account-option span{color:#ecd2d7;line-height:1.6}
+.checkout-account-option:hover,.checkout-account-option:focus-visible{border-color:#f3c6b7;background:#563040;outline:2px solid #f3c6b7;outline-offset:3px}
+.checkout-account-option:has(input:checked){background:#623347;border-color:#f3c6b7;box-shadow:inset 0 0 0 1px #f3c6b7}
+.checkout-account-option input{width:20px;height:20px;accent-color:#f3c6b7;margin:0}
+.checkout-account-option:focus-within{outline:2px solid #f3c6b7;outline-offset:3px}
+.checkout-account-panel{margin-top:20px}
+.checkout-account-panel[hidden]{display:none}
+#modal-root .checkout-account-choice>.checkout-account-summary{color:#fff3e8!important}
+#modal-root .checkout-account-choice>p{color:#ecd2d7!important}
+.checkout-account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border:1px solid #af7b87;border-radius:14px;margin-bottom:10px;background:#291521}
+.checkout-account-tabs button{padding:12px;border:0;border-radius:10px;font:inherit;color:#ecd2d7;background:transparent;cursor:pointer}
+.checkout-account-tabs button[aria-selected="true"]{background:#f3c6b7;color:#351521}
+.checkout-account-next{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;border:1px solid #af7b87;border-radius:16px;background:#351c2a;color:#fff3e8}
+.checkout-account-next h3{font-size:1.25em;margin:0 0 10px}
+.checkout-account-next p{color:#ecd2d7;line-height:1.6;margin:0}
+.checkout-account-next .btn{flex-shrink:0}
+.checkout-account-message{display:flex;align-items:center;gap:16px;min-width:0}
+.checkout-account-notice-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #af7b87;border-radius:50%;color:#f3c6b7}
+.checkout-account-notice-icon svg{width:22px;height:22px}
+.checkout-selection-summary{padding:18px 20px;margin:20px 0;border:1px solid #af7b87;border-radius:16px;background:#351c2a;color:#fff3e8}
+.checkout-selection-summary h3{font-size:1.1em;margin:0 0 10px;color:#fff3e8!important}
+.checkout-selection-summary p{color:#ecd2d7!important;margin:0 0 8px;line-height:1.5}
+.checkout-selection-summary strong{display:block;color:#fff3e8!important;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:600px){.checkout-account-next{align-items:stretch;flex-direction:column;padding:20px}.checkout-account-tabs button{font-size:.95em}}
+@media(max-width:600px){.checkout-account-options{grid-template-columns:1fr}.checkout-account-option{padding:20px}}
 .footer .social-icon{width:23px;height:23px;display:block}
 .footer a.text-link:has(.social-icon){display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:10px;border:1px solid #efd7c54d;border-radius:50%;color:#fff3e8;transition:background .2s ease,translate .2s ease}
 .footer a.text-link:has(.social-icon):hover{background:#fff3e81c;translate:0 -2px}
@@ -57,3 +91,210 @@ body .notice{background:linear-gradient(120deg,var(--paper),color-mix(in srgb,va
 .footer .footer-grid{gap:32px}
 @media(max-width:700px){.footer{padding-block:28px}.footer .footer-grid{gap:24px}}
 @media print{.header{box-shadow:none;backdrop-filter:none}body :is(.card,.class-card,.essay-card,.post-card,.booking-panel,.order-summary,.checkout-main){box-shadow:none;background:#fff}}
+
+#modal-root .checkout-registration-panel{display:block}#modal-root .checkout-registration-notice{padding:16px 20px;border:1px solid #bd8b85;border-radius:14px;background:#4c2735;color:#fff3e9;margin-bottom:20px}#modal-root .checkout-registration{padding:22px;border:1px solid #805d6c;border-radius:16px;background:#301c28}#modal-root .checkout-registration p{color:#e5d0d1!important}#modal-root .checkout-registration h3{margin-top:0}#modal-root .checkout-registration .btn{margin-top:12px}
+/* Compact package identity step: choices beside details on desktop. */
+#modal-root .modal:has(.checkout-account-choice){padding:24px 28px;max-width:1100px}
+#modal-root .modal:has(.checkout-account-choice) #modal-title{font-size:clamp(24px,2.4vw,34px);margin:12px 52px 18px 0}
+#modal-root .modal:has(.checkout-account-choice) .request-top-back{margin:0 0 8px}
+#modal-root .checkout-account-choice{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.4fr);gap:12px 24px;align-items:start}
+#modal-root .checkout-account-choice>.checkout-account-summary{grid-column:1/-1;padding:10px 14px;margin:0;line-height:1.4;font-size:16px}
+#modal-root .checkout-account-choice>p:not(.checkout-account-summary){grid-column:1/-1;margin:0;font-size:15px;line-height:1.4}
+#modal-root .checkout-account-options{grid-column:1;grid-row:3;grid-template-columns:1fr;gap:12px;margin:0}
+#modal-root .checkout-account-option{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px 12px;padding:16px}
+#modal-root .checkout-account-option input{grid-column:1;grid-row:1;align-self:center}
+#modal-root .checkout-account-option strong{grid-column:2;font-size:16px;line-height:1.35}
+#modal-root .checkout-account-option span{grid-column:2;font-size:14px;line-height:1.45}
+#modal-root .checkout-account-panel{grid-column:2;grid-row:3;margin:0;min-width:0}
+#modal-root .checkout-registration{padding:16px}
+#modal-root .checkout-registration h3{font-size:21px;margin:0 0 6px}
+#modal-root .checkout-registration p{font-size:14px;line-height:1.4;margin:6px 0 12px}
+#modal-root .checkout-registration .form-grid{gap:12px}
+#modal-root .checkout-registration .field{margin-bottom:10px}
+#modal-root .checkout-registration label{font-size:14px;margin-bottom:4px}
+#modal-root .checkout-registration input:not([type=radio]),#modal-root .checkout-registration .phone-country-trigger{min-height:44px;padding-top:9px;padding-bottom:9px;font-size:16px}
+#modal-root .checkout-registration .btn{min-height:44px;margin-top:4px;padding:10px 16px;font-size:16px}
+#modal-root .checkout-registration-notice{padding:10px 14px;margin-bottom:10px;font-size:14px;line-height:1.4}
+#modal-root .checkout-registration-panel{padding:0;border:0;background:none}
+#modal-root .checkout-account-tabs button{padding:9px;font-size:14px}
+@media(max-width:700px){
+ #modal-root .modal:has(.checkout-account-choice){padding:18px}
+ #modal-root .checkout-account-choice{grid-template-columns:minmax(0,1fr);gap:12px}
+ #modal-root .checkout-account-options{grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr;gap:8px}
+ #modal-root .checkout-account-option{padding:12px;gap:7px}
+ #modal-root .checkout-account-option strong{font-size:14px}
+ #modal-root .checkout-account-option span{display:none}
+ #modal-root .checkout-account-panel{grid-column:1;grid-row:auto}
+}
+/* Align the detail form with the first account choice. */
+#modal-root .checkout-account-choice>.checkout-account-panel{margin:0;padding-top:0;align-self:start}
+#modal-root .checkout-account-panel>.checkout-registration{margin:0}
+#modal-root .checkout-account-options>.checkout-account-option:first-child{margin-top:0}
+/* Compact package wizard, retaining readable prices and touch targets. */
+#modal-root .modal:has(.package-popup){padding:22px 26px;max-width:1100px}
+#modal-root .modal:has(.package-popup) #modal-title{font-size:30px;margin:8px 52px 12px 0}
+#modal-root .package-popup{gap:12px}
+#modal-root .package-form-step{gap:12px}
+#modal-root .package-flow-progress{padding-bottom:10px;margin:0}
+#modal-root .package-flow-progress p{margin:0 0 8px;font-size:14px}
+#modal-root .package-flow-progress li{gap:5px;font-size:12px}
+#modal-root .package-popup .package-top-back{margin:0}
+#modal-root .package-popup legend{margin-bottom:8px;font-size:16px}
+#modal-root .package-form-step>p{margin:0;font-size:15px;line-height:1.45}
+body.public-wine-theme #modal-root .modal .package-popup-options>.package-popup-option{padding:30px 14px 14px!important;gap:10px;min-height:0}
+#modal-root .package-popup-option strong{font-size:24px;margin:6px 0}
+#modal-root .package-popup-option span>span{font-size:14px;line-height:1.4}
+#modal-root .package-popup-option small{font-size:13px;line-height:1.4}
+#modal-root .package-popup-option .package-ribbon{font-size:11px;padding:5px 10px;top:6px}
+#modal-root .package-step-controls .btn{min-height:44px;padding:10px 20px}
+@media(max-width:650px){
+ #modal-root .modal:has(.package-popup){padding:18px}
+ #modal-root .package-popup-options{gap:8px}
+ body.public-wine-theme #modal-root .modal .package-popup-options>.package-popup-option{padding:24px 12px 12px!important}
+ #modal-root .package-popup-option strong{font-size:22px;margin:4px 0}
+}
+/* Keep the selected package visible in a single compact summary. */
+#modal-root .package-payment-modal [data-package-selection-summary] .checkout-selection-summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:10px 14px;margin:0 0 12px}
+#modal-root .package-payment-modal [data-package-selection-summary] :is(h3,p,strong){margin:0!important;font-size:14px!important;line-height:1.4!important}
+#modal-root .package-payment-modal [data-package-selection-summary] h3{display:none}
+#modal-root .modal.package-payment-modal{padding:16px 22px!important}
+#modal-root .modal.package-payment-modal #modal-title{margin:6px 52px 8px 0!important;font-size:28px!important}
+#modal-root .modal.package-payment-modal>.vat-price-note{margin:0 0 8px;font-size:12px}
+#modal-root .package-payment-modal .package-popup{gap:10px}
+#modal-root .package-payment-modal .package-person-option{padding:10px 14px!important;min-height:0!important;align-items:center}
+#modal-root .package-payment-modal .package-person-option strong{font-size:17px!important;margin:0 0 2px!important}
+#modal-root .package-payment-modal .package-person-option small{font-size:13px!important}
+#modal-root .package-payment-modal .package-people-options{gap:10px}
+#modal-root .package-payment-modal .package-flow-progress{padding-bottom:8px}
+#modal-root .package-payment-modal .package-flow-progress p{font-size:13px;margin:0 0 6px}
+#modal-root .package-payment-modal .package-flow-progress b{width:26px;height:26px}
+#modal-root .package-payment-modal .package-flow-progress li:not(:last-child):after{top:13px}
+#modal-root .package-payment-modal .package-form-step{gap:10px}
+#modal-root .package-payment-modal .package-popup-options>.package-popup-option{padding:28px 12px 12px!important}
+#modal-root .package-payment-modal .package-popup-option strong{font-size:22px;margin:4px 0}
+@media(max-width:650px){#modal-root .modal.package-payment-modal{padding:16px!important}#modal-root .package-payment-modal [data-package-selection-summary] .checkout-selection-summary{gap:4px;padding:10px}#modal-root .package-payment-modal .package-person-option{padding:10px!important}}
+/* Put the package-step action beside the heading on desktop. */
+@media(min-width:701px){
+ #modal-root .modal.package-payment-modal:has(.package-popup[data-step="0"]){position:relative}
+ #modal-root .package-payment-modal:has(.package-popup[data-step="0"]) #modal-title{padding-right:210px}
+ #modal-root .package-popup[data-step="0"]>.package-step-controls{position:absolute;top:20px;right:86px;margin:0;z-index:2}
+ #modal-root .package-popup[data-step="0"]>.package-step-controls .btn{min-height:44px;white-space:nowrap}
+}
+/* Compact studio and schedule step. */
+#modal-root .package-payment-modal .trial-studio-option{padding:10px;gap:10px}
+#modal-root .package-payment-modal .trial-studio-option>span{display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:12px;align-content:start}
+#modal-root .package-payment-modal .trial-studio-option img{grid-column:1;grid-row:1/5;width:100px;height:76px!important;margin:0;object-fit:cover}
+#modal-root .package-payment-modal .trial-studio-option strong,#modal-root .package-payment-modal .trial-studio-option small{grid-column:2;margin:0;font-size:14px;line-height:1.4}
+#modal-root .package-payment-modal .trial-studio-option strong{font-size:17px}
+#modal-root .package-payment-modal .trial-studio-option .trial-studio-caption{font-size:10px;margin:3px 0 0}
+#modal-root .package-payment-modal .trial-studio-choice{gap:4px}
+#modal-root .package-payment-modal .trial-studio-map{font-size:12px}
+#modal-root .package-payment-modal .package-schedule-columns{gap:16px}
+#modal-root .package-payment-modal .package-schedule-columns .package-course-edition{padding:12px}
+#modal-root .package-payment-modal .package-schedule-columns .package-calendar-field{padding-top:0}
+#modal-root .package-payment-modal .package-schedule-columns h3{margin:0 0 8px;font-size:16px}
+#modal-root .package-payment-modal .package-group-field{margin:0}
+#modal-root .package-payment-modal .package-group-options{gap:8px}
+#modal-root .package-payment-modal .package-group-card{min-height:44px;padding:10px 12px}
+@media(min-width:701px){
+ #modal-root .package-payment-modal:has(.package-popup[data-step="1"]) #modal-title{padding-right:210px}
+ #modal-root .modal.package-payment-modal:has(.package-popup[data-step="1"]){position:relative}
+ #modal-root .package-popup[data-step="1"]>.package-step-controls{position:absolute;top:20px;right:86px;margin:0;z-index:2}
+}
+@media(max-width:500px){#modal-root .package-payment-modal .trial-studio-option>span{grid-template-columns:72px minmax(0,1fr)}#modal-root .package-payment-modal .trial-studio-option img{width:72px;height:72px!important}}
+/* Prevent equal-height stretching from inflating times and calendar rows. */
+#modal-root .package-payment-modal .package-schedule-columns{align-items:start!important}
+#modal-root .package-payment-modal .package-schedule-columns :is(.package-course-edition,.package-calendar-field){padding:12px!important;gap:8px!important}
+#modal-root .package-payment-modal .package-schedule-columns .package-group-field{flex:none;gap:6px}
+#modal-root .package-payment-modal .package-schedule-columns .package-group-options{flex:none;grid-auto-rows:auto;gap:8px}
+#modal-root .package-payment-modal .package-schedule-columns .package-group-card{min-height:44px!important;padding:10px 12px!important}
+#modal-root .package-payment-modal .package-schedule-columns [data-package-calendar]{flex:none;display:block}
+#modal-root .package-payment-modal .package-mini-calendar{padding:8px!important;gap:0}
+#modal-root .package-payment-modal .package-calendar-header{margin-bottom:6px}
+#modal-root .package-payment-modal .package-calendar-grid{flex:none;align-content:start;gap:3px}
+#modal-root .package-payment-modal .package-calendar-grid button{height:30px!important;min-height:30px!important;padding:3px;font-size:12px}
+#modal-root .package-payment-modal .package-calendar-grid small{padding:3px 0}
+#modal-root .package-payment-modal .package-reset-schedule{margin:0;padding:4px 0;font-size:14px;align-self:flex-start}
+@media(pointer:coarse){#modal-root .package-payment-modal .package-calendar-grid button{height:40px!important;min-height:40px!important}}
+/* Desktop schedule uses one row rather than stacking studios above the calendar. */
+@media(min-width:1000px){
+ #modal-root .package-popup[data-step="1"] [data-package-step="1"]{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.7fr);align-items:start;gap:16px}
+ #modal-root .package-popup[data-step="1"] .trial-studio-options .trial-class-grid{grid-template-columns:1fr;gap:10px}
+ #modal-root .package-popup[data-step="1"] .trial-studio-option>span{grid-template-columns:64px minmax(0,1fr);gap:4px 8px}
+ #modal-root .package-popup[data-step="1"] .trial-studio-option img{width:64px;height:64px!important}
+ #modal-root .package-popup[data-step="1"] .trial-studio-option strong{font-size:16px}
+ #modal-root .package-popup[data-step="1"] .trial-studio-option small{font-size:12px}
+ #modal-root .package-popup[data-step="1"] .package-schedule-columns{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px}
+ #modal-root .package-popup[data-step="1"] .package-group-card{gap:8px}
+ #modal-root .package-popup[data-step="1"] .package-group-card span{font-size:13px}
+}
+/* Keep the action reachable throughout the modal, including shorter screens. */
+#modal-root .modal.package-payment-modal .package-popup:is([data-step="0"],[data-step="1"])>.package-step-controls{position:sticky!important;top:0;right:auto;bottom:auto;order:-1;justify-content:flex-end;z-index:8;padding:6px 0;background:#28151f;margin:0;min-height:44px}
+#modal-root .modal.package-payment-modal .package-popup>.package-step-controls .btn{box-shadow:0 2px 12px #180a12aa}
+@media(min-width:701px){
+ #modal-root .modal.package-payment-modal #modal-title{padding-right:0!important}
+ #modal-root .package-payment-modal .package-popup:is([data-step="0"],[data-step="1"]){gap:8px}
+ #modal-root .package-payment-modal .package-flow-progress{padding-bottom:6px}
+ #modal-root .package-payment-modal .package-flow-progress ol{display:none}
+}
+#modal-root .package-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:8px 60px 10px 0}
+#modal-root .modal.package-payment-modal .package-modal-heading #modal-title{margin:0!important;padding:0!important;min-width:0}
+#modal-root .package-modal-heading>.package-step-controls{position:static!important;flex:none;margin:0;padding:0;background:none}
+#modal-root .package-modal-heading>.package-step-controls[hidden]{display:none!important}
+@media(min-width:1000px){
+ #modal-root .package-popup[data-step="1"] .package-schedule-columns :is(.package-course-edition,.package-calendar-field){padding-top:0!important;border:0;background:transparent!important}
+ #modal-root .package-popup[data-step="1"] .package-schedule-columns h3{min-height:32px;margin:0 0 8px;display:flex;align-items:center}
+ #modal-root .package-popup[data-step="1"] .trial-studio-options legend{min-height:32px;margin:0 0 8px;display:flex;align-items:center}
+ #modal-root .package-popup[data-step="1"] .package-group-field legend{font-size:14px;margin-bottom:8px;min-height:0}
+ #modal-root .package-popup[data-step="1"] .package-calendar-header{margin-bottom:6px}
+}
+@media(max-width:650px){#modal-root .package-modal-heading{flex-wrap:wrap;gap:10px;margin-right:40px}#modal-root .package-modal-heading .btn{min-height:44px;padding:10px 16px}}
+@media(min-width:1000px){
+ #modal-root .package-popup[data-step="1"] .package-schedule-columns :is(.package-course-edition,.package-calendar-field){gap:8px!important}
+ #modal-root .package-popup[data-step="1"] .package-schedule-columns h3{height:32px;min-height:32px;margin:0!important}
+ #modal-root .package-popup[data-step="1"] .trial-studio-options legend{height:32px;min-height:32px;margin:0 0 8px!important}
+ #modal-root .package-popup[data-step="1"] .package-group-field>legend{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #modal-root .package-popup[data-step="1"] .package-group-field{gap:0!important;margin:0!important}
+ #modal-root .package-popup[data-step="1"] .package-mini-calendar{margin:0!important}
+}
+/* Compact contact and order totals step. */
+#modal-root .package-contact-compact .package-form-step[data-package-step="2"]{gap:10px 14px}
+#modal-root .package-contact-compact .package-form-step[data-package-step="2"]>.field,#modal-root .package-contact-compact .form-grid{margin:0;gap:10px}
+#modal-root .package-contact-compact .field label{font-size:14px;margin-bottom:4px}
+#modal-root .package-contact-compact .field input{min-height:44px;padding-top:9px;padding-bottom:9px;font-size:16px}
+#modal-root .package-contact-compact .popup-checkout-bottom{gap:18px;margin:4px 0}
+#modal-root .package-contact-compact .popup-discount{padding:12px!important;margin:0!important}
+#modal-root .package-contact-compact .popup-discount label{font-size:14px;margin:0 0 6px}
+#modal-root .package-contact-compact .discount-input{gap:8px}
+#modal-root .package-contact-compact .discount-input input{min-height:44px;padding:8px 12px}
+#modal-root .package-contact-compact .discount-input .btn{min-height:44px;padding:8px 16px}
+#modal-root .package-contact-compact [data-popup-discount-status]:empty,#modal-root .package-contact-compact #trial-phone-error:empty{display:none}
+#modal-root .package-contact-compact .popup-price-breakdown{gap:6px;padding:0}
+#modal-root .package-contact-compact .popup-price-breakdown>div{padding:6px 0;margin:0;font-size:15px}
+#modal-root .package-contact-compact .popup-price-breakdown .summary-total{padding-top:10px!important;margin:4px 0 0!important;font-size:21px}
+#modal-root .package-contact-compact .booking-agreements{margin:4px 0;padding:0;gap:8px 16px}
+#modal-root .package-contact-compact .booking-agreements legend{font-size:15px;margin:0 0 6px}
+#modal-root .package-contact-compact .booking-agreements label{font-size:14px;line-height:1.4;margin:0}
+#modal-root .package-contact-compact .package-form-step[data-package-step="2"]>.btn{margin:0;min-height:44px;padding:10px 16px}
+@media(min-width:701px){
+ #modal-root .package-contact-compact .popup-checkout-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;align-items:start}
+ #modal-root .package-contact-compact .popup-checkout-bottom>.popup-discount{grid-column:1;grid-row:1}
+ #modal-root .package-contact-compact .popup-checkout-bottom>.popup-price-breakdown{grid-column:2;grid-row:1/3}
+ #modal-root .package-contact-compact .popup-checkout-bottom>.booking-agreements{grid-column:1;grid-row:2;grid-template-columns:1fr;margin:0!important;gap:6px}
+}
+#modal-root .compact-package-payment>.card{padding:16px!important}
+#modal-root .compact-package-payment h1{font-size:27px;margin:0 0 6px}
+#modal-root .compact-package-payment h2{font-size:20px;margin:0 0 10px}
+#modal-root .compact-package-payment .package-client-summary{gap:12px;margin:0}
+#modal-root .compact-package-payment .package-client-summary>section{padding:12px!important}
+#modal-root .compact-package-payment .package-client-summary h3{font-size:17px;margin:0 0 8px}
+#modal-root .compact-package-payment .package-client-summary dl{display:grid;grid-template-columns:minmax(90px,.6fr) minmax(0,1.4fr);gap:6px 12px;margin:0;font-size:14px;line-height:1.4}
+#modal-root .compact-package-payment .package-client-summary :is(dt,dd){margin:0;padding:0;min-width:0;overflow-wrap:anywhere}
+#modal-root .compact-package-payment .package-final-price-note{font-size:12px;margin:8px 0 0;line-height:1.4}
+#modal-root .compact-package-payment .package-checkout-bottom{gap:18px;margin-top:12px;padding-top:12px}
+#modal-root .compact-package-payment .package-checkout-bottom .package-price-breakdown{padding:10px 14px}
+#modal-root .compact-package-payment .package-price-breakdown>div{padding:3px 0}
+#modal-root .compact-package-payment .package-price-breakdown .package-price-total{margin-top:5px;padding-top:7px}
+#modal-root .compact-package-payment .discount-form>label{margin-bottom:6px;font-size:14px}
+#modal-root .compact-package-payment #pay-now{margin-top:12px;min-height:44px;padding:10px 16px}
+@media(max-width:550px){#modal-root .compact-package-payment .package-client-summary dl{grid-template-columns:1fr;gap:3px}#modal-root .compact-package-payment .package-client-summary dd{margin-bottom:6px}}

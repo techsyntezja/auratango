@@ -169,6 +169,7 @@ window.addEventListener('hashchange', () => {
     document.getElementById('chat-root').innerHTML = '';
     render();
     window.scrollTo({top: 0, behavior: 'instant'});
+    window.dispatchEvent(new Event('aura:route-ready'));
   };
   const reducedMotion = document.documentElement.dataset.motion === 'reduced'
     || matchMedia('(prefers-reduced-motion: reduce)').matches;

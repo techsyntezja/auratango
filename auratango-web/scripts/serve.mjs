@@ -2,12 +2,16 @@ import crmHandler from '../../api/crm.mjs';
 import captchaHandler from '../../api/captcha.mjs';
 import memberHandler from '../../api/member.mjs';
 import requestHandler from '../../api/request.mjs';
+import stripeCheckoutHandler from '../../api/stripe-checkout.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {parseEnv} from 'node:util';
 
-const {SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY} = parseEnv(await readFile(new URL('../.env.local', import.meta.url), 'utf8'));
+const localEnv=parseEnv(await readFile(new URL('../.env.local', import.meta.url), 'utf8'));
+for(const [name,value] of Object.entries(localEnv))process.env[name]??=value;
+try{const stripeEnv=parseEnv(await readFile(new URL('../../.env.stripe',import.meta.url),'utf8'));if(stripeEnv.STRIPE_MODE!=='live'&&stripeEnv.STRIPE_SECRET_KEY?.startsWith('sk_test_'))for(const [name,value] of Object.entries(stripeEnv))process.env[name]??=value;}catch{}
+const {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY}=localEnv;
 if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY?.startsWith('sb_publishable_')) {
  throw new Error('.env.local must contain SUPABASE_URL and a Supabase publishable key.');
 }
@@ -17,6 +21,7 @@ const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'};
 http.createServer(async(req,res)=>{
  const apiPath=new URL(req.url,'http://localhost').pathname;
+ if(apiPath==='/api/stripe-checkout'){if(req.method==='POST'&&(!process.env.SUPABASE_SECRET_KEY||!process.env.STRIPE_SECRET_KEY)){res.writeHead(503,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({message:'Local checkout is not configured. Ask the developer to configure the server credentials, or test payments on the deployed sandbox site.'}));return;}return stripeCheckoutHandler(req,res);}
  if(apiPath==='/api/captcha')return captchaHandler(req,res);
  if(apiPath==='/api/member')return memberHandler(req,res);
  if(apiPath==='/api/request')return requestHandler(req,res);

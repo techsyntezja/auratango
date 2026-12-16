@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('dist/site-runtime-2.js','utf8');
+let popup,dialog,destination,rendered=false;const booking={dataset:{step:'0'}};let shownStep;const storage=new Map();const panel={hidden:true,innerHTML:'',querySelector:()=>({focus(){}})};
+const context={window:new EventTarget(),Event,route:()=>destination,sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},GROUP_PACKAGES:{one:{}},memberAuth:{user:null,busy:false,codeSent:false},L:en=>en,ESC:String,field:()=>'',bookingPhoneField:()=>'',I:()=>'',itemTitle:offer=>offer,groupPackageCaption:(id,offer,party)=>[id,offer,party].join(' · '),brandedPopupHeading:String,modal:(title,html)=>dialog={title,html},closeModal(){popup=null;},openPackagePopup:(...args)=>{popup=args;assert(rendered||!context.memberAuth.user);},navigate:path=>destination=path,FormData:class{get(key){return key==='email'?'synthetic@example.invalid':'123456';}},memberAuthRequest:async action=>action==='verify'?{user:{id:'synthetic-user',email:'synthetic@example.invalid'}}:{profile:{name:'Synthetic guest'}},state:{},saveV(){},render(){rendered=true;},renderPackageStep:form=>shownStep=form.dataset.step,document:{querySelector:selector=>selector==='.package-popup'?booking:null,getElementById:id=>id==='checkout-account-panel'?panel:null}};
+vm.createContext(context);
+vm.runInContext(source.slice(source.indexOf('const packageCheckoutDraftKey='),source.indexOf('function openPackagePopup(')),context);
+vm.runInContext(source.slice(source.indexOf('async function submitMemberSignIn('),source.indexOf('function changeMemberEmail(')),context);
+context.packageAccountChoice('partnered','one','couple');
+assert(dialog.html.includes('Continue as guest'));assert(dialog.html.includes('Sign in or create an account'));
+context.selectPackageAccountPath('account');assert.equal(panel.hidden,false);assert(panel.innerHTML.includes('I have an account'));assert(panel.innerHTML.includes('Welcome back'));context.selectPackageAccountTab('create');assert(panel.innerHTML.includes('Contact details'));assert(panel.innerHTML.includes('submitPackageRegistration(event,false)'));context.packageAccountTabKey({key:'Home',preventDefault(){}});assert(panel.innerHTML.includes('Welcome back'));context.selectPackageAccountPath('guest');assert(panel.innerHTML.includes('submitPackageRegistration(event,true)'));assert(!panel.innerHTML.includes('No password needed'));
+context.continuePackageCheckout();assert.deepEqual(popup,['partnered','one','couple',true]);
+popup=null;context.packageAccountChoice('ladies','one','solo');context.signInForPackageCheckout();assert.equal(destination,'/login');assert.equal(popup,null);
+ const saved=JSON.parse(storage.get('aura-package-checkout-intent'));assert.equal(saved.offer,'ladies');assert.equal(saved.id,'one');assert(!('email' in saved));assert(!('phone' in saved));assert(!('name' in saved));
+ vm.runInContext('pendingPackageCheckout=null;pendingPackageCheckout=readPackageCheckoutIntent();',context);assert(context.packageCheckoutSummary(saved).includes('Your selection'));
+let savedContact;const originalRequest=context.memberAuthRequest;context.memberAuthRequest=async(action,data)=>{if(action==='contact_save'){savedContact=data;return {profile:data};}return originalRequest(action,data);};vm.runInContext("pendingPackageCheckout.contact={name:'Synthetic Guest',phone:'+48123456789'}",context);
+context.memberAuth.codeSent=true;
+await context.submitMemberSignIn({preventDefault(){},target:{querySelector:()=>({disabled:false})}});
+assert.equal(destination,'/classes');assert.equal(popup,null);assert.equal(storage.size,1);assert.equal(savedContact.name,'Synthetic Guest');assert.equal(context.memberAuth.portal.profile.phone,'+48123456789');
+// A desktop route transition closes dialogs later, after navigation returns.
+context.closeModal();context.render();context.window.dispatchEvent(new Event('aura:route-ready'));
+assert.deepEqual(popup,['ladies','one','solo',true]);assert.equal(shownStep,'1');assert(context.memberAuth.user);assert(rendered);assert.equal(storage.size,0);
+popup=null;context.packageAccountChoice('partnered','one','solo');context.signInForPackageCheckout();assert.deepEqual(popup,['partnered','one','solo',true]);
+storage.set('aura-package-checkout-intent',JSON.stringify({offer:'ladies',id:'one',party:'couple',authRequested:true,expiresAt:Date.now()+10000}));assert.equal(context.readPackageCheckoutIntent(),null);assert.equal(storage.size,0);
+console.log('PASS: guest and email sign-in preserve package/party; successful verification waits for delayed route rendering before resuming; signed-in customers skip repeated sign-in.');
