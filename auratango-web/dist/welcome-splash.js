@@ -1,5 +1,7 @@
 // Homepage welcome on every opening, using the supplied logo film.
 (() => {
+ const entry=new URL(location.href);
+ if(entry.searchParams.get("intro")==="skip"){entry.searchParams.delete("intro");history.replaceState(history.state,"",entry.pathname+entry.search+entry.hash);return;}
  if(window.parent!==window||location.search.includes('cms=')||!['','#/'].includes(location.hash)||!['/','/index.html'].includes(location.pathname))return;
  let savedMotion='';try{savedMotion=JSON.parse(localStorage.getItem('auratango-display-v1')||'{}').motion;}catch{}
  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches||savedMotion==='reduced'||document.documentElement.dataset.motion==='reduced';
