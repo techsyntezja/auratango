@@ -1,0 +1,6 @@
+-- The public timetable uses the same held and booked place counts as checkout.
+create or replace function public.public_school_schedule() returns jsonb language sql volatile security definer set search_path='' as $$
+ select coalesce(jsonb_agg(jsonb_build_object('id',c.id,'group_name',c.group_name,'class_type',c.class_type,'instructor',c.instructor,'room',c.room,'starts_at',c.starts_at,'ends_at',c.ends_at,
+ 'capacity',case when lower(c.class_type) like '%private%' then c.capacity else school_crm.slot_capacity(case when lower(c.class_type) like '%ladies%' then 'ladies' else 'partnered' end,case when lower(c.room) like '%solec%' then 'solec' else 'goclaw' end,(c.starts_at at time zone 'Europe/Warsaw')::date,(c.starts_at at time zone 'Europe/Warsaw')::time) end,
+ 'booked',case when lower(c.class_type) like '%private%' then (select coalesce(sum(b.seats),0) from school_crm.bookings b where b.class_id=c.id and b.status='Booked') else school_crm.slot_occupancy(case when lower(c.class_type) like '%ladies%' then 'ladies' else 'partnered' end,case when lower(c.room) like '%solec%' then 'solec' else 'goclaw' end,(c.starts_at at time zone 'Europe/Warsaw')::date,(c.starts_at at time zone 'Europe/Warsaw')::time) end) order by c.starts_at),'[]') from school_crm.classes c where c.published and not c.cancelled and c.ends_at>now();
+$$;

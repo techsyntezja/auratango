@@ -85,7 +85,7 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
    }
    if(action==='email_retry'&&req.method==='POST')return send(200,await dispatchConfirmationEmails({rpc:emailRpc,fetcher,env,id:payload.payload?.id,limit:payload.payload?.id?1:2}));
    if(!actions.has(action)||req.method!=='POST')return send(400,{message:'Unknown CRM action'});
-   const result=await upstream((action.startsWith('discount_')?'/rest/v1/rpc/crm_discounts':'/rest/v1/rpc/crm_staff'),token,{method:'POST',body:JSON.stringify({p_action:action,p_data:payload.payload||{}})});
+   const result=await upstream((action.startsWith('capacity_')?'/rest/v1/rpc/crm_capacity':action.startsWith('discount_')?'/rest/v1/rpc/crm_discounts':'/rest/v1/rpc/crm_staff'),token,{method:'POST',body:JSON.stringify({p_action:action,p_data:payload.payload||{}})});
    if(['book','website_confirm'].includes(action)&&result?.id){try{result.notifications=await dispatchConfirmationEmails({rpc:emailRpc,fetcher,env,entities:[result.id,result.booking_id].filter(Boolean)});}catch{result.notifications={pending:true,message:'Confirmation saved. Email is queued; check Email templates for delivery status.'};}}
    return send(200,result);
   }catch(error){const status=error.status===400?400:error.status===401?401:error.status===403?403:500;return send(status,{message:status===500?'Unable to complete this request. Please retry.':error.message});}

@@ -402,3 +402,77 @@ body.public-wine-theme #modal-root .modal .package-popup-options>.package-popup-
  .current-member-account .sidebar .side-bottom button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #b37b8b;border-radius:10px;color:#ffd3c0!important;font-weight:600}
  #modal-root .mobile-account-signout{min-height:44px;margin-top:14px}
 }
+/* Keep class-detail purchase panels readable in the public wine theme. */
+body.public-wine-theme .course-purchase-panel{background:#301c28!important;border-color:#916574!important;color:#fff4ed!important}
+body.public-wine-theme .course-purchase-panel :is(h3,h4,strong){color:#fff4ed!important}
+body.public-wine-theme .course-purchase-panel :is(p,.muted,.small){color:#ead4db!important}
+body.public-wine-theme .course-purchase-panel .course-purchase-price{color:#ffc5ad!important}
+body.public-wine-theme .course-purchase-panel :is(section,.course-purchase-option){border-color:#805565!important}
+body.public-wine-theme .course-purchase-panel .text-link{color:#ffc5ad!important}
+body.public-wine-theme .course-purchase-panel .btn{color:#351521!important;background:linear-gradient(110deg,#fff0e3,#f3c7b8)!important}
+/* Readable class timetable and highlighted offers. */
+body.public-wine-theme .course-details-table{max-width:100%;overflow-x:auto}
+body.public-wine-theme .course-details-columns>div{min-width:0}
+body.public-wine-theme .course-details-table table{width:100%;min-width:0;table-layout:fixed;background:#291621!important;color:#fff4ed!important}
+body.public-wine-theme .course-details-table thead{background:#573042!important}
+body.public-wine-theme .course-details-table th{background:#573042!important;color:#fff4ed!important;font-weight:700}
+body.public-wine-theme .course-details-table td{color:#fff4ed!important;background:#291621!important}
+body.public-wine-theme .course-details-table :is(th,td){border-color:#79505e!important;overflow-wrap:anywhere;white-space:normal;padding:12px 10px}
+body.public-wine-theme .course-details-table td small{color:#dbc0ca!important}
+body.public-wine-theme .course-purchase-panel .course-purchase-option[data-package-highlight]{background:#432333!important;background-image:none!important;border-color:#b17c8d!important}
+body.public-wine-theme .course-purchase-panel .course-purchase-option :is(strong,h4){color:#fff4ed!important}
+body.public-wine-theme .course-purchase-panel .course-purchase-option p{color:#ead4db!important}
+body.public-wine-theme .course-purchase-panel .course-purchase-option .course-purchase-price{color:#ffc5ad!important}
+@media(max-width:500px){body.public-wine-theme .course-details-table :is(th,td){font-size:12px;padding:9px 6px}body.public-wine-theme .course-details-table td small{font-size:11px}}
+/* Class descriptions must remain readable against the wine background. */
+body.public-wine-theme #modal-root .course-details{color:#fff4ed!important}
+body.public-wine-theme #modal-root .course-details :is(p,.course-details-intro,.small,.muted,li,dt,dd){color:#ead4db!important}
+body.public-wine-theme #modal-root .course-details :is(h2,h3,h4,strong){color:#fff4ed!important}
+body.public-wine-theme #modal-root .course-details .course-purchase-price{color:#ffc5ad!important}
+body.public-wine-theme #modal-root .course-details .btn{color:#351521!important}
+body.public-wine-theme #modal-root .course-details .text-link{color:#ffc5ad!important}
+.course-detail-purchase fieldset{border:0;padding:0;margin:0;min-width:0}
+.course-detail-purchase legend{font-size:15px;margin-bottom:12px}
+body.public-wine-theme .course-detail-choice{display:flex;align-items:flex-start;gap:12px;padding:16px;margin:10px 0;border:1px solid #916574;border-radius:14px;background:#291621!important;background-image:none!important;cursor:pointer;position:relative}
+body.public-wine-theme .course-detail-choice:has(input:checked){background:#603044!important;border-color:#f3c6b7;box-shadow:inset 0 0 0 1px #f3c6b7}
+.course-detail-choice input{width:20px;height:20px;min-height:20px;flex:0 0 20px;margin:3px 0 0;accent-color:#f3c6b7}
+.course-detail-choice>span:not(.package-ribbon){display:grid;gap:6px;min-width:0}
+body.public-wine-theme .course-detail-choice small{color:#ead4db!important;font-size:13px;line-height:1.4}
+.course-detail-choice .course-purchase-price{margin:4px 0;font-size:24px}
+.course-detail-choice[data-package-highlight]:not([data-package-highlight=""]){padding-top:46px}
+.course-detail-choice:focus-within{outline:2px solid #f3c6b7;outline-offset:3px}
+.course-detail-purchase>.btn{position:sticky;bottom:0;z-index:3;min-height:48px}
+/* Compact class-details layout without duplicate opening copy. */
+#modal-root .modal:has(.course-details){padding:20px 24px;max-width:1100px}
+#modal-root .modal:has(.course-details) #modal-title{font-size:28px;margin:10px 48px 14px 0;line-height:1.2}
+#modal-root .modal:has(.course-details)>.form-back-link{margin:0 0 8px;min-height:32px}
+#modal-root .course-details-photo{height:150px;margin-bottom:16px;border-radius:14px}
+#modal-root .course-details-photo img{object-position:center 32%}
+#modal-root .course-details-columns{gap:22px;margin-bottom:0}
+#modal-root .course-details section{margin-bottom:16px}
+#modal-root .course-details h3{font-size:19px;margin:0 0 8px}
+#modal-root .course-details p{font-size:15px;line-height:1.5;margin:6px 0 12px}
+#modal-root .course-details-instructor{gap:12px}
+#modal-root .course-details-instructor>img{width:56px;height:66px}
+#modal-root .course-purchase-panel{padding:16px}
+#modal-root .course-purchase-panel>h3{font-size:22px;margin-bottom:12px}
+#modal-root .course-detail-choice{padding:12px;margin:8px 0;gap:10px}
+#modal-root .course-detail-choice[data-package-highlight]:not([data-package-highlight=""]){padding-top:36px}
+#modal-root .course-detail-choice>span:not(.package-ribbon){gap:3px}
+#modal-root .course-detail-choice .course-purchase-price{font-size:22px;margin:2px 0}
+#modal-root .course-detail-choice .package-ribbon{font-size:11px;padding:4px 9px;top:5px}
+@media(max-width:700px){
+ #modal-root .modal:has(.course-details){padding:14px}
+ #modal-root .modal:has(.course-details) #modal-title{font-size:23px;margin-bottom:12px}
+ #modal-root .course-details-photo{height:110px;margin-bottom:12px}
+ #modal-root .course-details-columns{gap:14px}
+ #modal-root .course-details p{font-size:14px;line-height:1.5}
+ #modal-root .course-purchase-panel{padding:12px}
+}
+/* Show the dancers' complete framing inside a wide banner. */
+#modal-root .course-details-photo{width:100%;height:clamp(200px,22vw,280px);background:radial-gradient(ellipse at center,#63404b 0%,#301c28 60%,#21121b 100%);display:flex;align-items:center;justify-content:center}
+#modal-root .course-details-photo img{width:100%;height:100%;object-fit:contain!important;object-position:center!important}
+@media(max-width:700px){#modal-root .course-details-photo{height:190px}}
+body.public-wine-theme .booking-slot-full{opacity:.5;cursor:not-allowed}
+body.public-wine-theme .booking-date-full{opacity:.35!important;text-decoration:line-through}
+body.public-wine-theme .availability-status{color:#ead4db!important;font-size:13px;line-height:1.4;margin:4px 0 8px}
