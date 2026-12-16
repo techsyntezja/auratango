@@ -26,7 +26,7 @@ export function createHandler({env=process.env,fetcher=fetch}={}){return async(r
   await service.rpc('website_attach_stripe_session',{p_id:order.id,p_session:session});
   if(!session.url||new URL(session.url).hostname!=='checkout.stripe.com')throw Error('Invalid checkout destination');
   return send(200,{saved:true,url:session.url,total:order.total});
- }catch(error){if(preparedOrder&&!preparedOrder.session_id)await service.rpc('website_release_stripe_draft',{p_id:preparedOrder.id}).catch(()=>{});return send([400,403,409,429].includes(error.status)?error.status:503,{message:error.message||'Unable to open checkout. Please retry.'});}
+ }catch(error){if(preparedOrder&&!preparedOrder.session_id)await service.rpc('website_release_stripe_draft',{p_id:preparedOrder.id}).catch(()=>{});return send([400,403,409,429].includes(error.status)?error.status:503,{message:error.message||'Unable to open checkout. Please retry.',...(error.code?{code:error.code}:{})});}
 };}
 export default createHandler();
 

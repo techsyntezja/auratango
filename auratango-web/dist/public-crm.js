@@ -43,8 +43,17 @@ window.persistWebsiteCheckout=async function(order,request={}){
  data.schedule_selected=!!(request.plannedDate||request.preferredDate||order.preferredDate||order.date);
  if(typeof saveV==='function')saveV();
  const response=await window.auraProtectedFetch('/api/stripe-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',data})});
- const result=await response.json().catch(()=>({}));if(!response.ok||!result.saved||!result.url)throw Error(result.message||'Unable to open Stripe checkout. Please retry.');
+ const result=await response.json().catch(()=>({}));if(!response.ok||!result.saved||!result.url)throw Error(checkoutCustomerMessage(result));
  const destination=new URL(result.url);if(destination.protocol!=='https:'||destination.hostname!=='checkout.stripe.com')throw Error('Invalid payment destination');
  window.location.assign(result.url);return {...result,redirected:true};
 };
 window.loadPublishedSchoolSchedule=async function(){const config=window.AURA_CONFIG;if(!config?.supabaseUrl||!config.supabaseKey)return [];const response=await fetch(config.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/public_school_schedule',{method:'POST',headers:{apikey:config.supabaseKey,'Content-Type':'application/json'},body:'{}'});if(!response.ok)throw Error('Unable to load published classes');const rows=await response.json();return Array.isArray(rows)?rows:[];};
+
+function checkoutCustomerMessage(result){
+ const messages={
+ CLASS_FULL:['This class is full. Please go back and choose another date or time.','Ta grupa jest pełna. Wróć i wybierz inną datę lub godzinę.','В этой группе нет свободных мест. Вернитесь и выберите другую дату или время.','У цій групі немає вільних місць. Поверніться й оберіть іншу дату або час.'],
+ PRIVATE_SLOT_FULL:['This private lesson time is already booked. Please go back and choose another time.','Ten termin lekcji indywidualnej jest już zajęty. Wróć i wybierz inną godzinę.','Это время частного урока уже занято. Вернитесь и выберите другое время.','Цей час приватного уроку вже зайнятий. Поверніться й оберіть інший час.'],
+ INVALID_CLASS_DATE:['There is no class at this date and time. Please go back and choose an available session.','W tym terminie nie ma zajęć. Wróć i wybierz dostępny termin.','На эту дату и время занятия нет. Вернитесь и выберите доступное занятие.','На цю дату й час заняття немає. Поверніться й оберіть доступне заняття.'],
+ MISSING_CLASS_TIME:['Please choose a class date and time before continuing.','Wybierz datę i godzinę zajęć, aby kontynuować.','Выберите дату и время занятия, чтобы продолжить.','Оберіть дату й час заняття, щоб продовжити.']
+ };const text=messages[result.code];return text&&typeof L==='function'?L(...text):result.message||'Unable to open Stripe checkout. Please retry.';
+}

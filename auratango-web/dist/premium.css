@@ -519,8 +519,8 @@ body.public-wine-theme .availability-status{color:#ead4db!important;font-size:13
  .partner-choice-layout{align-items:stretch!important;row-gap:28px}
  .partner-choice-layout>.detail-body{display:contents}
  .partner-choice-layout>.detail-body>*{grid-column:1;min-width:0}
- .partner-choice-layout>.detail-body>.partner-detail-photo{grid-row:1;margin:0!important;height:100%!important;min-height:440px}
- .partner-choice-layout>.detail-body>.partner-detail-photo img{width:100%;height:100%!important;object-fit:cover}
+ .partner-choice-layout>.detail-body>:is(.partner-detail-photo,.ladies-detail-photo){grid-row:1;margin:0!important;height:100%!important;min-height:440px}
+ .partner-choice-layout>.detail-body>:is(.partner-detail-photo,.ladies-detail-photo) img{width:100%;height:100%!important;object-fit:cover}
  .partner-choice-layout>aside{grid-column:2;grid-row:1;position:static!important;align-self:stretch!important;margin:0!important;top:auto;padding:24px!important}
  .partner-choice-layout>aside h3{margin-top:0}
  .partner-choice-layout .rick-booking-choice{gap:12px}
@@ -531,8 +531,8 @@ body.public-wine-theme .availability-status{color:#ead4db!important;font-size:13
 /* Bound the shared row so the original portrait cannot stretch the booking panel. */
 @media(min-width:901px){
  .partner-choice-layout{grid-template-rows:440px;column-gap:28px;row-gap:24px}
- .partner-choice-layout>.detail-body>.partner-detail-photo{position:relative;height:440px!important;min-height:0!important;overflow:hidden}
- .partner-choice-layout>.detail-body>.partner-detail-photo img{position:absolute;inset:0;display:block;object-fit:cover;object-position:center 42%}
+ .partner-choice-layout>.detail-body>:is(.partner-detail-photo,.ladies-detail-photo){position:relative;height:440px!important;min-height:0!important;overflow:hidden}
+ .partner-choice-layout>.detail-body>:is(.partner-detail-photo,.ladies-detail-photo) img{position:absolute;inset:0;display:block;object-fit:cover;object-position:center 42%}
  .partner-choice-layout>aside{height:440px;min-height:0;box-sizing:border-box;padding:20px!important;display:flex;flex-direction:column;justify-content:flex-start;gap:12px}
  .partner-choice-layout>aside h3{font-size:26px;line-height:1.15;margin:0!important}
  .partner-choice-layout .rick-booking-choice{gap:12px;margin:0}
@@ -546,7 +546,7 @@ body.public-wine-theme .availability-status{color:#ead4db!important;font-size:13
 }
 
 /* Keep the dancers’ faces inside the compact partner-class photograph. */
-.partner-choice-layout .partner-detail-photo img{object-position:center top!important}
+.partner-choice-layout :is(.partner-detail-photo,.ladies-detail-photo) img{object-position:center top!important}
 
 /* Submission failures must remain readable on every public booking surface. */
 body.public-wine-theme :is(#main,#modal-root) .error:not(:empty){color:#65152a!important;background:#fff0e8!important;border:1px solid #e9a5a0!important;border-left:5px solid #a62342!important;border-radius:12px;padding:14px 16px!important;font-size:15px!important;line-height:1.5!important;font-weight:600;opacity:1!important;white-space:normal;overflow-wrap:anywhere}
@@ -560,8 +560,8 @@ body.public-wine-theme :is(#main,#modal-root) .error:focus{outline:2px solid #ff
  #main .partner-choice-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
  #main .partner-choice-layout>.detail-body{display:contents}
  #main .partner-choice-layout>.detail-body>*{grid-column:1;min-width:0}
- #main .partner-choice-layout>.detail-body>.partner-detail-photo{grid-row:1;height:220px!important;min-height:0!important;margin:0!important;overflow:hidden;border-radius:18px}
- #main .partner-choice-layout .partner-detail-photo img{width:100%;height:100%!important;object-fit:cover!important;object-position:center top!important}
+ #main .partner-choice-layout>.detail-body>:is(.partner-detail-photo,.ladies-detail-photo){grid-row:1;height:220px!important;min-height:0!important;margin:0!important;overflow:hidden;border-radius:18px}
+ #main .partner-choice-layout :is(.partner-detail-photo,.ladies-detail-photo) img{width:100%;height:100%!important;object-fit:cover!important;object-position:center top!important}
  #main .partner-choice-layout>aside{grid-column:1;grid-row:2;position:static!important;top:auto;min-height:0;height:auto;margin:0!important;padding:16px!important;border-radius:18px;align-self:start}
  #main .partner-choice-layout>aside h3{font-size:23px;line-height:1.2;margin:0 0 10px!important}
  #main .rick-booking-choice{gap:12px;margin:0}
@@ -574,4 +574,40 @@ body.public-wine-theme :is(#main,#modal-root) .error:focus{outline:2px solid #ff
  #main .partner-choice-layout>aside>.button-row{margin:12px 0 0!important;gap:8px}
  #main .partner-choice-layout>aside>.button-row .text-link{font-size:14px;padding-bottom:6px}
 }
-@media(max-width:360px){#main .partner-choice-layout>.detail-body>.partner-detail-photo{height:190px!important}#main .partner-choice-layout>aside{padding:14px!important}}
+@media(max-width:360px){#main .partner-choice-layout>.detail-body>:is(.partner-detail-photo,.ladies-detail-photo){height:190px!important}#main .partner-choice-layout>aside{padding:14px!important}}
+
+/* Fit Anna’s portrait inside the wide frame so her full face stays visible. */
+#main .partner-choice-layout .ladies-detail-photo{background:#100f10!important}
+#main .partner-choice-layout .ladies-detail-photo img{object-fit:contain!important;object-position:center center!important}
+
+/* Keep the booking review and its action together without oversized summaries. */
+#main .request-review-step{padding:12px 20px 20px;max-width:1120px}
+#main .request-review-step .trial-progress{margin-bottom:10px;padding-bottom:8px}
+#main .request-review-step>.booking-form-photo{margin:6px 0}
+#main .request-review-step .card-pad{padding:18px!important}
+#main .request-review-step h2{font-size:27px;line-height:1.2;margin:0 0 12px!important}
+#main .request-review-step .request-top-back{margin:0 0 10px!important}
+#main .request-review-step .booking-review-hero{padding:10px;gap:12px;margin:0 0 12px}
+#main .request-review-step .booking-review-hero>img{width:54px;height:64px;object-position:center top}
+#main .request-review-step .booking-review-title h3{font-size:21px;margin:0 0 3px;line-height:1.2}
+#main .request-review-step .booking-review-title p{font-size:13px;margin:0;line-height:1.3}
+#main .request-review-step .booking-review-price strong{font-size:25px}
+#main .request-review-step .booking-review-grid{gap:12px;margin:0 0 12px;align-items:start}
+#main .request-review-step .booking-review-section{padding:12px}
+#main .request-review-step .booking-review-section h4{margin:0 0 9px;font-size:14px}
+#main .request-review-step .booking-review-item{gap:8px;margin:0 0 8px}
+#main .request-review-step .booking-review-item:last-child{margin:0}
+#main .request-review-step .booking-review-item span{font-size:11px;margin-bottom:2px}
+#main .request-review-step .booking-review-item strong{font-size:14px;line-height:1.35}
+#main .request-review-step .booking-review-item .text-link{font-size:14px;line-height:1.35;padding-bottom:0}
+#main .request-review-step .notice{margin:0;padding:10px 12px;font-size:13px;line-height:1.4}
+#main .request-review-step .button-row{margin:12px 0 0;gap:10px}
+#main .request-review-step #submit-request{min-height:46px;padding:10px 18px}
+@media(max-width:600px){
+ #main .request-review-step{padding:10px 12px 16px}
+ #main .request-review-step .card-pad{padding:14px!important}
+ #main .request-review-step .booking-review-grid{gap:10px}
+ #main .request-review-step .booking-review-title h3{font-size:19px}
+ #main .request-review-step h2{font-size:24px}
+ #main .request-review-step .button-row{position:sticky;bottom:8px;z-index:4}
+}
