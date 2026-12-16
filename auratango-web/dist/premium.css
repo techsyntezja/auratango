@@ -298,3 +298,102 @@ body.public-wine-theme #modal-root .modal .package-popup-options>.package-popup-
 #modal-root .compact-package-payment .discount-form>label{margin-bottom:6px;font-size:14px}
 #modal-root .compact-package-payment #pay-now{margin-top:12px;min-height:44px;padding:10px 16px}
 @media(max-width:550px){#modal-root .compact-package-payment .package-client-summary dl{grid-template-columns:1fr;gap:3px}#modal-root .compact-package-payment .package-client-summary dd{margin-bottom:6px}}
+/* Phone booking: compact content with reachable actions. */
+@media(max-width:700px){
+ #modal-root .modal:has(:is(.package-popup,.trial-journey,.checkout-account-choice,.compact-package-payment)){padding:12px!important;max-height:calc(100dvh - 16px);scroll-padding-top:64px;scroll-padding-bottom:70px}
+ #modal-root .modal:has(:is(.package-popup,.trial-journey,.checkout-account-choice,.compact-package-payment)) #modal-title{font-size:21px!important;line-height:1.2;margin:6px 44px 10px 0!important}
+ #modal-root .package-modal-heading{position:sticky;top:-12px;z-index:12;background:#28151f;display:flex;flex-wrap:nowrap;gap:8px;margin:0 42px 8px 0;padding:8px 0}
+ #modal-root .modal.package-payment-modal .package-modal-heading #modal-title{font-size:18px!important;margin:0!important}
+ #modal-root .package-modal-heading #modal-title svg,#modal-root .package-modal-heading #modal-title img{display:none}
+ #modal-root .package-modal-heading .btn{padding:9px 12px;font-size:14px;min-height:44px}
+ #modal-root .package-payment-modal>.vat-price-note{font-size:11px;line-height:1.3;margin-bottom:6px}
+ #modal-root .package-flow-progress ol{display:none}
+ #modal-root .package-flow-progress p{font-size:13px;margin:0}
+ #modal-root .package-flow-progress{padding-bottom:6px}
+ #modal-root .checkout-registration .form-grid{grid-template-columns:1fr 1fr;gap:8px}
+ #modal-root .checkout-account-choice>p:not(.checkout-account-summary){display:none}
+ #modal-root .checkout-account-choice>.checkout-account-summary{font-size:13px;padding:8px 10px}
+ #modal-root .checkout-registration{padding:12px}
+ #modal-root .checkout-registration p{margin:4px 0 8px;font-size:13px}
+ #modal-root .checkout-registration .field{margin-bottom:8px}
+ #modal-root .checkout-registration>button[type=submit],#modal-root .package-form-step[data-package-step="2"]>button[type=submit],#modal-root .compact-package-payment #pay-now,#modal-root .trial-journey>button[type=submit],#modal-root #trial-pay{position:sticky;bottom:-12px;z-index:10;margin-bottom:0;box-shadow:0 -8px 12px #28151f99;min-height:44px;white-space:normal}
+ #modal-root .package-contact-compact .discount-input{display:flex!important;flex-direction:row!important;align-items:stretch;gap:8px}
+ #modal-root .package-contact-compact .discount-input input{width:100%;min-width:0;flex:1}
+ #modal-root .package-contact-compact .discount-input .btn{width:auto!important;flex:none}
+ #modal-root .package-contact-compact .popup-checkout-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #modal-root .package-contact-compact .popup-price-breakdown>div{padding:3px 0}
+ #modal-root .package-contact-compact .booking-agreements{grid-template-columns:1fr}
+ #modal-root .trial-studio-choice{gap:4px}
+ #modal-root .package-payment-modal .trial-studio-map{display:none}
+ #modal-root .package-payment-modal .trial-studio-caption{display:none}
+ #modal-root .package-payment-modal .trial-studio-option img{width:56px;height:56px!important}
+ #modal-root .package-payment-modal .trial-studio-option>span{grid-template-columns:56px minmax(0,1fr);gap:3px 8px}
+ #modal-root .package-payment-modal .trial-studio-option{padding:8px;gap:8px}
+ #modal-root .package-payment-modal .package-popup-options>.package-popup-option{padding:22px 10px 10px!important}
+}
+@media(max-width:700px){
+ #modal-root .checkout-registration>.form-back-link{display:none}
+ #modal-root .package-modal-heading{margin-right:0}
+ #modal-root .package-modal-heading #modal-title{flex:1}
+ #modal-root .checkout-account-next{padding:12px;gap:12px;text-align:left}
+ #modal-root .checkout-account-message{align-items:flex-start;gap:10px;text-align:left}
+ #modal-root .checkout-account-message h3{font-size:18px;margin:0 0 6px}
+ #modal-root .checkout-account-message p{font-size:14px;line-height:1.45}
+ #modal-root .checkout-account-notice-icon{width:30px;height:30px;flex-basis:30px}
+ #modal-root .checkout-account-tabs button{font-size:13px;padding:8px 5px;line-height:1.3}
+ #modal-root .checkout-registration-notice{font-size:13px;line-height:1.4;padding:10px;margin-bottom:10px}
+}
+/* Final review is a page as well as a modal. */
+@media(max-width:700px){
+ .compact-package-payment{padding:12px!important;margin:0 auto;max-width:100%;min-width:0}
+ .compact-package-payment>.card{padding:12px!important;min-width:0}
+ .compact-package-payment h1{font-size:24px!important;line-height:1.2;margin:8px 0!important}
+ .compact-package-payment h2{font-size:19px!important;margin:0 0 10px!important}
+ .compact-package-payment .package-client-summary{display:grid;grid-template-columns:1fr;gap:10px;margin:0}
+ .compact-package-payment .package-client-summary>section{padding:10px!important;min-width:0}
+ .compact-package-payment .package-client-summary h3{font-size:16px;margin:0 0 8px}
+ .compact-package-payment .package-client-summary dl{display:grid;grid-template-columns:minmax(72px,.7fr) minmax(0,1.3fr);gap:6px 10px;margin:0;font-size:13px;line-height:1.4}
+ .compact-package-payment .package-client-summary :is(dt,dd){margin:0!important;padding:0!important;min-width:0;overflow-wrap:anywhere}
+ .compact-package-payment .package-final-price-note{font-size:11px;line-height:1.4;margin:8px 0 0}
+ .compact-package-payment .package-checkout-bottom{gap:10px;margin-top:10px;padding-top:10px;grid-template-columns:1fr}
+ .compact-package-payment .package-checkout-bottom .package-price-breakdown{max-width:none;padding:10px 12px;justify-self:stretch}
+ .compact-package-payment .package-price-breakdown>div{padding:3px 0}
+ .compact-package-payment .package-price-breakdown .package-price-total{margin-top:5px;padding-top:6px}
+ .compact-package-payment #pay-now{position:sticky;bottom:8px;z-index:12;min-height:48px;padding:10px 12px;font-size:14px;white-space:normal;margin-top:10px;box-shadow:0 -8px 12px #28151f99}
+}
+@media(max-width:700px){
+ .compact-package-payment>.card{overflow:visible!important}
+ .compact-package-payment .discount-input{display:flex!important;flex-direction:row!important;gap:8px}
+ .compact-package-payment .discount-input input{flex:1;min-width:0;width:100%}
+ .compact-package-payment .discount-input .btn{width:auto!important;flex:none;padding:8px 12px}
+}
+@media(max-width:700px){
+ #modal-root .trial-booking-modal .trial-progress{margin:6px 0 10px;padding:0 0 8px}
+ #modal-root .trial-progress ol{display:none!important}
+ #modal-root .trial-progress-caption{margin:0!important;font-size:13px}
+ #modal-root .trial-journey{gap:10px}
+ #modal-root .trial-journey>p{margin:6px 0;font-size:14px;line-height:1.4}
+ #modal-root .trial-class-option{padding:12px!important;gap:10px}
+ #modal-root .trial-class-option-body{display:grid;grid-template-columns:64px minmax(0,1fr);gap:3px 10px}
+ #modal-root .trial-class-option-body .trial-class-photo{grid-column:1;grid-row:1/7;width:64px!important;height:78px!important;max-height:78px!important;margin:0}
+ #modal-root .trial-class-option-body>:not(img){grid-column:2;margin:0!important;line-height:1.4}
+ #modal-root .trial-class-option strong{font-size:16px}
+ #modal-root .trial-class-option small{font-size:12px}
+ #modal-root .trial-class-option b{font-size:22px;margin:4px 0!important}
+ #modal-root .trial-class-choice{gap:4px}
+ #modal-root .trial-class-video{font-size:13px;margin:0 0 6px}
+ #modal-root .trial-journey .trial-studio-option{padding:10px;gap:10px}
+ #modal-root .trial-journey .trial-studio-option>span{display:grid;grid-template-columns:56px minmax(0,1fr);gap:3px 8px}
+ #modal-root .trial-journey .trial-studio-option img{grid-column:1;grid-row:1/4;width:56px;height:56px;margin:0}
+ #modal-root .trial-journey .trial-studio-option :is(strong,small){grid-column:2;margin:0;font-size:13px;line-height:1.4}
+ #modal-root .trial-journey .trial-studio-option strong{font-size:16px}
+ #modal-root .trial-journey .trial-studio-caption,#modal-root .trial-journey .trial-studio-map{display:none}
+ #modal-root .trial-contact-fields{gap:8px}
+ #modal-root .trial-contact-fields .field{margin:0}
+ #modal-root .trial-contact-fields label{font-size:14px;margin-bottom:4px}
+ #modal-root .trial-contact-fields :is(input,select){min-height:44px;padding-top:9px;padding-bottom:9px;font-size:16px}
+ #modal-root .trial-review-grid{gap:10px}
+ #modal-root .trial-review-contact{font-size:14px;line-height:1.4}
+ #modal-root .trial-review-contact>div{padding:6px 0}
+ #modal-root .error{color:#ffd0c8!important;font-size:14px;line-height:1.4}
+}
