@@ -18,4 +18,5 @@ let f=await fixture();const responses=await Promise.all([f.send(),f.send()]);ass
 for(const mode of ['expire','cancel']){f=await fixture({mode});assert.equal((await f.send()).status,403);assert.equal(f.calls.filter(c=>c.url==='/api/request').length,0);assert.equal(f.focusRestored,1);}
 f=await fixture({enabled:false});assert((await f.send()).ok);assert.equal(f.renders.length,0);
 f=await fixture();assert((await f.send({action:'logout'},'/api/member')).ok);assert.equal(f.renders.length,0);assert.equal(f.calls.length,1);
+f=await fixture();assert((await f.send({action:'capacity_list'},'/api/crm')).ok);assert.equal(f.renders.length,0);assert.equal(f.calls.length,1);
 console.log('PASS: fresh per-submission tokens, serialized challenges, cleanup/focus restore, cancellation and expiration prevent submission, disabled configuration and logout do not challenge.');

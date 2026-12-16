@@ -1,4 +1,4 @@
-import {protectedFetch} from './turnstile-client.js?v=staff-security-2';
+import {protectedFetch} from './turnstile-client.js?v=staff-reads-3';
 import {renderEmailSettings,clearEmailSettings} from './crm-emails.js';
 import {membershipRenewalDefaults} from './crm-memberships.js';
 import {warsawClassDay,scheduleClasses,calendarMonthDays} from './crm-schedule.js';

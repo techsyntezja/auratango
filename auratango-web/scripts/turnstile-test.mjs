@@ -18,6 +18,8 @@ const before=calls;await verify({}, {env:{},token:''});assert.equal(calls,before
 for(const kind of ['trial','contact','checkout'])assert.equal(captchaAction('/api/request',{kind}),'request_'+kind);
 for(const action of ['send_code','verify','profile_save','contact_save'])assert.equal(captchaAction('/api/member',{action}),'member_'+action);
 for(const action of ['session','history','logout'])assert.equal(captchaAction('/api/member',{action}),null);
+for(const action of ['capacity_list','load','discount_list','email_list','email_preview'])assert.equal(captchaAction('/api/crm',{action}),null);
+for(const action of ['capacity_default_save','capacity_override_save','capacity_override_remove'])assert.equal(captchaAction('/api/crm',{action}),'staff_'+action);
 for(const action of ['login','book','email_save','email_retry','studio_upload','note'])assert.equal(captchaAction('/api/crm',{action}),'staff_'+action);
 assert.equal(captchaAction('/api/crm',{action:'studio_request',payload:{method:'GET'}}),null);
 assert.equal(captchaAction('/api/crm',{action:'studio_request',payload:{method:'PATCH'}}),'staff_studio_request');

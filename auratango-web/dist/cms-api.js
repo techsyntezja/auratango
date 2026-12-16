@@ -1,4 +1,4 @@
-import {protectedFetch} from './turnstile-client.js?v=staff-security-2';
+import {protectedFetch} from './turnstile-client.js?v=staff-reads-3';
 export const config = window.AURA_CONFIG;
 export const configured = Boolean(config.supabaseUrl && config.supabaseKey);
 const studioPage=/^\/(backstage|studio|content-studio)(\.html)?\/?$/.test(location.pathname);
