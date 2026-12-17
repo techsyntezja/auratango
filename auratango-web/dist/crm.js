@@ -1,4 +1,4 @@
-import {websiteAnalyticsLinks} from './crm-website-analytics.js?v=1';
+import {websiteAnalyticsLinks} from './crm-website-analytics.js?v=mobile-2';
 import {createPackageManager} from './crm-packages.js?v=catalog-1';
 import {protectedFetch} from './turnstile-client.js?v=package-catalog-1';
 import {renderEmailSettings,clearEmailSettings} from './crm-emails.js';
