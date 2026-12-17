@@ -611,3 +611,38 @@ body.public-wine-theme :is(#main,#modal-root) .error:focus{outline:2px solid #ff
  #main .request-review-step h2{font-size:24px}
  #main .request-review-step .button-row{position:sticky;bottom:8px;z-index:4}
 }
+
+/* Social profiles appear as accessible icon links beneath the footer wordmark. */
+.simple-footer .footer-brand-social{display:grid;gap:10px;justify-self:start;min-width:0}
+.simple-footer .footer-social-links{display:flex;align-items:center;gap:8px}
+.simple-footer .footer-social-links a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #986c7c;border-radius:50%;color:#f4dfda;background:transparent;transition:background .15s,color .15s}
+.simple-footer .footer-social-links svg{display:block;width:21px;height:21px}
+.simple-footer .footer-social-links a:hover{color:#371520;background:#ffd0bd;border-color:#ffd0bd}
+.simple-footer .footer-social-links a:focus-visible{outline:3px solid #ffd0bd;outline-offset:3px}
+@media(pointer:coarse){.simple-footer .footer-social-links a{width:44px;height:44px}}
+
+.simple-footer .footer-brand-social .footer-social-links{margin-left:60px}
+
+.simple-footer .footer-brand-social .logo-text small{display:block!important;font-size:9px!important;line-height:1.4;letter-spacing:1.5px;margin-top:5px;white-space:nowrap;color:#fff4ed!important}
+
+@media(min-width:761px){.simple-footer .simple-footer-row>nav,.simple-footer .simple-footer-row>.footer-top{align-self:start;margin-top:12px}}
+
+.simple-footer .simple-footer-row>nav{flex-wrap:wrap!important;white-space:normal!important;gap:12px 24px!important;max-width:800px}
+.simple-footer .simple-footer-row>nav a{line-height:1.4}
+@media(min-width:761px){.simple-footer .simple-footer-row{grid-template-columns:minmax(230px,1fr) minmax(0,800px) auto}}
+
+/* Compact studio cards keep the address and booking action close together. */
+#main .studio-location-card>img{height:160px!important;object-position:center 35%}
+#main .studio-location-card>.card-pad{padding:20px!important}
+#main .studio-location-card h3{font-size:24px;line-height:1.2;margin:0}
+#main .studio-location-card h3+div{margin-top:8px!important}
+#main .studio-location-card .card-pad>p{margin-top:10px!important;font-size:15px;line-height:1.5}
+#main .studio-location-card .button-row{margin:12px 0 8px!important;gap:12px}
+#main .studio-location-card .btn.full{min-height:46px;padding:10px 18px;margin:0}
+#main .studio-location-card .card-pad>small{margin-top:9px!important;font-size:12px;line-height:1.3}
+@media(max-width:650px){#main .studio-location-card>img{height:130px!important}#main .studio-location-card>.card-pad{padding:16px!important}#main .studio-location-card h3{font-size:22px}#main .studio-location-card .btn.full{min-height:48px}}
+
+/* Place social profiles alongside the footer links and Back to top action. */
+.simple-footer .simple-footer-row>.footer-social-links{margin:0;align-self:start;justify-self:end;gap:8px}
+@media(min-width:761px){.simple-footer .simple-footer-row{grid-template-columns:minmax(215px,1fr) minmax(0,920px) auto auto;gap:20px}.simple-footer .simple-footer-row>.footer-social-links{margin-top:0}}
+@media(max-width:760px){.simple-footer .simple-footer-row>.footer-social-links{margin-left:auto;order:1}.simple-footer .simple-footer-row>.footer-top{order:2}.simple-footer .footer-brand-social{flex:1 1 100%}}
