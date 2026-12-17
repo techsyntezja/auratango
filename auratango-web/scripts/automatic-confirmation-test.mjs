@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {stripeServices} from '../server/stripe-checkout.mjs';
+let paid=false;const calls=[];
+const services=stripeServices({env:{STRIPE_SECRET_KEY:'sk_test_fixture',SUPABASE_URL:'https://fixture.invalid',SUPABASE_SECRET_KEY:'fixture'},fetcher:async(url,options)=>{calls.push({url,data:JSON.parse(options.body)});if(url.endsWith('/website_apply_stripe_session'))return Response.json({matched:true,id:'synthetic',status:paid?'paid':'pending'});if(url.endsWith('/website_auto_confirm_checkout'))return Response.json({booking_status:'confirmed',booking_id:'booking-fixture',confirmed_automatically:true});throw Error('Unexpected request');}});
+await services.sync({id:'cs_test_fixture'});assert(!calls.some(c=>c.url.endsWith('/website_auto_confirm_checkout')));
+paid=true;const result=await services.sync({id:'cs_test_fixture'});assert.equal(result.booking_status,'confirmed');assert.equal(result.status,'paid');assert.equal(result.booking_id,'booking-fixture');assert.deepEqual(calls.at(-1).data,{p_id:'synthetic'});
+const context={};vm.createContext(context);vm.runInContext(fs.readFileSync('dist/class-confirmation.js','utf8'),context);const t=en=>en;
+assert.match(context.classConfirmationMessage(result,t),/class is confirmed/);
+assert.match(context.classConfirmationMessage({status:'paid',booking_status:'manual_review',review_reason:'CLASS_FULL'},t),/not confirmed.*do not pay again/);
+assert.match(context.classConfirmationMessage({status:'paid',review_reason:'PRIVATE_MANUAL'},t),/private lesson needs confirmation/);
+assert.match(context.classConfirmationMessage({status:'paid',review_reason:'MISSING_SESSION'},t),/choose your first class/);
+assert.equal(context.classConfirmationMessage({status:'pending'},t),'');
+console.log('PASS: only verified payments enter automatic confirmation; confirmed/manual/full/private/unscheduled customer messages reflect server state.');

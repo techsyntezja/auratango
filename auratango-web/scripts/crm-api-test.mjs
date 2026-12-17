@@ -14,7 +14,7 @@ admin=true;const signed=await run('login',{payload:{email:'admin@example.invalid
 const before=calls.length;const load=await run('load',{cookie:'aura_crm_session=test-token'});assert.equal(load.status,200);assert(calls.slice(before).some(c=>c.url.endsWith('/auth/v1/user')));assert(calls.slice(before).some(c=>c.url.includes('/cms_admins')));assert(calls.some(c=>c.url.endsWith('/rpc/crm_staff')&&c.options.headers.Authorization==='Bearer test-token'));
 const shared={cookie:'aura_crm_session=test-token'};
 assert.equal((await run('package_list')).status,401);
-for(const action of ['package_list','package_save','package_toggle'])assert.equal((await run(action,{...shared,payload:{id:'custom',revision:1}})).status,200);
+for(const action of ['capacity_list','capacity_default_save','capacity_override_save','capacity_override_remove','package_list','package_save','package_toggle'])assert.equal((await run(action,{...shared,payload:{id:'custom',revision:1}})).status,200);
 assert(calls.some(c=>c.url.endsWith('/rpc/crm_packages')&&JSON.parse(c.options.body).p_action==='package_save'));
 assert.equal((await run('session',shared)).body.admin,true);
 assert.equal((await run('studio_request',{...shared,payload:{path:'/rest/v1/site_drafts?id=eq.main',method:'GET'}})).status,200);

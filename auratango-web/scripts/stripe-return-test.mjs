@@ -1,5 +1,5 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const source=fs.readFileSync('dist/stripe-return.js','utf8');
+const source=fs.readFileSync('dist/class-confirmation.js','utf8')+'\n'+fs.readFileSync('dist/stripe-return.js','utf8');
 for(const language of ['en','pl','ru','uk'])for(const status of ['paid','pending','failed']){
  const elements=new Map();const element=id=>elements.get(id)||elements.set(id,{textContent:'',href:id==='account'?'/member/purchases':id==='start'?'/start':'',hidden:false,addEventListener(){},replaceChildren(){},append(){}}).get(id);
  const ctx={navigator:{language},location:{search:'?session_id=cs_test_fixture123456'},URLSearchParams,setTimeout(){},document:{documentElement:{},getElementById:element,createElement:()=>({textContent:''})},fetch:async()=>({ok:true,json:async()=>({status,sandbox:true,total:260,reference:'synthetic'})})};vm.createContext(ctx);await vm.runInContext(source,ctx);
