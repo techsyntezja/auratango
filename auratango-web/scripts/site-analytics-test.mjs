@@ -27,3 +27,6 @@ const journal=boot({analytics:true,hash:'',pathname:'/journal/article'});assert.
 assert.equal(boot({analytics:true,search:'?cms=1'}).sources.length,0,'Editor previews stay off');
 const clarity=boot({analytics:true});assert.equal(clarity.window.clarity.q[0][1].ad_Storage,'denied');clarity.withdraw();assert.equal(clarity.window.clarity.q.at(-1)[1].analytics_Storage,'denied');
 const html=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');assert(html.indexOf('/site-analytics.js')>html.indexOf('/site-runtime-4.js'),'Consent controls must initialize after legacy cookie functions');
+
+assert.equal(clarity.window['ga-disable-G-TEST123'],true,'Withdrawal disables GA before unloading');
+const gaConsent=clarity.window.dataLayer.filter(x=>x[0]==='consent').at(-1);assert.equal(gaConsent[2].analytics_storage,'denied');assert.equal(gaConsent[2].ad_storage,'denied');

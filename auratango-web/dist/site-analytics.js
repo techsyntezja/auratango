@@ -19,7 +19,7 @@
   if(!available)return;
   // Drop already-loaded trackers on withdrawal or before entering private forms.
   // No reload happens in the disabled prelaunch configuration.
-  if(loaded&&(!consent()||privatePage())){if(!consent()&&valid.clarity&&!config.clarityViaTagManager)window.clarity('consentv2',{analytics_Storage:'denied',ad_Storage:'denied'});location.reload();return;}
+  if(loaded&&(!consent()||privatePage())){if(!consent()){if(valid.ga)window['ga-disable-'+config.googleAnalyticsId]=true;window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});if(valid.clarity&&!config.clarityViaTagManager)window.clarity('consentv2',{analytics_Storage:'denied',ad_Storage:'denied'});}location.reload();return;}
   if(!consent()||privatePage()||loaded)return;
   loaded=true;
   window.dataLayer=window.dataLayer||[];
