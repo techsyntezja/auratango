@@ -3,7 +3,7 @@
  const config=window.AURA_ANALYTICS||{},key='aura-cookie-notice-v1';
  const valid={ga:/^G-[A-Z0-9]+$/.test(config.googleAnalyticsId||''),gtm:/^GTM-[A-Z0-9]+$/.test(config.googleTagManagerId||''),clarity:/^[a-z0-9]{5,30}$/i.test(config.clarityProjectId||'')};
  const available=config.enabled===true&&location.protocol==='https:'&&config.allowedHosts?.includes(location.hostname)&&Object.values(valid).some(Boolean);
- const privatePage=()=>/^\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation|backstage|admin|dashboard|content-studio|api)([/.]|$)/.test(location.pathname)||/^#\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation)(\/|$)/.test(location.hash);
+ const privatePage=()=>/(?:[?&])cms(?:=|&|$)/.test(location.search||'')||/^\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation|backstage|admin|dashboard|content-studio|api)([/.]|$)/.test(location.pathname)||/^#\/(member|studio|login|enrol|book|checkout|payment|receipt|request|invitation|confirmation)(\/|$)/.test(location.hash);
  const consent=()=>{try{const c=JSON.parse(localStorage.getItem(key)||'null');return c?.analytics===true&&c.essential===true&&Number.isFinite(c.savedAt)&&c.savedAt<=Date.now()&&Date.now()-c.savedAt<180*86400000;}catch{return false;}};
  let loaded=false,lastPath='',scheduled=false;
  function script(src){const el=document.createElement('script');el.async=true;el.src=src;document.head.append(el);}
@@ -19,7 +19,7 @@
   if(!available)return;
   // Drop already-loaded trackers on withdrawal or before entering private forms.
   // No reload happens in the disabled prelaunch configuration.
-  if(loaded&&(!consent()||privatePage())){location.reload();return;}
+  if(loaded&&(!consent()||privatePage())){if(!consent()&&valid.clarity&&!config.clarityViaTagManager)window.clarity('consentv2',{analytics_Storage:'denied',ad_Storage:'denied'});location.reload();return;}
   if(!consent()||privatePage()||loaded)return;
   loaded=true;
   window.dataLayer=window.dataLayer||[];

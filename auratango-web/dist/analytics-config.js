@@ -1,10 +1,10 @@
-// Public tracking identifiers only. Keep disabled until the launch checklist is complete.
+// Public tracking identifiers only. Tracking starts after analytics consent.
 window.AURA_ANALYTICS = {
- enabled: false,
- allowedHosts: [], // Add the exact live hostname, e.g. 'auratango.com'. No localhost tracking.
+ enabled: true,
+ allowedHosts: ['auratango.vercel.app'], // Exact production hostname. No localhost tracking.
  googleAnalyticsId: '', // G-...
  googleTagManagerId: '', // GTM-...
- clarityProjectId: '',
+ clarityProjectId: 'zukpcfj9jh',
  googleAnalyticsViaTagManager: false,
  clarityViaTagManager: false
 };
