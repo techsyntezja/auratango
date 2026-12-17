@@ -10,7 +10,7 @@ export function emailDetails(kind,data,language='en'){
  const l=labels[language]||labels.en,keys=['name','email','phone','class','package','sessions','participants','date','time','studio','teacher','base_price','discount','amount','payment','reference','preferences'];
  const d={...data};
  if(d.offer){const names={partnered:['Partnered tango','Tango w parze','Парное танго','Парне танго'],ladies:['Ladies’ Solo','Ladies’ Solo','Женское соло','Жіноче соло'],private:['Private class','Lekcja indywidualna','Индивидуальное занятие','Індивідуальне заняття']};const i=['en','pl','ru','uk'].indexOf(language);d.class=names[d.offer]?.[Math.max(0,i)]||d.class;}
- if(d.months)d.package=({1:'First Embrace',3:'Finding the Flow',6:'Your Tango Voice'})[d.months]||d.package;
+ if(d.months&&!d.package)d.package=({1:'First Embrace',3:'Finding the Flow',6:'Your Tango Voice'})[d.months]||d.package;
  if(d.purchase_kind==='trial'){
   d.package=({en:'Trial class',pl:'Lekcja próbna',ru:'Пробное занятие',uk:'Пробне заняття'})[language]||'Trial class';
   d.sessions=1;

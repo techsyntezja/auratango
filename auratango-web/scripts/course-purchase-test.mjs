@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const source=fs.readFileSync('dist/site-runtime-2.js','utf8');
 const packages={one:{name:'First Embrace',months:1,lessons:4,description:'First'},three:{name:'Finding the Flow',months:3,lessons:12,description:'Flow'},six:{name:'Your Tango Voice',months:6,lessons:24,description:'Voice'}};
 let opened;
-const context={GROUP_PACKAGES:packages,L:en=>en,q:value=>value,courseIntroduction:()=>'',courseBloom:()=>'',vatPriceNote:()=>'',packageHighlight:()=>'',packageRibbon:()=>'',classCountPhrase:n=>n+' classes',formatPriceAmount:String,groupPackagePrice:()=>260,I:()=>'',openTimetableTrial:(...args)=>opened=args};
+const context={GROUP_PACKAGES:packages,L:en=>en,q:value=>value,courseIntroduction:()=>'',courseBloom:()=>'',vatPriceNote:()=>'',packageHighlight:()=>'',packageRibbon:()=>'',packageDurationLabel:p=>(p.validityDays??p.months*28)+" days",classCountPhrase:n=>n+' classes',formatPriceAmount:String,groupPackagePrice:()=>260,I:()=>'',openTimetableTrial:(...args)=>opened=args};
 vm.createContext(context);
 vm.runInContext(source.slice(source.indexOf('function courseCard('),source.indexOf('function updateCourseTotal(')),context);
 vm.runInContext(source.slice(source.indexOf('function chooseSelectedCoursePackage('),source.indexOf('function ladiesPackageCard(')),context);

@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {createHandler} from '../../api/packages.mjs';
+import {emailDetails} from '../dist/email-details.js';
+import {captchaAction} from '../dist/captcha-policy.js';
+import {createPackageManager} from '../dist/crm-packages.js';
+const calls=[];
+const handler=createHandler({env:{SUPABASE_URL:'https://fixture.invalid',SUPABASE_PUBLISHABLE_KEY:'fixture'},fetcher:async(url,options)=>{calls.push({url,body:JSON.parse(options.body)});return Response.json(url.endsWith('catalog')?[{id:'custom'}]:{valid:true,total:399});}});
+async function run(method,body,origin='https://school.invalid'){let output;const res={setHeader(){},statusCode:200,end:value=>output=JSON.parse(value)};await handler({method,headers:{host:'school.invalid',origin},body},res);return {status:res.statusCode,body:output};}
+assert.equal((await run('GET')).body[0].id,'custom');
+assert.equal((await run('POST',{id:'custom',offer:'partnered',party:'solo',code:''})).body.total,399);
+assert.equal(calls.at(-1).body.p_id,'custom');
+assert.equal((await run('POST',{id:'custom',offer:'partnered',party:'solo'},'https://other.invalid')).status,403);
+assert.equal((await run('POST',{id:'../bad',offer:'partnered',party:'solo'})).status,400);
+assert.equal(captchaAction('/api/crm',{action:'package_list'}),null);
+assert.equal(captchaAction('/api/crm',{action:'package_save'}),'staff_package_save');
+const source=fs.readFileSync('dist/site-runtime-2.js','utf8');
+const context={GROUP_PACKAGES:{custom:{months:2,lessons:7,validityDays:45,prices:{solo:399,couple:699,ladies:349}}},L:en=>en};vm.createContext(context);
+for(const [start,end] of [['function groupPackagePrice(','function packageHighlight('],['function packageValidityDates(','function packageClientSummary(']])vm.runInContext(source.slice(source.indexOf(start),source.indexOf(end)),context);
+assert.equal(context.groupPackagePrice('custom','partnered','couple'),699);
+assert.equal(context.groupPackagePrice('custom','ladies','solo'),349);
+assert.equal(context.packageValidityDates('2027-01-01',2,45).last,'2027-02-14');
+const email=emailDetails('payment',{offer:'partnered',purchase_kind:'package',months:2,package:'Custom seven classes',sessions:7,payment_mode:'stripe_sandbox',payment_status:'paid'},'en');
+assert(email.text.includes('Custom seven classes'));
+let dialog,action;
+const target={innerHTML:''};
+const manager=createPackageManager({rpc:async(name,data)=>{action={name,data};return name==='package_list'?[{id:'custom',name:'<Custom>',sessions:7,validity_days:45,price_solo:399,price_couple:699,price_ladies:349,revision:1,enabled:true}]:{};},escape:s=>String(s??'').replaceAll('<','&lt;'),field:(name)=>'<input name="'+name+'">',message(){},modal:(title,html)=>dialog={title,html},active:()=>true});
+await manager.render(target);assert(target.innerHTML.includes('&lt;Custom>'));assert(target.innerHTML.includes('7 classes · 45 days'));
+await manager.click({target:{closest:s=>s==='[data-package-edit]'?{dataset:{packageEdit:'custom'}}:null}},target);
+assert.equal(dialog.title,'Edit package');for(const name of ['sessions','validity_days','price_solo','price_couple','price_ladies'])assert(dialog.html.includes('name="'+name+'"'));
+const toggle={dataset:{packageToggle:'custom'}};
+await manager.click({target:{closest:s=>s==='[data-package-toggle]'?toggle:null}},target);
+assert.equal(target.innerHTML.includes('Published'),true); // refreshed server response is authoritative
+console.log('PASS: catalogue read/quote API, same-origin validation, staff read/write protection, custom audience prices, exact validity and purchased package email name.');

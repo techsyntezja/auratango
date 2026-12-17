@@ -14,6 +14,5 @@ export const editorPages=[
  ['/workshops','Workshops'],
  ['/events','Nights & moments'],
  ['/gift','Gift cards'],
- ['/contact','Contact'],
- ['/start','Find my tango']
+ ['/contact','Contact']
 ];

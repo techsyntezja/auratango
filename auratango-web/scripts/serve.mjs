@@ -2,6 +2,7 @@ import crmHandler from '../../api/crm.mjs';
 import captchaHandler from '../../api/captcha.mjs';
 import memberHandler from '../../api/member.mjs';
 import requestHandler from '../../api/request.mjs';
+import packagesHandler from '../../api/packages.mjs';
 import availabilityHandler from '../../api/availability.mjs';
 import stripeCheckoutHandler from '../../api/stripe-checkout.mjs';
 import http from 'node:http';
@@ -23,6 +24,7 @@ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
 http.createServer(async(req,res)=>{
  const apiPath=new URL(req.url,'http://localhost').pathname;
  if(apiPath==='/api/stripe-checkout'){if(req.method==='POST'&&(!process.env.SUPABASE_SECRET_KEY||!process.env.STRIPE_SECRET_KEY)){res.writeHead(503,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({message:'Local checkout is not configured. Ask the developer to configure the server credentials, or test payments on the deployed sandbox site.'}));return;}return stripeCheckoutHandler(req,res);}
+ if(apiPath==='/api/packages')return packagesHandler(req,res);
  if(apiPath==='/api/availability')return availabilityHandler(req,res);
  if(apiPath==='/api/captcha')return captchaHandler(req,res);
  if(apiPath==='/api/member')return memberHandler(req,res);

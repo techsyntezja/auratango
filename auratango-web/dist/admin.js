@@ -1,4 +1,4 @@
-import {editorPages} from './editor-pages.js?v=current-pages-1';
+import {editorPages} from './editor-pages.js?v=removed-finder-2';
 import {setupStudioPhonePanel} from './admin-studios.js';
 import {editorUrlAllowed} from './editor-urls.js';
 import {setupMusicPanel} from './admin-music.js';
