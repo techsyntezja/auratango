@@ -701,3 +701,10 @@ body.public-wine-theme :is(#main,#modal-root) .error:focus{outline:2px solid #ff
  .editorial-footer .footer-legal-links small{display:flex;align-items:center;margin:0;font-size:13px}
  .editorial-footer .footer-studio-details p,.editorial-footer .footer-studio-details .text-link,.editorial-footer .footer-email{font-size:14px;margin:0}
 }
+
+@media(min-width:541px){.editorial-footer .footer-studio-details{padding-top:9px}}
+
+.editorial-footer .footer-studio-details>div .text-link{min-height:0;margin:0;padding:0;line-height:1.4}
+@media(min-width:541px){.editorial-footer .footer-studio-details{align-content:start;gap:10px}.editorial-footer .footer-studio-details>div{margin:0;line-height:1.4}.editorial-footer .footer-studio-details>div+div{margin-top:-4px}}
+
+.editorial-footer .footer-brand-social{align-self:start;padding-top:9px}
