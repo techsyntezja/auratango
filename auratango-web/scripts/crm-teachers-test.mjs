@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const {PGlite}=await import('@electric-sql/pglite').catch(()=>import('../tmp/package-booking-test/package/dist/index.js'));
+const db=new PGlite();
+await db.exec(`create role anon;create role authenticated;create schema auth;create schema school_crm;create table public.cms_admins(user_id uuid);create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;create table school_crm.classes(instructor text);insert into school_crm.classes values('Rick Daniel'),('Legacy Teacher');`);
+await db.exec(await fs.readFile('supabase/crm-teachers.sql','utf8'));
+const call=async(action,data={})=>(await db.query('select public.crm_teachers($1,$2::jsonb) value',[action,JSON.stringify(data)])).rows[0].value;
+await assert.rejects(call('teacher_list'),/Administrator access required/);
+await db.exec("insert into public.cms_admins values('10000000-0000-4000-8000-000000000001');select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false)");
+assert((await call('teacher_list')).some(t=>t.name==='Legacy Teacher'));
+const saved=await call('teacher_save',{name:'  New   Teacher ',enabled:true});assert((await call('teacher_list')).some(t=>t.name==='New Teacher'));
+await assert.rejects(call('teacher_save',{name:'new teacher'}),/already exists/);
+await call('teacher_save',{id:saved.id,name:'Updated Teacher',enabled:false});assert.equal((await call('teacher_list')).find(t=>t.id===saved.id).enabled,false);
+await assert.rejects(call('teacher_save',{name:''}),/Enter a teacher name/);
+assert.equal((await db.query("select count(*)::int n from school_crm.classes where instructor='Legacy Teacher'")).rows[0].n,1);
+await db.exec("select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',false)");await assert.rejects(call('teacher_save',{name:'Unauthorized'}),/Administrator access required/);
+console.log('PASS: admin-only teacher directory, existing names, create/edit/disable, duplicate and invalid names; class history retained.');await db.close();

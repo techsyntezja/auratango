@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';
+const {PGlite}=await import('@electric-sql/pglite').catch(()=>import('../tmp/package-booking-test/package/dist/index.js'));
+const db=new PGlite();
+await db.exec(`create role anon;create role authenticated;create schema auth;create schema school_crm;create table public.cms_admins(user_id uuid);create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;create table school_crm.test_bookings(teacher text,starts timestamp);create function school_crm.private_time_busy(p_teacher text,p_start timestamp,p_exclude uuid default null) returns boolean language sql as $$select exists(select 1 from school_crm.test_bookings where teacher=p_teacher and starts=p_start)$$;create function public.crm_capacity(text,jsonb default '{}') returns jsonb language sql as $$select '{"defaults":[],"overrides":[]}'::jsonb$$;`);
+await db.exec(await fs.readFile('supabase/private-attendance-limits.sql','utf8'));
+const call=async(action,data={})=>(await db.query('select public.crm_capacity($1,$2::jsonb) v',[action,JSON.stringify(data)])).rows[0].v;
+await assert.rejects(call('capacity_list'),/Administrator access required/);
+await db.exec("insert into public.cms_admins values('10000000-0000-4000-8000-000000000001');select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false)");
+const slot={offer:'private_rick',date:'2027-01-16',time:'15:00',capacity:0};
+const busy=async(teacher,time='15:00')=>(await db.query('select school_crm.private_time_busy($1,$2::timestamp) v',[teacher,'2027-01-16 '+time])).rows[0].v;
+assert.equal((await call('capacity_override_save',slot)).overrides[0].studio,'all');assert.equal(await busy('rick'),true);assert.equal(await busy('rick','15:30'),true);assert.equal(await busy('rick','16:00'),false);assert.equal(await busy('anna'),false);
+await assert.rejects(call('capacity_override_save',{...slot,capacity:2}),/one booking/);
+await call('capacity_override_save',{...slot,capacity:1});assert.equal(await busy('rick'),false);
+await db.exec("insert into school_crm.test_bookings values('rick','2027-01-16 15:00')");await assert.rejects(call('capacity_override_save',slot),/already has a booking/);assert.equal(await busy('rick'),true,'opening must not override an existing booking');
+await call('capacity_override_remove',slot);assert.equal((await call('capacity_list')).overrides.length,0);
+console.log('PASS: private date limits, one-hour overlaps, teacher isolation, admin access and existing booking protection.');await db.close();
