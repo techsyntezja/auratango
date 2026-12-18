@@ -29,3 +29,41 @@
 #music-form{max-width:700px;display:grid;gap:18px}#music-form audio{display:block;width:100%;margin-top:10px}#music-form input[type=checkbox]{width:auto;margin-right:8px}#music-form input[type=range]{width:100%}#music-form .music-actions{display:flex;gap:12px;flex-wrap:wrap}
 
 .studio-details-card{padding:20px 0;border-bottom:1px solid #dfc6bf}.studio-details-card input{width:100%;max-width:420px}.studio-details-card label{display:grid;gap:8px}#studio-details-form>button{margin-top:20px}
+/* Compact embedded website management on phones. */
+@media(max-width:650px){
+ .embedded-studio main{min-width:0;padding:0 2px}
+ .embedded-studio .card{padding:14px;min-width:0;overflow-wrap:anywhere}
+ .embedded-studio h2{font-size:23px;margin:4px 0 12px}
+ .embedded-studio h3{font-size:17px}
+ .embedded-studio p{line-height:1.45}
+ .embedded-studio button{min-height:44px;padding:9px 12px;max-width:100%;white-space:normal}
+ .embedded-studio input,.embedded-studio select,.embedded-studio textarea{min-width:0;max-width:100%;min-height:44px;font-size:16px}
+ .embedded-studio label{margin-bottom:12px}
+ .embedded-studio .toolbar{gap:8px;margin-bottom:12px;padding:8px 0}
+ .embedded-studio .toolbar label{min-width:110px}
+ .embedded-studio .editor-layout{gap:12px;grid-template-columns:minmax(0,1fr)}
+ .embedded-studio .inspector{padding:14px;max-height:none}
+ .embedded-studio .inspector p{margin:8px 0}
+ .embedded-studio #edit-fields>label{margin-bottom:10px;padding-bottom:10px}
+ .embedded-studio #colours{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .embedded-studio .teacher-slot-add{gap:12px!important;margin:12px 0}
+ .embedded-studio .teacher-availability-calendar{padding:10px}
+ .embedded-studio .teacher-calendar-header{margin-bottom:8px}
+ .embedded-studio .teacher-calendar-days{gap:2px}
+ .embedded-studio .teacher-calendar-days button{min-height:40px;padding:2px}
+ .embedded-studio .teacher-rates{grid-template-columns:minmax(0,1fr);gap:8px}
+ .embedded-studio .class-type-choices{gap:8px;margin:12px 0}
+ .embedded-studio .class-type-choices button{padding:10px;gap:4px}
+ .embedded-studio .class-overview-grid{gap:12px;margin:12px 0;min-width:0}
+ .embedded-studio .class-overview-grid section{padding:12px;min-width:0;overflow:auto}
+ .embedded-studio .class-location-tabs{gap:8px}
+ .embedded-studio .class-location-card{padding:12px}
+ .embedded-studio .studio-details-card{padding:12px 0}
+ .embedded-studio #music-form{gap:12px;min-width:0}
+ .embedded-studio #teacher-slots li{flex-wrap:wrap;gap:8px}
+ .embedded-studio #changes button{margin-top:12px}
+ .embedded-studio .community-admin-card{flex-wrap:wrap}
+ .embedded-studio .community-admin-card>div{min-width:150px}
+ .embedded-studio .community-admin-actions{gap:8px}
+}
+@media(max-width:650px){.embedded-studio #workspace>.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.embedded-studio #workspace>.toolbar label{min-width:0}.embedded-studio #workspace>.toolbar button{width:100%;margin:0}.embedded-studio #workspace>.toolbar select{width:100%}}
