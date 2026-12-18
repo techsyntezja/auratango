@@ -46,7 +46,13 @@ let cancel=await call('package_cancel',{booking_id:booked.booking_ids[0]});asser
 await call('package_book',{membership_id:membership,request_id:crypto.randomUUID(),slots:[choices[0]]});assert.equal(await balance(),21);
 // Late cancellation releases the place but keeps the class spent.
 await db.query('update school_crm.classes set starts_at=now()+interval \'23 hours\',ends_at=now()+interval \'24 hours\' where id=(select class_id from school_crm.bookings where id=$1)',[booked.booking_ids[1]]);
-cancel=await call('package_cancel',{booking_id:booked.booking_ids[1]});assert.equal(cancel.refunded,false);assert.equal(await balance(),21);
+const lateOccupancy=async()=>Number((await db.query("select school_crm.slot_occupancy('partnered','solec',(c.starts_at at time zone 'Europe/Warsaw')::date,(c.starts_at at time zone 'Europe/Warsaw')::time) n from school_crm.classes c join school_crm.bookings b on b.class_id=c.id where b.id=$1",[booked.booking_ids[1]])).rows[0].n);
+const lateBalance=await balance(),lateSeats=await lateOccupancy();assert.equal(lateSeats,2,'the couple holds two places before cancellation');
+cancel=await call('package_cancel',{booking_id:booked.booking_ids[1]});assert.equal(cancel.refunded,false);assert.equal(await balance(),lateBalance,'late cancellation must not return a class');
+assert.equal(await lateOccupancy(),lateSeats-2,'late cancellation releases both places in the availability calculation');
+const lateHistory=(await call('history')).bookings.find(b=>b.id===booked.booking_ids[1]);assert.equal(lateHistory.status,'Cancelled');assert.equal(lateHistory.package_refunded,false);
+const lateRetry=await call('package_cancel',{booking_id:booked.booking_ids[1]});assert.equal(lateRetry.already_cancelled,true);assert.equal(lateRetry.refunded,false);assert.equal(await balance(),lateBalance);assert.equal(await lateOccupancy(),0);
+console.log(`PASS: cancellation 23 hours before class releases ${lateSeats} places; balance stays ${lateBalance}; cancellation history and retries preserve no-refund status.`);
 // An unavailable selection rolls back the entire batch, including successful earlier inserts.
 const more=(await call('package_slots',{membership_id:membership})).slots.filter(s=>s.bookable&&s.studio==='goclaw'&&s.time==='16:15').slice(4,6).map(({date,time,studio})=>({date,time,studio}));
 const rescheduleRequest={booking_id:booked.booking_ids[2],request_id:crypto.randomUUID(),slot:more[1]};
