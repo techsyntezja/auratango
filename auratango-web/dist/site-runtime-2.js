@@ -1809,10 +1809,10 @@ async function sendPublishedClassInquiry(event,id){event.preventDefault();const 
 window.addEventListener('load',async()=>{try{publishedSchoolClasses=await window.loadPublishedSchoolSchedule();if(route()==='/timetable')render();}catch(error){console.error(error.message);}});
 
 async function restoreMemberSignIn(){
- try{const result=await memberAuthRequest('session');memberAuth.user=result.user||null;}catch{memberAuth.user=null;}
+ try{const result=await memberAuthRequest('session',{includeHistory:route().startsWith('/member')});memberAuth.user=result.user||null;if(result.portal&&memberAuth.user){memberAuth.portal=result.portal;memberAuth.portalUserId=memberAuth.user.id;}}catch{memberAuth.user=null;}
  memberAuth.ready=true;state.member=!!memberAuth.user;
  if(route().startsWith('/member')||route()==='/login')render();
- if(memberAuth.user)await refreshMemberPortal();
+ if(memberAuth.user&&!memberAuth.portal)await refreshMemberPortal();
  if(memberAuth.user&&pendingPackageCheckout?.authRequested&&route()==='/login')resumePackageCheckoutAfterSignIn();
 }
 restoreMemberSignIn();
