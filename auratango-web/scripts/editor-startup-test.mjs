@@ -1,0 +1,7 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const source=fs.readFileSync('dist/admin.js','utf8');const fn=source.slice(source.indexOf('async function resumeStaffEditor()'),source.indexOf('\nresumeStaffEditor();'));
+function fixture(error){const elements={'#auth h2':{textContent:''},'#editor-retry':{hidden:true}};const calls=[];const ctx={authenticated:false,embeddedStudio:true,staffSession:async action=>{calls.push(action);if(error)throw error;return{admin:true,draft:{edits:{test:1}},published:{}}},$:s=>elements[s],openWorkspace(){ctx.open=true},status(text){ctx.note=text},notifyWorkspace(type){ctx.notification=type}};vm.createContext(ctx);vm.runInContext(fn+'\nglobalThis.start=resumeStaffEditor;',ctx);return{ctx,elements,calls};}
+const ok=fixture();await ok.ctx.start();assert(ok.ctx.open);assert.deepEqual(ok.calls,['editor_bootstrap']);
+const timeout=fixture(Object.assign(Error('Timed out'),{name:'TimeoutError'}));await timeout.ctx.start();assert.match(timeout.ctx.note,/too long/);assert.equal(timeout.elements['#editor-retry'].hidden,false);assert.equal(timeout.ctx.authenticated,false);
+const expired=fixture(Object.assign(Error('Expired'),{status:401}));await expired.ctx.start();assert.equal(expired.ctx.notification,'aura-admin-expired');assert.equal(expired.ctx.authenticated,false);
+console.log('PASS: single editor startup request, successful opening, timeout retry and expired-session handling.');

@@ -13,6 +13,8 @@ admin=false;assert.equal((await run('load',{cookie:'aura_crm_session=test-token'
 admin=true;const signed=await run('login',{payload:{email:'admin@example.invalid',password:'not-real'}});assert.equal(signed.status,200);assert.equal(signed.body.admin,true);assert(!JSON.stringify(signed.body).includes('test-token'));assert(signed.headers['Set-Cookie'].every(c=>c.includes('HttpOnly')&&c.includes('SameSite=Strict')&&c.includes('Secure')));
 const before=calls.length;const load=await run('load',{cookie:'aura_crm_session=test-token'});assert.equal(load.status,200);assert(calls.slice(before).some(c=>c.url.endsWith('/auth/v1/user')));assert(calls.slice(before).some(c=>c.url.includes('/cms_admins')));assert(calls.some(c=>c.url.endsWith('/rpc/crm_staff')&&c.options.headers.Authorization==='Bearer test-token'));
 const shared={cookie:'aura_crm_session=test-token'};
+assert.equal((await run('editor_bootstrap')).status,401);
+const editorStart=calls.length;const editor=await run('editor_bootstrap',shared);assert.equal(editor.status,200);assert.equal(editor.body.admin,true);assert(editor.body.draft);assert(editor.body.published);const editorCalls=calls.slice(editorStart);assert.equal(editorCalls.filter(c=>c.url.endsWith('/auth/v1/user')).length,1);assert(editorCalls.some(c=>c.url.includes('/site_drafts')));assert(editorCalls.some(c=>c.url.includes('/site_content')));
 assert.equal((await run('teacher_list')).status,401);
 assert.equal((await run('package_list')).status,401);
 for(const action of ['teacher_list','teacher_save','capacity_list','capacity_default_save','capacity_override_save','capacity_override_remove','package_list','package_save','package_toggle'])assert.equal((await run(action,{...shared,payload:{id:'custom',revision:1}})).status,200);

@@ -4,7 +4,7 @@ import {setupStudioPhonePanel} from './admin-studios.js';
 import {editorUrlAllowed} from './editor-urls.js';
 import {setupMusicPanel} from './admin-music.js';
 import {classStudios,classesAtStudio,classStudio as classStudioForOverview} from './class-studios.js';
-import {configured,staffSession,logout,load,save,upload} from './cms-api.js';
+import {configured,staffSession,logout,load,save,upload} from './cms-api.js?v=editor-startup-2';
 import {finderVideoUrl,youtubeVideoId} from './finder-videos.js';
 import {openTeacherPanel,hasUnsavedTeacherSettings} from './teacher-panel.js';
 const $=s=>document.querySelector(s), frame=$('#preview-frame');
@@ -135,7 +135,7 @@ function showClassSettings(type){
  renderClassLocationSchedule();
 }
 
-async function resumeStaffEditor(){try{const access=await staffSession();if(access.admin){const row=await load(false);draft=row.draft||{edits:{},theme:{}};published=row.published||{};}workspaceAccess={...access,preview:false};authenticated=true;openWorkspace();status(workspaceAccess.admin?'Signed in. Your draft is ready.':'Signed in to teacher settings.');}catch(error){if(!authenticated&&(error.status===401||error.status===403)){if(embeddedStudio)notifyWorkspace('aura-admin-expired');else location.replace('/backstage#website-editor');}else status(error.message);}}
+async function resumeStaffEditor(){try{const access=await staffSession('editor_bootstrap');if(access.admin){draft=access.draft||{edits:{},theme:{}};published=access.published||{};}workspaceAccess={...access,preview:false};authenticated=true;openWorkspace();status(workspaceAccess.admin?'Signed in. Your draft is ready.':'Signed in to teacher settings.');}catch(error){if(!authenticated&&(error.status===401||error.status===403)){if(embeddedStudio)notifyWorkspace('aura-admin-expired');else location.replace('/backstage#website-editor');}else{const note=error.name==='TimeoutError'||error.name==='AbortError'?'The editor took too long to respond. Please retry.':error.message;status(note);if(!authenticated){$('#auth h2').textContent='Unable to open the editor';$('#editor-retry').hidden=false;}}}}
 resumeStaffEditor();
 
 async function loadClassLocationSchedule(){const request=++classSettingsRequest;classSettingsLoading=true;classSettingsError='';renderClassLocationSchedule();try{const result=await staffSession('load');if(request!==classSettingsRequest)return;classSettingsRows=result.classes||[];}catch(error){if(request!==classSettingsRequest)return;classSettingsError=error.message;}finally{if(request===classSettingsRequest){classSettingsLoading=false;renderClassLocationSchedule();}}}

@@ -52,6 +52,13 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
    if(formFallback&&action==='login'){res.statusCode=303;res.setHeader('Location','/backstage');return res.end();}
    if(page){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(await readPage());}
    if(action==='login'||action==='session')return send(200,access);
+   if(action==='editor_bootstrap'&&req.method==='POST'){
+    const [published,drafts]=await Promise.all([
+     upstream('/rest/v1/site_content?id=eq.main&select=published',token),
+     upstream('/rest/v1/site_drafts?id=eq.main&select=draft,updated_at',token)
+    ]);
+    return send(200,{...access,published:published[0]?.published||{},draft:drafts[0]?.draft||{edits:{},theme:{}}});
+   }
    if(action==='studio_request'&&req.method==='POST'){
     const input=payload.payload||{},path=input.path,method=input.method||'GET';
     if(typeof path!=='string'||!path.startsWith('/rest/v1/')||path.includes('\\')||path.includes('#'))return send(400,{message:'Invalid editor request'});
