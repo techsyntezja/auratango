@@ -22,3 +22,8 @@ Local verification:
 - Install the test-only PostgreSQL engine with `npm install --no-save @electric-sql/pglite`, then run `node scripts/member-booking-sql-test.mjs`. No live database is used.
 
 SQL tests exercise the real migration, capacity guards, email-outbox trigger and automatic paid-checkout function in an isolated PostgreSQL engine. Browser verification covered a two-date booking, an early cancellation refund, all 22 remaining classes in one batch, exhausted balance, and the picker at 320px and 390px widths. No live payment or real email delivery was performed for these changes.
+
+## Booking calendar
+The account booking picker uses an availability calendar with studio/time filters, month navigation and highlighted bookable days. The same calendar supports Change date for existing package bookings. Apply `supabase/member-booking-calendar.sql` after the package-booking migration, before deploying the new API/assets. Rescheduling requires at least 24 hours before the original class and keeps the same package validity. Cancellation and rebooking run in one transaction; failure preserves the original booking and balance. Operation IDs prevent retries from moving or charging a class twice. Reschedule confirmations use the existing email queue.
+
+Additional checks: `node scripts/member-booking-calendar-test.mjs`. The PostgreSQL and API booking tests also cover rescheduling, failed moves, foreign-booking rejection and moving a class when the unbooked balance is zero.
