@@ -1,4 +1,4 @@
-import {applyWebsiteCommunity} from './website-community.js?v=1';
+import {applyWebsiteCommunity} from './website-community.js?v=gallery-2';
 import {applyStudioPhones} from './studio-phones.js';
 import {configured,load,loadPrivateLessons,request} from './cms-api.js';
 import {finderVideoUrl} from './finder-videos.js';

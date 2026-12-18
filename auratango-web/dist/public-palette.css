@@ -343,3 +343,12 @@ body.public-wine-theme .cookie-preferences-modal a{color:#ffc1ae!important}
 .checkout-disclosure-details[open] summary{margin-bottom:12px}
 .checkout-disclosure-details a{display:inline-block;margin-top:14px;padding:5px 0;color:#ffc4af!important;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){.checkout-enquiry-disclosure{padding:20px;margin-top:20px;border-radius:16px}.checkout-disclosure-columns{grid-template-columns:minmax(0,1fr);gap:18px}.checkout-enquiry-disclosure h3{margin-bottom:18px}}
+/* Timetable rows use the same readable wine surfaces as the public site. */
+body.public-wine-theme .schedule-day{background:#321b28!important;color:#fff4ed;border-color:#926575}
+body.public-wine-theme .schedule-day .schedule-date{background:#482635!important;color:#fff4ed!important;border-color:#926575}
+body.public-wine-theme .schedule-day .new-schedule-row{background:transparent!important;border-color:#926575}
+body.public-wine-theme .schedule-day .timetable-class h4,
+body.public-wine-theme .schedule-day .timetable-class h4 a{color:#fff4ed!important}
+body.public-wine-theme .schedule-day .time{color:#ffd1bd!important}
+body.public-wine-theme .schedule-day .time small,
+body.public-wine-theme .schedule-day .timetable-class .muted{color:#ead4dc!important;opacity:1}

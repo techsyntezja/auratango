@@ -8,9 +8,10 @@ export function applyWebsiteCommunity(value,language='en'){
  const main=document.querySelector('#app main');if(!main)return;
  const path=location.hash.startsWith('#/')?location.hash.slice(1):location.pathname;
  const existing=main.querySelector('[data-website-community]');
- if(path!=='/'){existing?.remove();return;}
+ if(path!=='/'&&path!=='/gallery'){existing?.remove();return;}
  const data=communityItems(value),visible=p=>p.enabled&&(p.language==='all'||p.language===language);
- const photos=data.photos.filter(p=>visible(p)&&p.src&&p.alt.trim()),feedback=data.feedback.filter(p=>visible(p)&&p.name.trim()&&p.quote.trim());
+ const photos=data.photos.filter(p=>visible(p)&&p.src&&p.alt.trim()),feedback=path==='/gallery'?[]:data.feedback.filter(p=>visible(p)&&p.name.trim()&&p.quote.trim());
+ const empty=main.querySelector('[data-gallery-empty]');if(empty)empty.hidden=photos.length>0;
  const key=JSON.stringify([language,photos,feedback]);if(existing?.dataset.contentKey===key)return;
  existing?.remove();if(!photos.length&&!feedback.length)return;
  const root=document.createElement('div');root.dataset.websiteCommunity='';root.dataset.contentKey=key;

@@ -1,5 +1,5 @@
 import {setupCommunityPanel} from './admin-community.js?v=1';
-import {editorPages} from './editor-pages.js?v=removed-finder-2';
+import {editorPages} from './editor-pages.js?v=gallery-3';
 import {setupStudioPhonePanel} from './admin-studios.js';
 import {editorUrlAllowed} from './editor-urls.js';
 import {setupMusicPanel} from './admin-music.js';

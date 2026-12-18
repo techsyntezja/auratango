@@ -10,9 +10,7 @@ export const editorPages=[
  ['/class/ladies','Ladies’ Solo'],
  ['/class/private','Private classes · Rick / Anna'],
  ['/packages/ladies','Ladies’ Solo packages'],
- ['/timetable','Timetable'],
- ['/workshops','Workshops'],
- ['/events','Nights & moments'],
+ ['/gallery','Gallery'],
  ['/gift','Gift cards'],
  ['/contact','Contact']
 ];
