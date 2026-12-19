@@ -4,7 +4,7 @@ import {setupStudioPhonePanel} from './admin-studios.js';
 import {editorUrlAllowed} from './editor-urls.js';
 import {setupMusicPanel} from './admin-music.js';
 import {classStudios,classesAtStudio,classStudio as classStudioForOverview} from './class-studios.js';
-import {configured,staffSession,logout,load,save,upload} from './cms-api.js?v=editor-startup-2';
+import {configured,staffSession,logout,load,save,upload} from './cms-api.js?v=staff-session-3';
 import {finderVideoUrl,youtubeVideoId} from './finder-videos.js';
 import {openTeacherPanel,hasUnsavedTeacherSettings} from './teacher-panel.js';
 const $=s=>document.querySelector(s), frame=$('#preview-frame');

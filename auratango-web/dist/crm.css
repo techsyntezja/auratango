@@ -89,3 +89,35 @@ aside{overflow-y:auto}#staff-nav{gap:3px}#staff-nav a{padding-top:9px;padding-bo
  .capacity-calendar-form>button[type=submit]{order:-1;position:sticky;top:8px;z-index:4;align-self:stretch;width:100%;margin:0;box-shadow:0 0 0 6px var(--white)}
  .capacity-defaults .card{padding:12px}
 }
+body[data-crm-page=capacity] main>header{margin-bottom:8px}
+body[data-crm-page=capacity] #status{margin:6px 0 12px}
+body[data-crm-page=capacity] #workspace>h2{font-size:25px;margin:14px 0 10px}
+body[data-crm-page=capacity] #workspace>.notice{font-size:13px;line-height:1.45;margin:0 0 12px;padding:10px 12px}
+.capacity-defaults .card{padding:14px}
+.capacity-defaults h3{margin:0 0 8px;font-size:16px}
+.capacity-defaults label{margin-bottom:8px}
+@media(min-width:1100px){
+ .capacity-defaults form{display:grid;grid-template-columns:minmax(100px,1fr) minmax(90px,130px) auto;align-items:center;gap:12px}
+ .capacity-defaults h3,.capacity-defaults label,.capacity-defaults button{margin:0}
+}
+@media(min-width:801px){
+ .capacity-calendar-form{grid-template-columns:280px minmax(0,1fr);gap:8px 18px;padding:16px}
+ .capacity-calendar-form>.capacity-calendar{grid-row:1/span 2;padding:12px}
+ .capacity-calendar-form>.two{gap:10px 14px;align-items:start}
+ .capacity-calendar-form>.two label{margin-bottom:0;gap:5px}
+ .capacity-calendar-form>.two .count{margin:12px 0 0;font-size:12px;line-height:1.4}
+ .capacity-calendar-form>button[type=submit]{grid-column:2;grid-row:2;margin:0;align-self:start;min-height:44px}
+ .capacity-calendar .schedule-calendar-header{margin-bottom:8px}
+ .capacity-calendar .schedule-calendar-header button{width:32px;min-height:32px}
+ .capacity-calendar .schedule-calendar-weekdays{margin-bottom:4px}
+ .capacity-calendar .schedule-calendar-days{gap:2px}
+ .capacity-calendar .schedule-calendar-days button{min-height:30px;padding:2px 0}
+ .capacity-calendar .count{font-size:11px;line-height:1.4;margin-top:8px}
+}
+.capacity-overrides{margin-top:12px}.capacity-overrides summary{cursor:pointer;font-weight:600;padding:8px 0}.capacity-overrides[open] summary{margin-bottom:8px}
+@media(min-width:801px){
+ body[data-crm-page=capacity] main{padding:24px}
+ body[data-crm-page=capacity] main>header h1{font-size:34px;margin:4px 0}
+ body[data-crm-page=capacity] #workspace>h2{font-size:23px;margin:10px 0 8px}
+}
+.student-class-group{margin:20px 0}.student-class-group>h2{display:flex;align-items:center;gap:10px;font-size:25px;margin:0 0 12px}.student-class-group>h2 .pill{font:500 13px/1.4 Arial,sans-serif;flex:none}@media(max-width:650px){.student-class-group{margin:16px 0}.student-class-group>h2{font-size:22px;margin-bottom:8px;overflow-wrap:anywhere}}

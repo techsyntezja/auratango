@@ -14,7 +14,7 @@ assert.equal(calls.at(-1).body.p_id,'custom');
 assert.equal((await run('POST',{id:'custom',offer:'partnered',party:'solo'},'https://other.invalid')).status,403);
 assert.equal((await run('POST',{id:'../bad',offer:'partnered',party:'solo'})).status,400);
 assert.equal(captchaAction('/api/crm',{action:'package_list'}),null);
-assert.equal(captchaAction('/api/crm',{action:'package_save'}),'staff_package_save');
+assert.equal(captchaAction('/api/crm',{action:'package_save'}),null);
 const source=fs.readFileSync('dist/site-runtime-2.js','utf8');
 const context={GROUP_PACKAGES:{custom:{months:2,lessons:7,validityDays:45,prices:{solo:399,couple:699,ladies:349}}},L:en=>en};vm.createContext(context);
 for(const [start,end] of [['function groupPackagePrice(','function packageHighlight('],['function packageValidityDates(','function packageClientSummary(']])vm.runInContext(source.slice(source.indexOf(start),source.indexOf(end)),context);

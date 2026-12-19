@@ -19,4 +19,5 @@ for(const mode of ['expire','cancel']){f=await fixture({mode});assert.equal((awa
 f=await fixture({enabled:false});assert((await f.send()).ok);assert.equal(f.renders.length,0);
 f=await fixture();assert((await f.send({action:'logout'},'/api/member')).ok);assert.equal(f.renders.length,0);assert.equal(f.calls.length,1);
 f=await fixture();assert((await f.send({action:'capacity_list'},'/api/crm')).ok);assert.equal(f.renders.length,0);assert.equal(f.calls.length,1);
+f=await fixture();assert((await f.send({action:'login'},'/api/crm')).ok);for(const action of ['teacher_save','class_save','package_save','capacity_override_save','studio_request'])assert((await f.send({action,payload:{method:'PATCH'}},'/api/crm')).ok);assert.equal(f.renders.length,1,'staff edits must not reopen CAPTCHA after sign-in');
 console.log('PASS: fresh per-submission tokens, serialized challenges, cleanup/focus restore, cancellation and expiration prevent submission, disabled configuration and logout do not challenge.');

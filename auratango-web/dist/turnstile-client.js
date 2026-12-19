@@ -1,4 +1,4 @@
-import {captchaAction} from './captcha-policy.js?v=package-catalog-1';
+import {captchaAction} from './captcha-policy.js?v=staff-login-2';
 let configuration,loading,queue=Promise.resolve();
 const nativeFetch=window.fetch.bind(window);
 function load(){
