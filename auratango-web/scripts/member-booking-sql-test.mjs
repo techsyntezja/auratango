@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 const {PGlite}=await import('@electric-sql/pglite').catch(()=>import('../tmp/package-booking-test/package/dist/index.js'));
 // PGlite is test-only; install with npm install --no-save @electric-sql/pglite.
 const db=new PGlite();
-await db.exec(`create role anon;create role authenticated;create schema auth;
+await db.exec(`create role service_role;create role anon;create role authenticated;create schema auth;
 create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
 create function auth.uid() returns uuid language sql as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
 create table public.cms_admins(user_id uuid);
@@ -79,10 +79,29 @@ await db.exec("update school_crm.memberships set starts_on=current_date-100,expi
 // Exercise the real paid-checkout confirmation function with the reservation trigger.
 await db.exec("alter table school_crm.website_checkouts drop constraint website_checkouts_payment_mode_check;alter table school_crm.website_checkouts add package_snapshot jsonb,add stripe_paid_at timestamptz,add confirmed_automatically boolean default false,add confirmation_review_reason text,add auto_confirmation_attempted_at timestamptz;");
 const automatic=await fs.readFile('supabase/automatic-class-confirmation.sql','utf8');await db.exec(automatic.slice(automatic.indexOf('create function public.website_auto_confirm_checkout'),automatic.indexOf('revoke all on function public.website_auto_confirm_checkout')));
+await db.exec(await fs.readFile('supabase/automatic-package-series.sql','utf8'));
 const autoLead=crypto.randomUUID(),autoCheckout=crypto.randomUUID();const autoDay=choices[2].date;
 await db.query("insert into school_crm.leads(id,name,email) values($1,'First class','first-class@example.invalid')",[autoLead]);
 await db.query("insert into school_crm.website_checkouts(id,lead_id,reference,email,name,offer,purchase_kind,party,months,sessions,starts_on,preferred_time,studio,base_price,total,status,payment_mode,payment_status,stripe_session_id,package_snapshot) values($1,$2,'AUTO-TEST','first-class@example.invalid','First class','partnered','package','couple',1,4,$3,'17:30','goclaw',440,440,'Pending review','stripe_sandbox','paid','cs_test_fixture','{\"name\":\"First Embrace\",\"validity_days\":28}')",[autoCheckout,autoLead,autoDay]);
+await db.query("insert into school_crm.attendance_overrides values('partnered','goclaw',$1::date+7,'17:30',1)",[autoDay]);
 const auto=(await db.query('select public.website_auto_confirm_checkout($1) result',[autoCheckout])).rows[0].result;assert.equal(auto.booking_status,'confirmed',JSON.stringify(auto));
-const first=(await db.query('select m.remaining_sessions,b.package_reserved,b.seats from school_crm.website_checkouts w join school_crm.memberships m on m.id=w.membership_id join school_crm.bookings b on b.id=w.booking_id where w.id=$1',[autoCheckout])).rows[0];assert.equal(first.remaining_sessions,3);assert.equal(first.package_reserved,true);assert.equal(first.seats,2);
+const first=(await db.query('select m.remaining_sessions,b.package_reserved,b.seats from school_crm.website_checkouts w join school_crm.memberships m on m.id=w.membership_id join school_crm.bookings b on b.id=w.booking_id where w.id=$1',[autoCheckout])).rows[0];assert.equal(first.remaining_sessions,0);assert.equal(first.package_reserved,true);assert.equal(first.seats,2);
+const series=(await db.query('select automatic_booking_series from school_crm.website_checkouts where id=$1',[autoCheckout])).rows[0].automatic_booking_series;
+assert.equal(series.slots.length,4);assert.equal(series.skipped_dates.length,1);assert.equal(series.booking_ids.length,4);
+const repeat=(await db.query('select public.website_auto_confirm_checkout($1) result',[autoCheckout])).rows[0].result;assert.deepEqual(repeat.booking_ids,series.booking_ids);
+const reserved=(await db.query('select count(*)::int n,sum(seats)::int seats from school_crm.bookings where id=any($1::uuid[])',[series.booking_ids])).rows[0];assert.equal(reserved.n,4);assert.equal(reserved.seats,8);
+assert.equal((await db.query('select expires_on::text from school_crm.memberships where id=(select membership_id from school_crm.website_checkouts where id=$1)',[autoCheckout])).rows[0].expires_on,(await db.query('select ($1::date+34)::text expiry',[autoDay])).rows[0].expiry);
+// A fully occupied starting Saturday shifts the entire series without double-extending validity.
+async function seriesFixture(label){const lead=crypto.randomUUID(),checkout=crypto.randomUUID();await db.query("insert into school_crm.leads(id,name,email) values($1,$2,$3)",[lead,label,label+'@example.invalid']);await db.query("insert into school_crm.website_checkouts(id,lead_id,reference,email,name,offer,purchase_kind,party,months,sessions,starts_on,preferred_time,studio,base_price,total,status,payment_mode,payment_status,stripe_session_id,package_snapshot) values($1,$2,$3,$4,$3,'partnered','package','couple',1,4,$5,'17:30','goclaw',440,440,'Pending review','stripe_sandbox','paid',$6,'{\"validity_days\":28}')",[checkout,lead,label,label+'@example.invalid',autoDay,'cs_'+label]);return {lead,checkout};}
+await db.exec('begin');
+const shifted=await seriesFixture('shifted');
+await db.query("insert into school_crm.attendance_overrides values('partnered','goclaw',$1,'17:30',0)",[autoDay]);const shiftedResult=(await db.query('select public.website_auto_confirm_checkout($1) result',[shifted.checkout])).rows[0].result;assert.equal(shiftedResult.booking_status,'confirmed',JSON.stringify(shiftedResult));assert.equal(shiftedResult.series.skipped_dates.length,2);assert.notEqual(shiftedResult.series.slots[0].date,autoDay);
+assert.equal((await db.query('select expires_on::text from school_crm.memberships where id=(select membership_id from school_crm.website_checkouts where id=$1)',[shifted.checkout])).rows[0].expires_on,(await db.query('select ($1::date+41)::text expiry',[autoDay])).rows[0].expiry);
+await db.exec('rollback');
+// A failure after creating the first booking rolls back the complete series and pass.
+const failed=await seriesFixture('rollback');
+await db.exec(`create function school_crm.test_series_failure() returns trigger language plpgsql as $$begin if new.lead_id='${failed.lead}' and exists(select 1 from school_crm.bookings where lead_id=new.lead_id) then raise exception 'TEST_SERIES_FAILURE';end if;return new;end$$;create trigger zz_series_failure before insert on school_crm.bookings for each row execute function school_crm.test_series_failure();`);
+const failure=(await db.query('select public.website_auto_confirm_checkout($1) result',[failed.checkout])).rows[0].result;assert.equal(failure.booking_status,'manual_review');assert.equal((await db.query('select count(*)::int n from school_crm.bookings where lead_id=$1',[failed.lead])).rows[0].n,0);assert.equal((await db.query('select membership_id from school_crm.website_checkouts where id=$1',[failed.checkout])).rows[0].membership_id,null);
+await db.exec('drop trigger zz_series_failure on school_crm.bookings;drop function school_crm.test_series_failure()');
 console.log('PASS: PostgreSQL package bulk/individual bookings, ownership, atomic rescheduling, 24-hour deadline, idempotency, couple seats, attendance, balance/refund policy, email queue and atomic failure.');await db.close();
 // Boundary and full-date checks use PostgreSQL's transaction timestamp.
