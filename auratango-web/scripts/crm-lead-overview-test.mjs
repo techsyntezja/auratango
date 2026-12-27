@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {leadOverview} from '../dist/crm-lead-overview.js';
+const lead={id:'lead',student_id:'student',name:'Customer',email:'one@example.invalid',created_at:'2027-01-10T10:00:00Z'};
+const data={students:[{id:'student',email:lead.email}],website_checkouts:[{lead_id:'lead',student_id:'student',membership_id:'pass',offer:'ladies',purchase_kind:'package',status:'Confirmed by staff',created_at:'2027-01-10T10:01:00Z'}],bookings:[],classes:[],memberships:[{id:'pass',student_id:'student',plan:'Four classes',starts_on:'2027-01-10',expires_on:'2027-01-27',remaining_sessions:0}]};
+const get=(day='2027-01-20')=>leadOverview(data,[lead],day)[0];
+assert.deepEqual(get().classes,['Ladies’ Solo']);assert.deepEqual(get().kinds,['package']);assert.equal(get().stage,'new');assert.equal(get().urgent,true,'seven-day inclusive warning applies even when every credit is reserved');
+assert.equal(get('2027-01-19').urgent,false);assert.equal(get('2027-01-27').urgent,true);assert.equal(get('2027-01-28').expired,true);
+data.memberships.push({id:'renewal',student_id:'student',plan:'Four classes',starts_on:'2027-01-28',expires_on:'2027-02-24'});
+data.website_checkouts.push({lead_id:'renewal-lead',student_id:'student',membership_id:'renewal',offer:'ladies',purchase_kind:'package',payment_status:'paid',created_at:'2027-01-19T00:00:00Z'});
+assert.equal(get().urgent,false,'a contiguous renewal suppresses the old expiry warning');assert.equal(get().renewal,true);
+data.website_checkouts.push({lead_id:'older',student_id:'student',offer:'ladies',purchase_kind:'trial',payment_status:'paid',created_at:'2027-01-01T00:00:00Z'});assert.equal(get().stage,'continuing');
+const other=leadOverview(data,[{id:'other',email:'other@example.invalid',source:'Website trial'}],'2027-01-20')[0];assert.equal(other.membership,null);assert.equal(other.urgent,false);assert.deepEqual(other.kinds,['trial']);
+data.classes.push({id:'private',group_name:'Private classes with Rick',class_type:'Private class'});data.bookings.push({lead_id:'lead',class_id:'private',status:'Booked'});assert.deepEqual(get().classes,['Private classes with Rick']);
+data.bookings[0].status='Cancelled';assert.deepEqual(get().classes,['Ladies’ Solo']);
+const preferred=leadOverview(data,[{id:'preference',preference:'Ladies’ Solo · One person · goclaw · ladies-sat',source:'Website trial'}],'2027-01-20')[0];assert.deepEqual(preferred.classes,['Ladies’ Solo'],'older trial enquiries use their saved class preference');
+console.log('PASS: lead class/type summaries, first versus returning customer, inclusive expiry dates, reserved credits, renewal suppression and contact isolation.');
