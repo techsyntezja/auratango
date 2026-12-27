@@ -1,0 +1,5 @@
+import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';
+const script=await fs.readFile('dist/site-runtime-2.js','utf8'),start=script.indexOf('function saveTrialDraft(form)'),end=script.indexOf('function trialStudioChoices',start);assert(start>0&&end>start);
+const U={trial:{offer:'partnered',details:{marketingOptIn:'on'}}},context={U,FormData:function(form){return new Map(form.elements.marketingOptIn.checked?[['marketingOptIn','on']]:[]);},ensureTrialCalendarTime(){}};vm.createContext(context);vm.runInContext(script.slice(start,end),context);
+const form={elements:{marketingOptIn:{checked:false},namedItem(){return null;}}};context.saveTrialDraft(form);assert.equal(U.trial.details.marketingOptIn,'','unchecking overrides a previously checked draft');form.elements.marketingOptIn.checked=true;context.saveTrialDraft(form);assert.equal(U.trial.details.marketingOptIn,'on');
+console.log('PASS: optional marketing consent follows the current checkbox state, including unchecking a saved draft.');

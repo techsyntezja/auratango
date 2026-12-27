@@ -1,3 +1,5 @@
+import {campaignTest,dispatchCampaign,verifyCampaignUnsubscribe} from '../auratango-web/server/campaign-delivery.mjs';
+import {validateCampaign} from '../auratango-web/dist/campaign-email.js';
 import {readFile} from 'node:fs/promises';
 import {verifyTurnstile} from '../auratango-web/server/turnstile.mjs';
 import {captchaAction} from '../auratango-web/dist/captcha-policy.js';
@@ -5,7 +7,7 @@ import {renderEmail,validateEmailTemplate,sampleEmailData} from '../auratango-we
 import {dispatchConfirmationEmails,sendTestEmail} from '../auratango-web/server/confirmation-emails.mjs';
 // Staff HTML and its module dependencies must ship in the same deployment.
 const COOKIE='aura_crm_session', REFRESH='aura_crm_refresh';
-const actions=new Set(['load','booking_genders','lead_save','note','class_save','book','cancel','attendance','convert','membership','capacity_list','capacity_default_save','capacity_override_save','capacity_override_remove','teacher_list','teacher_save','package_list','package_save','package_toggle','discount_list','discount_save','discount_toggle','website_confirm','website_decline']);
+const actions=new Set(['load','archive_set','student_create','student_preview','student_import','booking_genders','lead_save','note','class_save','book','cancel','attendance','convert','membership','capacity_list','capacity_default_save','capacity_override_save','capacity_override_remove','teacher_list','teacher_save','package_list','package_save','package_toggle','discount_list','discount_save','discount_toggle','website_confirm','website_decline']);
 function cookies(req){return Object.fromEntries(String(req.headers.cookie||'').split(';').filter(x=>x.includes('=')).map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),decodeURIComponent(x.slice(i+1))];}));}
 function setSession(req,res,session){const secure=(req.headers['x-forwarded-proto']==='https'||!String(req.headers.host).startsWith('127.0.0.1'))?'; Secure':'';res.setHeader('Set-Cookie',[`${COOKIE}=${encodeURIComponent(session?.access_token||'')}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${session?Math.min(session.expires_in||3600,3600):0}${secure}`,`${REFRESH}=${encodeURIComponent(session?.refresh_token||'')}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${session?604800:0}${secure}`]);}
 export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../auratango-web/dist/dashboard.html',import.meta.url),'utf8'),env=process.env}={}){
@@ -78,6 +80,16 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
     return send(200,{name,url:base.replace(/\/$/,'')+'/storage/v1'+signed.url});
    }
    if(!access.admin)return send(403,{message:'School administrator access required.'});
+   if(action.startsWith('campaign_')&&req.method==='POST'){
+    const allowed=new Set(['campaign_list','campaign_save','campaign_get','campaign_preview','campaign_queue','campaign_cancel','campaign_contact_get','campaign_consent','campaign_dispatch','campaign_test']);if(!allowed.has(action))return send(400,{message:'Unknown campaign action'});
+    const campaignRpc=(a,d={})=>upstream('/rest/v1/rpc/crm_campaigns',token,{method:'POST',body:JSON.stringify({p_action:a,p_data:d})});
+    if(action==='campaign_save'){try{validateCampaign(payload.payload||{});}catch(e){return send(400,{message:e.message});}}
+    if(['campaign_queue','campaign_dispatch'].includes(action)){try{await verifyCampaignUnsubscribe({env,fetcher});}catch{return send(503,{message:'Deploy the unsubscribe page before sending campaigns to customers.'});}}
+    if(action==='campaign_test')return send(200,await campaignTest({rpc:campaignRpc,recipient:user.email,id:payload.payload?.id,env,fetcher}));
+    if(action==='campaign_dispatch')return send(200,await dispatchCampaign({rpc:campaignRpc,id:payload.payload?.id,env,fetcher}));
+    if(action==='campaign_queue'&&(!env.RESEND_API_KEY||!env.RESEND_FROM))return send(503,{message:'Configure email sending before queuing a campaign.'});
+    const result=await campaignRpc(action,payload.payload||{});return send(200,action==='campaign_list'?{...result,configured:Boolean(env.RESEND_API_KEY&&env.RESEND_FROM)}:result);
+   }
    const emailRpc=(action,data={})=>upstream('/rest/v1/rpc/crm_emails',token,{method:'POST',body:JSON.stringify({p_action:action,p_data:data})});
    if(action==='email_list'&&req.method==='POST')return send(200,{...await emailRpc('list'),configured:Boolean(env.RESEND_API_KEY&&env.RESEND_FROM)});
    if(action==='email_test'&&req.method==='POST'){
@@ -92,7 +104,7 @@ export function createHandler({fetcher=fetch,readPage=()=>readFile(new URL('../a
    }
    if(action==='email_retry'&&req.method==='POST')return send(200,await dispatchConfirmationEmails({rpc:emailRpc,fetcher,env,id:payload.payload?.id,limit:payload.payload?.id?1:2}));
    if(!actions.has(action)||req.method!=='POST')return send(400,{message:'Unknown CRM action'});
-   const result=await upstream((action.startsWith('teacher_')?'/rest/v1/rpc/crm_teachers':action.startsWith('package_')?'/rest/v1/rpc/crm_packages':action.startsWith('capacity_')?'/rest/v1/rpc/crm_capacity':action.startsWith('discount_')?'/rest/v1/rpc/crm_discounts':'/rest/v1/rpc/crm_staff'),token,{method:'POST',body:JSON.stringify({p_action:action,p_data:payload.payload||{}})});
+   const result=await upstream((action==='archive_set'?'/rest/v1/rpc/crm_archive':action.startsWith('student_')?'/rest/v1/rpc/crm_students':action.startsWith('teacher_')?'/rest/v1/rpc/crm_teachers':action.startsWith('package_')?'/rest/v1/rpc/crm_packages':action.startsWith('capacity_')?'/rest/v1/rpc/crm_capacity':action.startsWith('discount_')?'/rest/v1/rpc/crm_discounts':'/rest/v1/rpc/crm_staff'),token,{method:'POST',body:JSON.stringify({p_action:action,p_data:payload.payload||{}})});
    if(['book','website_confirm'].includes(action)&&result?.id){try{result.notifications=await dispatchConfirmationEmails({rpc:emailRpc,fetcher,env,entities:[result.id,result.booking_id].filter(Boolean)});}catch{result.notifications={pending:true,message:'Confirmation saved. Email is queued; check Email templates for delivery status.'};}}
    return send(200,result);
   }catch(error){const status=error.status===400?400:error.status===401?401:error.status===403?403:500;return send(status,{message:status===500?'Unable to complete this request. Please retry.':error.message});}

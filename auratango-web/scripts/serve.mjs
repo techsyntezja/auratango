@@ -1,3 +1,4 @@
+import unsubscribeHandler from '../../api/unsubscribe.mjs';
 import crmHandler from '../../api/crm.mjs';
 import captchaHandler from '../../api/captcha.mjs';
 import memberHandler from '../../api/member.mjs';
@@ -23,6 +24,7 @@ const root=path.resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'};
 http.createServer(async(req,res)=>{
  const apiPath=new URL(req.url,'http://localhost').pathname;
+ if(apiPath==='/api/unsubscribe')return unsubscribeHandler(req,res);
  if(apiPath==='/api/stripe-checkout'){if(req.method==='POST'&&(!process.env.SUPABASE_SECRET_KEY||!process.env.STRIPE_SECRET_KEY)){res.writeHead(503,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({message:'Local checkout is not configured. Ask the developer to configure the server credentials, or test payments on the deployed sandbox site.'}));return;}return stripeCheckoutHandler(req,res);}
  if(apiPath==='/api/packages')return packagesHandler(req,res);
  if(apiPath==='/api/availability')return availabilityHandler(req,res);

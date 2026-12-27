@@ -1,0 +1,16 @@
+import {emailShell} from './email-shell.js';
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function validateCampaign(c){
+ for(const [key,max]of [['name',120],['subject',180],['body',6000]])if(typeof c[key]!=='string'||!c[key].trim()||c[key].length>max)throw Error('Check the campaign '+key+'.');
+ if(/[\r\n]/.test(c.subject)||!['pl','en','ru','uk'].includes(c.language))throw Error('Check the subject and language.');
+ for(const match of (c.subject+' '+c.body).matchAll(/{{\s*([^{}]+?)\s*}}/g))if(!['name','discount_code','discount_details'].includes(match[1]))throw Error('Unknown placeholder: '+match[1]);return c;
+}
+export function renderCampaign(c,{name='Alex',discount=null,token='00000000-0000-0000-0000-000000000000'}={},siteUrl='https://auratango.vercel.app'){
+ validateCampaign(c);const origin=new URL(siteUrl);if(origin.protocol!=='https:')throw Error('Email links require HTTPS.');
+ const copy={pl:{button:'Zobacz zajęcia',unsubscribe:'Zrezygnuj z wiadomości promocyjnych',permission:'Otrzymujesz tę wiadomość, ponieważ wyraziłeś/aś zgodę na wiadomości i oferty AuraTango.'},en:{button:'Explore classes',unsubscribe:'Unsubscribe from promotional emails',permission:'You receive this email because you opted in to AuraTango news and offers.'},ru:{button:'Посмотреть занятия',unsubscribe:'Отписаться от рекламных писем',permission:'Вы получаете это письмо, поскольку подписались на новости и предложения AuraTango.'},uk:{button:'Переглянути заняття',unsubscribe:'Відписатися від рекламних листів',permission:'Ви отримуєте цей лист, оскільки підписалися на новини та пропозиції AuraTango.'}}[c.language];
+ const details=discount?[discount.kind==='percent'?discount.value+'%':discount.value+' PLN',discount.starts_on,discount.ends_on?'→ '+discount.ends_on:'',discount.class_type&&discount.class_type!=='all'?discount.class_type:'',discount.months?discount.months+' months':''].filter(Boolean).join(' · '):'';
+ const values={name,discount_code:c.discount_code||'',discount_details:details},replace=text=>String(text).replace(/{{\s*([^{}]+?)\s*}}/g,(_,key)=>String(values[key]??''));
+ const subject=replace(c.subject).replace(/[\r\n]/g,' ').slice(0,250),body=replace(c.body),unsubscribe=origin.origin+'/api/unsubscribe?token='+encodeURIComponent(token),url=origin.origin+'/packages';
+ const content='<h1 style="font-size:27px;line-height:1.3">'+esc(subject)+'</h1><div style="font-size:16px;line-height:1.65">'+body.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replaceAll('\n','<br>')+'</p>').join('')+'</div>'+(c.discount_code?'<p style="padding:16px;background:#f2e1db;border-radius:10px"><strong>'+esc(c.discount_code)+'</strong><br>'+esc(details)+'</p>':'')+'<p><a style="color:#741522;font-weight:bold" href="'+esc(url)+'">'+esc(copy.button)+'</a></p>';
+ return {subject,html:emailShell({compact:true,language:c.language,title:subject,preview:body.slice(0,120),content,footer:esc(copy.permission)+'<br><a style="color:#741522" href="'+esc(unsubscribe)+'">'+esc(copy.unsubscribe)+'</a>',siteUrl}),text:body+(c.discount_code?'\n\n'+c.discount_code+' · '+details:'')+'\n\n'+copy.button+': '+url+'\n\n'+copy.permission+'\n'+copy.unsubscribe+': '+unsubscribe,unsubscribe};
+}

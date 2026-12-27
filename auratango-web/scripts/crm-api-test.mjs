@@ -52,3 +52,11 @@ assert.equal((await run('email_test',{...shared,payload:{...defaultEmailTemplate
 const testCall=calls.filter(c=>c.url==='https://api.resend.com/emails').at(-1);assert.deepEqual(JSON.parse(testCall.options.body).to,['admin@example.invalid']);
 assert.equal((await run('email_test',{payload:defaultEmailTemplates[0],handlerImpl:testHandler})).status,401);
 console.log('PASS: email tests are admin-only and cannot target another recipient.');
+admin=false;for(const action of ['campaign_list','campaign_save','campaign_dispatch','campaign_test','campaign_consent'])assert.equal((await run(action,shared)).status,403);admin=true;
+assert.equal((await run('campaign_claim',shared)).status,400);
+assert.equal((await run('campaign_save',{...shared,payload:{name:'Offer',subject:'Bad\nsubject',body:'Text',language:'pl'}})).status,400);
+const campaignFetcher=async(url,options)=>url.endsWith('/rpc/crm_campaigns')?new Response(JSON.stringify({id:'fixture',name:'Campaign',subject:'Offer',body:'Hello {{name}}',language:'pl'}),{status:200}):fetcher(url,options);
+const campaignHandler=createHandler({fetcher:campaignFetcher,env:{SUPABASE_URL:'https://test.supabase.co',SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test',RESEND_API_KEY:'fixture-secret',RESEND_FROM:'info@auratango.com'}});
+assert.equal((await run('campaign_test',{...shared,payload:{id:'fixture',recipient:'another@example.invalid'},handlerImpl:campaignHandler})).status,200);
+assert.deepEqual(JSON.parse(calls.filter(c=>c.url==='https://api.resend.com/emails').at(-1).options.body).to,['admin@example.invalid']);
+console.log('PASS: campaigns are admin-only; browser calls cannot claim jobs or override the test recipient.');
