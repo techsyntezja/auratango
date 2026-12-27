@@ -1,6 +1,7 @@
 process.on('uncaughtException',e=>{console.error(e.message,e.where||'',e.position||'',e.query?.slice(Math.max(0,Number(e.position)-100),Number(e.position)+100)||'');process.exit(1)});
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {participantCounts,classGroupParticipants} from '../dist/class-participants.js';
 const {PGlite}=await import('@electric-sql/pglite').catch(()=>import('../tmp/package-booking-test/package/dist/index.js'));
 // PGlite is test-only; install with npm install --no-save @electric-sql/pglite.
 const db=new PGlite();
@@ -23,6 +24,8 @@ await db.exec(mail.slice(queueStart,mail.indexOf('create or replace function pub
 await db.exec(`insert into school_crm.email_templates(kind,language,subject,heading,body,button_label,footer) values('booking','en','Booking confirmed','Confirmed','Your class is confirmed','My purchases','AuraTango');`);
 await db.exec(await fs.readFile('supabase/member-package-bookings.sql','utf8'));
 await db.exec(await fs.readFile('supabase/member-booking-calendar.sql','utf8'));
+await db.exec(`create function public.website_checkout_inquiry(jsonb) returns jsonb language sql as $$select '{}'::jsonb$$;create function public.crm_trial_inquiry(jsonb) returns jsonb language sql as $$select '{}'::jsonb$$;`);
+await db.exec(await fs.readFile('supabase/class-participant-genders.sql','utf8'));
 const user='10000000-0000-4000-8000-000000000001',other='10000000-0000-4000-8000-000000000002',student='20000000-0000-4000-8000-000000000001',lead='30000000-0000-4000-8000-000000000001',membership='40000000-0000-4000-8000-000000000001';
 await db.exec(`insert into auth.users values('${user}','test@example.invalid',now()),('${other}','other@example.invalid',now());insert into public.cms_admins values('${user}');select set_config('request.jwt.claim.sub','${user}',false);
 insert into school_crm.students(id,name,email) values('${student}','Package test','test@example.invalid');insert into school_crm.leads(id,name,email) values('${lead}','Package test','test@example.invalid');
@@ -32,6 +35,20 @@ const call=async(action,payload={})=>(await db.query('select public.member_porta
 const balance=async()=>Number((await db.query('select remaining_sessions from school_crm.memberships where id=$1',[membership])).rows[0].remaining_sessions);
 let offered=await call('package_slots',{membership_id:membership});assert(offered.slots.length>100,'all package dates, not only next eight weeks');
 const choices=offered.slots.filter(s=>s.studio==='solec'&&s.time==='15:00'&&s.bookable&&new Date(s.date+'T15:00:00Z')>Date.now()+172800000).slice(0,3).map(({date,time,studio})=>({date,time,studio}));assert.equal(choices.length,3);
+// Exercise a single real couple reservation and cancellation in isolation.
+await db.exec('begin');
+await db.query("update school_crm.website_checkouts set participant_genders='[\"male\",\"female\"]' where membership_id=$1",[membership]);
+const snapshot=async()=>{const result={};for(const table of ['leads','students','classes','bookings','memberships','history','website_checkouts'])result[table]=(await db.query('select * from school_crm.'+table)).rows;return result;};
+const genderCounts=data=>({leads:classGroupParticipants(data,'Partner groups'),roster:participantCounts(data.bookings)});
+assert.deepEqual(genderCounts(await snapshot()),{leads:{men:0,women:0,unspecified:0,total:0},roster:{men:0,women:0,unspecified:0,total:0}});
+const couple=await call('package_book',{membership_id:membership,request_id:crypto.randomUUID(),slots:[choices[0]]});
+const beforeCancel=await snapshot();assert.deepEqual(genderCounts(beforeCancel),{leads:{men:1,women:1,unspecified:0,total:2},roster:{men:1,women:1,unspecified:0,total:2}});
+assert.equal(await balance(),23);const cancelledCouple=await call('package_cancel',{booking_id:couple.booking_ids[0]});assert.equal(cancelledCouple.refunded,true);assert.equal(await balance(),24);
+const afterCancel=await snapshot();assert.deepEqual(genderCounts(afterCancel),{leads:{men:0,women:0,unspecified:0,total:0},roster:{men:0,women:0,unspecified:0,total:0}});
+await call('package_cancel',{booking_id:couple.booking_ids[0]});assert.deepEqual(genderCounts(await snapshot()),genderCounts(afterCancel),'cancellation retries cannot subtract participants twice');
+if(process.env.PARTICIPANT_UI_SNAPSHOTS==='1'){await fs.mkdir('tmp',{recursive:true});await fs.writeFile('tmp/couple-counts-booked.json',JSON.stringify(beforeCancel));await fs.writeFile('tmp/couple-counts-cancelled.json',JSON.stringify(afterCancel));}
+console.log('PASS: real couple booking -> Leads 1 man / 1 woman, roster 1 man / 1 woman; cancellation -> both 0 / 0, two places released, package credit restored.');
+await db.exec('rollback');
 const batch={membership_id:membership,request_id:crypto.randomUUID(),slots:choices};let booked=await call('package_book',batch);assert.equal(booked.booked,3);assert.equal((await call('history')).bookings.length,3);assert.equal(await balance(),21);
 assert.deepEqual(await call('package_book',batch),booked);assert.equal(await balance(),21,'retry does not debit twice');
 assert.equal((await db.query('select sum(seats)::int n from school_crm.bookings')).rows[0].n,6,'couple reserves two places');
