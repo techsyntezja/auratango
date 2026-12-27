@@ -129,3 +129,11 @@ body[data-crm-page=capacity] #workspace>.notice{font-size:13px;line-height:1.45;
 @media(max-width:650px){.lead-class-table{border-spacing:6px 0}.lead-class-table th,.lead-class-table td{width:280px;min-width:280px}.lead-class-table th{font-size:20px;padding-left:8px}.lead-table-scroll{margin-top:10px}}
 
 .lead-gender-count{display:block;margin-top:8px;font:12px/1.5 Arial,sans-serif;color:var(--muted)}
+.lead-mobile-heading{display:none}.lead-counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;font:12px/1.4 Arial,sans-serif;color:var(--ink)}.lead-counts>span{display:inline-flex;gap:5px;align-items:center;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--white)}.lead-counts b{font-size:14px}
+.lead-extra-filters{grid-column:1/-1;min-width:0}.lead-extra-filters>summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--wine);font-weight:600}.lead-extra-filters>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.lead-extra-filters[open]>summary{margin-bottom:4px}
+@media(max-width:650px){
+ .lead-extra-filters>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lead-extra-filters>summary{font-size:13px;padding:8px 0;min-height:40px}
+ .lead-table-scroll{overflow:visible;padding:0}.lead-class-table{min-width:0!important;width:100%;border-spacing:0;display:block}.lead-class-table thead{display:none}.lead-class-table tbody,.lead-class-table tr{display:block;width:100%}.lead-class-table td{display:block;width:100%;min-width:0;padding:0;margin:0 0 20px}
+ .lead-mobile-heading{display:block;margin:0 0 10px;padding:12px 0 10px;border-bottom:2px solid var(--line)}.lead-mobile-heading h2{margin:0;font-size:22px;overflow-wrap:anywhere;color:var(--ink)}.lead-mobile-heading h2 .pill{font:12px/1.4 Arial,sans-serif;vertical-align:middle}.lead-mobile-heading p{margin:7px 0 0;font-size:12px}.lead-counts{gap:5px}.lead-counts>span{padding:5px 7px}
+ .lead-class-table .lead-card p{font-size:13px}.lead-class-table .lead-card>button{min-height:46px;padding:10px 12px;font-weight:600}.lead-toolbar{margin-bottom:12px}.lead-toolbar>.actions{display:grid;grid-template-columns:1fr 1fr 1.2fr;width:100%;gap:6px}.lead-toolbar>.actions>button{padding:9px 8px}.lead-column-list{gap:8px}
+}
