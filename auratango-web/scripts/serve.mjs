@@ -21,7 +21,7 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY?.startsWith('sb_publishable_')) {
 process.env.SUPABASE_URL=SUPABASE_URL;process.env.SUPABASE_PUBLISHABLE_KEY=SUPABASE_PUBLISHABLE_KEY;
 const browserConfig = JSON.stringify({supabaseUrl: SUPABASE_URL, supabaseKey: SUPABASE_PUBLISHABLE_KEY});
 const root=path.resolve('dist');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.pdf':'application/pdf','.png':'image/png','.jpg':'image/jpeg'};
 http.createServer(async(req,res)=>{
  const apiPath=new URL(req.url,'http://localhost').pathname;
  if(apiPath==='/api/unsubscribe')return unsubscribeHandler(req,res);
