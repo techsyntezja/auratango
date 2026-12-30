@@ -1,0 +1,16 @@
+.package-slider-controls{display:none}@media(max-width:650px){#main .stage-duration-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;align-items:stretch;padding:2px 0 8px}#main .stage-duration-grid::-webkit-scrollbar{display:none}#main .stage-duration-grid>.stage-duration-card{flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box}.package-slider-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0 16px}.package-slider-controls>button{width:44px;min-height:44px;border:1px solid #ad7889;border-radius:50%;background:#3a1c2a;color:#fff0e6;font-size:26px}.package-slider-controls>button:disabled{opacity:.35}.package-slider-dots{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center}.package-slider-dots button{display:grid;place-items:center;width:32px;min-height:44px;padding:0;background:none;border:0}.package-slider-dots button:after{content:'';width:8px;height:8px;border-radius:50%;background:#9f7888}.package-slider-dots button[aria-current=true]:after{background:#ffd0b9;width:11px;height:11px}.stage-duration-grid:focus-visible,.package-slider-controls button:focus-visible{outline:2px solid #ffd0b9;outline-offset:3px}}
+@media(max-width:650px){
+ #main .stage-duration-card{padding:16px}
+ #main .stage-duration-card h3{font-size:28px;margin-block:8px}
+ #main .stage-duration-label{margin-bottom:4px;font-size:13px}
+ #main .stage-duration-validity{margin-bottom:6px;font-size:15px}
+ #main .stage-duration-description{font-size:15px;line-height:1.4;margin-block:6px}
+ #main .stage-duration-prices{margin-top:10px;padding-top:8px}
+ #main .stage-duration-prices span{font-size:13px}
+ #main .package-couple-benefit{margin-top:12px;padding:12px}
+ #main .package-couple-benefit p{font-size:14px;line-height:1.4;margin-block:8px}
+ #main .package-couple-benefit small{font-size:12px;line-height:1.4}
+ #main .package-couple-badge{font-size:12px;padding:6px 10px}
+ .package-slider-dots button{width:44px}
+}
+@media(max-width:650px){#main .stage-duration-grid{touch-action:pan-y pinch-zoom}}
